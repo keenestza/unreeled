@@ -1,10 +1,10 @@
-const CACHE_NAME = 'unreeled-v16';
+const CACHE_NAME = 'unreeled-v17';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
   '/manifest.json',
   '/vendor/supabase.min.js',
-  '/assets/merchshake-mark-square.png',
+  '/assets/merchshake-mark-square.png?v=2',
   '/og-image.png',
 ];
 

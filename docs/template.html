@@ -378,7 +378,7 @@ h1.hero{font-family:'Fraunces',serif;font-size:32px;font-weight:700;letter-spaci
 .ms-banner{display:block;margin:0 0 20px;background:#111111;border:1px solid #242833;border-top:3px solid #facc15;border-radius:8px;overflow:hidden;color:#ffffff;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.22);transition:border-color .15s,transform .15s}
 .ms-banner:hover{border-color:#3a4052;transform:translateY(-1px)}
 .ms-banner-main{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:18px 20px}
-.ms-mark{width:54px;height:54px;padding:5px;border-radius:6px;background:#ffffff;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ms-mark{width:54px;height:54px;padding:0;border-radius:6px;background:#ffffff;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .ms-mark img{display:block;width:100%;height:100%;object-fit:contain}
 .ms-wordmark{display:flex;align-items:baseline;gap:0;font-weight:800;font-size:13px;letter-spacing:0.04em;line-height:1;margin-bottom:3px}
 .ms-wordmark .m1{color:#ffffff}.ms-wordmark .m2{color:#22c55e}
@@ -789,7 +789,7 @@ function merchShakeLink(title){
 function merchShakeBanner(){
   return '<a href="'+merchShakeLink('')+'" target="_blank" rel="noopener" data-analytics-section="merchshake_banner" onclick="trackEvent(\'merchshake_click\',{placement:\'homepage_banner\'})" class="ms-banner">'
     +'<div class="ms-banner-main">'
-    +'<div class="ms-mark"><img src="/assets/merchshake-mark-square.png" alt="MerchShake"></div>'
+    +'<div class="ms-mark"><img src="/assets/merchshake-mark-square.png?v=2" alt="MerchShake"></div>'
     +'<div style="flex:1;min-width:220px">'
     +'<div class="ms-wordmark"><span class="m1">MERCH</span><span class="m2">SHAKE</span></div>'
     +'<div class="ms-tagline">Collect &middot; Play &middot; Treasure</div>'
@@ -1342,7 +1342,7 @@ async function openD(i){
   }
 
   if(['movie','tv','disc','game','music'].includes(r.media_type)){
-    h+='<a href="'+merchShakeLink(r.title)+'" target="_blank" rel="noopener" onclick="trackEvent(\'merchshake_click\',{placement:\'release_detail\',media_type:\''+r.media_type+'\'})" class="ms-detail"><span class="ms-mark" style="width:44px;height:44px;padding:4px"><img src="/assets/merchshake-mark-square.png" alt="MerchShake"></span><span style="flex:1;min-width:180px"><strong style="display:block;font-size:13.5px;color:#ffffff;margin-bottom:2px">Own it on <span style="letter-spacing:0.03em">MERCH<span style="color:#22c55e">SHAKE</span></span></strong><span style="display:block;font-size:11.5px;color:#d6d6d6">Search for '+esc(r.title)+' &middot; &#127487;&#127462; R69 SA shipping (FREE over R1999)</span></span><span class="ms-cta" style="padding:8px 14px;font-size:12px">Search store &rarr;</span></a>';
+    h+='<a href="'+merchShakeLink(r.title)+'" target="_blank" rel="noopener" onclick="trackEvent(\'merchshake_click\',{placement:\'release_detail\',media_type:\''+r.media_type+'\'})" class="ms-detail"><span class="ms-mark" style="width:44px;height:44px"><img src="/assets/merchshake-mark-square.png?v=2" alt="MerchShake"></span><span style="flex:1;min-width:180px"><strong style="display:block;font-size:13.5px;color:#ffffff;margin-bottom:2px">Own it on <span style="letter-spacing:0.03em">MERCH<span style="color:#22c55e">SHAKE</span></span></strong><span style="display:block;font-size:11.5px;color:#d6d6d6">Search for '+esc(r.title)+' &middot; &#127487;&#127462; R69 SA shipping (FREE over R1999)</span></span><span class="ms-cta" style="padding:8px 14px;font-size:12px">Search store &rarr;</span></a>';
   }
 
   // Streaming availability (South Africa prioritized, with Global fallback)
