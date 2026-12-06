@@ -368,6 +368,12 @@ h1.hero{font-family:'Fraunces',serif;font-size:32px;font-weight:700;letter-spaci
 .today-compact{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;margin-bottom:18px;background:var(--card);border:1px solid var(--brd);border-radius:12px}
 .today-compact strong{font-family:'Fraunces',serif;font-size:18px}
 .today-compact span{font-size:12px;color:var(--ts)}
+.welcome-hero{position:relative;padding:32px 24px;background:linear-gradient(145deg,#0f1014,#1a1020);border:1px solid var(--brd);border-radius:16px;margin-bottom:24px;text-align:center}
+[data-theme="light"] .welcome-hero{background:linear-gradient(145deg,#ffffff,#fff3ee);border-color:var(--brd)}
+.region-pill{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:700;background:var(--agl);color:var(--accent);margin-left:8px;vertical-align:middle}
+.up-date-hd{display:flex;align-items:center;justify-content:space-between;margin:20px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--brd)}
+.up-date-hd h3{font-family:'Fraunces',serif;font-size:17px;font-weight:700}
+.up-countdown{font-size:11px;font-weight:700;color:var(--accent);background:var(--agl);padding:3px 9px;border-radius:999px}
 </style>
 </head>
 <body>
@@ -376,6 +382,7 @@ h1.hero{font-family:'Fraunces',serif;font-size:32px;font-weight:700;letter-spaci
     <div class="logo" onclick="go('feed')"><i>U</i><span>unreeled</span></div>
     <div class="tabs">
       <button class="tab on" data-p="feed" onclick="go('feed')">Releases</button>
+      <button class="tab" data-p="upcoming" onclick="go('upcoming');renderUpcoming()">Upcoming</button>
       <button class="tab" data-p="trending" onclick="go('trending')">Trending</button>
       <button class="tab" data-p="genres" onclick="go('genres')">Genres</button>
       <button class="tab" data-p="archive" onclick="go('archive')">Archive</button>
@@ -384,6 +391,7 @@ h1.hero{font-family:'Fraunces',serif;font-size:32px;font-weight:700;letter-spaci
     </div>
   </div>
   <div class="nav-r">
+  <a href="https://ko-fi.com/ikhono" target="_blank" rel="noopener" class="theme-btn" title="Support us on Ko-fi" style="text-decoration:none;font-size:14px;color:#ff5e5b">&#9829;</a>
   <button class="theme-btn" id="theme-toggle" onclick="toggleTheme()" title="Toggle light/dark mode">&#127769;</button>
   <span id="nav-r"></span>
 </div>
@@ -406,6 +414,7 @@ h1.hero{font-family:'Fraunces',serif;font-size:32px;font-weight:700;letter-spaci
   <div class="modal" id="report-box"></div>
 </div>
 <div id="p-feed" class="page on"></div>
+<div id="p-upcoming" class="page"></div>
 <div id="p-detail" class="page"></div>
 <div id="p-trending" class="page"></div>
 <div id="p-archive" class="page"></div>
@@ -434,6 +443,7 @@ h1.hero{font-family:'Fraunces',serif;font-size:32px;font-weight:700;letter-spaci
 const SB_URL='https://zqxivnhfvhgphuqmahkg.supabase.co';
 const AMAZON_TAG='unreeled-20'; // Amazon Associates tag
 const ANALYTICS_URL='https://unreeled-analytics.keenest.workers.dev/event';
+const RELEASES_API_BASE=''; // Same-origin /api/* via Cloudflare Releases Worker (falls back to static /data/*)
 const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpxeGl2bmhmdmhncGh1cW1haGtnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzIyMTA5OTQsImV4cCI6MjA4Nzc4Njk5NH0.GlgESEQPREYYJ5dglOLSi5NOGDEnINOJU8VpKrfSiLw';
 let sb,user=null,profile=null,userSubs=[],userWatchlist=[];
 let authIntent='login',searchAnalyticsTimer=null,analyticsSectionObserver=null;
@@ -554,7 +564,7 @@ async function rateRelease(rk,stars){
 }
 async function loadRating(rk){
   try{
-    const{data}=await sb.from('ratings').select('rating').eq('release_key',rk);
+    const{data}=await sb.from('ratings').select('rating,user_id').eq('release_key',rk);
     const ratings=data||[];
     const avg=ratings.length?ratings.reduce((s,r)=>s+r.rating,0)/ratings.length:0;
     const myR=user?ratings.find(r=>r.user_id===user.id):null;
@@ -583,11 +593,20 @@ function go(p,push){
   const bp=p==='detail'||p==='profile'||p==='admin'||p==='notifications'||p==='analytics'||p==='feedback'||p==='privacy'||p==='rules'?'feed':p;
   const activeBottomNav=document.querySelector('.bnav button[data-p="'+bp+'"]');
   if(activeBottomNav)activeBottomNav.classList.add('on');
-  if(push!==false&&p!==curPage)history.pushState({page:p},'','');
+  if(push!==false&&p!==curPage){
+    const targetUrl=p==='feed'?'/':(p==='detail'?window.location.pathname+window.location.search:'/?tab='+encodeURIComponent(p));
+    history.pushState({page:p},'',targetUrl);
+  }
   curPage=p;window.scrollTo({top:0,behavior:'smooth'});
   document.getElementById('umenu').classList.remove('show');
 }
-window.addEventListener('popstate',e=>{go((e.state&&e.state.page)||'feed',false)});
+window.addEventListener('popstate',e=>{
+  const st=e.state||{};
+  if(st.page==='detail'&&st.slug){openBySlug(st.slug,st.date);return}
+  const nextPage=st.page||'feed';
+  go(nextPage,false);
+  if(nextPage==='upcoming')renderUpcoming();
+});
 
 function renderNav(){
   const el=document.getElementById('nav-r');
@@ -718,7 +737,22 @@ async function loadUser(){
 
 function isSubbed(type,value){return userSubs.some(s=>s.subscription_type===type&&s.subscription_value===value)}
 function isWatchlisted(key){return userWatchlist.some(w=>w.release_key===key)}
-function releaseKey(r){return vd+':'+r.media_type+':'+(r.title||'').toLowerCase().replace(/[^a-z0-9]+/g,'_').slice(0,80)}
+function releaseKey(r){return (r.release_date||vd)+':'+r.media_type+':'+(r.title||'').toLowerCase().replace(/[^a-z0-9]+/g,'_').slice(0,80)}
+function releaseSlug(r){
+  if(r&&r.slug)return r.slug;
+  const d=(r&&r.release_date)||vd||D.latest_date||'';
+  const mt=(r&&r.media_type)||'movie';
+  const base=((r&&r.title)||'').toLowerCase().trim().replace(/[^a-z0-9 ]+/g,'').trim().replace(/\s+/g,'-').slice(0,80);
+  return base?(d+'-'+mt+'-'+base):'';
+}
+function getStreamingProviders(r){
+  const m=(r&&r.metadata)||{};
+  const za=m.streaming_za&&Object.keys(m.streaming_za).length?m.streaming_za:null;
+  const glob=m.streaming&&Object.keys(m.streaming).length?m.streaming:null;
+  if(za)return{providers:za,region:'South Africa',flag:'\uD83C\uDDFF\uD83C\uDDE6',fallback:glob};
+  if(glob)return{providers:glob,region:'Global',flag:'\uD83C\uDF0D',fallback:null};
+  return{providers:null,region:'',flag:'',fallback:null};
+}
 function isAdmin(){return profile&&(profile.role==='admin'||profile.role==='moderator')}
 
 // ═══════ HELPERS ═══════
@@ -758,7 +792,8 @@ function meta(r){
   if(r.media_type==='comic'){if(m.volume)p.push(m.volume);if(m.publisher)p.push(m.publisher)}
   if(r.media_type==='disc'){const cf=countryFlags(m);if(cf)p.push(cf);if(m.physical_formats&&m.physical_formats.length)p.push(m.physical_formats.join(' / '));if(m.runtime_minutes)p.push(m.runtime_minutes+' min')}
   if(r.media_type==='news'&&m.source_name)p.push(m.source_name);
-  if(m.streaming){const sn=Object.keys(m.streaming).slice(0,3);if(sn.length)p.push('\uD83D\uDCFA '+sn.join(', '))}
+  const spInfo=getStreamingProviders(r);
+  if(spInfo.providers){const sn=Object.keys(spInfo.providers).slice(0,3);if(sn.length)p.push(spInfo.flag+' '+sn.join(', '))}
   return p.join('<span class="s">\u00B7</span>');
 }
 function poster(r,w,h,fs){const t=r.media_type,c=MC[t]||MC.movie;if(r.poster_url)return'<div class="pb '+t+'" style="width:'+w+'px;height:'+h+'px"><img src="'+esc(r.poster_url)+'" alt="'+escAttr(r.title||'Release')+'" loading="lazy" decoding="async" onerror="this.parentElement.innerHTML=\''+c.i+'\';this.remove()"></div>';return'<div class="pb '+t+'" style="width:'+w+'px;height:'+h+'px;font-size:'+fs+'px">'+c.i+'</div>'}
@@ -775,9 +810,20 @@ async function loadDate(d){
   R=[];
   document.getElementById('p-feed').innerHTML='<div class="empty"><h2>Loading releases...</h2><p>'+fmtD(d)+'</p></div>';
   try{
-    const response=await fetch('/data/releases_'+encodeURIComponent(d)+'.json');
-    if(!response.ok)throw new Error('Archive request failed ('+response.status+')');
-    const data=await response.json();
+    let data=null;
+    // Prefer Cloudflare Releases Worker API when available, fall back to static /data JSON
+    try{
+      const apiResp=await fetch(RELEASES_API_BASE+'/api/releases?date='+encodeURIComponent(d));
+      if(apiResp.ok){
+        const apiJson=await apiResp.json();
+        if(Array.isArray(apiJson.releases)&&apiJson.releases.length)data=apiJson;
+      }
+    }catch(_){}
+    if(!data){
+      const response=await fetch('/data/releases_'+encodeURIComponent(d)+'.json');
+      if(!response.ok)throw new Error('Archive request failed ('+response.status+')');
+      data=await response.json();
+    }
     D.historical[d]=Array.isArray(data.releases)?data.releases:[];
     if(token!==dateLoadToken)return;
     R=D.historical[d];
@@ -1013,7 +1059,7 @@ function renderFeed(){
   // Show the marketing introduction only during an anonymous visitor's first session.
   if(!user&&isL&&!searchQ&&welcomeHeroExpanded){
     const totalTypes=Object.keys(cn).length;
-    h+='<div style="position:relative;padding:32px 24px;background:linear-gradient(145deg,#0f1014,#1a1020);border:1px solid var(--brd);border-radius:16px;margin-bottom:24px;text-align:center">';
+    h+='<div class="welcome-hero">';
     h+='<button onclick="collapseWelcomeHero()" style="position:absolute;top:10px;right:12px;padding:5px 9px;border-radius:6px;color:var(--ts);font-size:11px;background:var(--el);border:1px solid var(--brd)">Show less</button>';
     h+='<div style="font-size:36px;margin-bottom:8px">🎬📺📖🎮🎌🎵</div>';
     h+='<h1 style="font-family:\'Fraunces\',serif;font-size:28px;font-weight:700;letter-spacing:-1.2px;line-height:1.15;margin-bottom:10px">Your daily hub for<br><span style="background:linear-gradient(90deg,var(--accent),#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent">new releases</span></h1>';
@@ -1274,20 +1320,24 @@ async function openD(i){
     h+='<a href="'+merchShakeLink(r.title)+'" target="_blank" rel="noopener" onclick="trackEvent(\'merchshake_click\',{placement:\'release_detail\',media_type:\''+r.media_type+'\'})" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px;background:linear-gradient(135deg,#fff,#f3f4f6);border:1px solid #d8dbe2;border-radius:12px;margin-bottom:16px;color:#171923;text-decoration:none"><span style="width:48px;height:48px;padding:4px;border-radius:10px;background:#fff;border:1px solid #d8dbe2;display:flex;align-items:center;justify-content:center;flex-shrink:0"><img src="/assets/merchshake-mark-square.png" alt="MerchShake" style="display:block;width:100%;height:100%;object-fit:contain"></span><span style="flex:1;min-width:180px"><strong style="display:block;font-size:13px;margin-bottom:2px">Find physical media on MerchShake</strong><span style="display:block;font-size:11px;color:#626875">Search for '+esc(r.title)+' · Delivery within South Africa only</span></span><strong style="font-size:11px;white-space:nowrap">Search MerchShake →</strong></a>';
   }
 
-    // Streaming availability
-  const strm=(r.metadata||{}).streaming;
-  if(strm&&Object.keys(strm).length){
-    h+='<div style="padding:14px;background:var(--card);border:1px solid var(--brd);border-radius:12px;margin-bottom:16px"><div style="font-size:13px;font-weight:600;margin-bottom:8px">\uD83D\uDCFA Where to Watch</div><div style="display:flex;gap:6px;flex-wrap:wrap">';
-    for(const[name,info]of Object.entries(strm)){
+  // Streaming availability (South Africa prioritized, with Global fallback)
+  const spData=getStreamingProviders(r);
+  if(spData.providers){
+    h+='<div style="padding:14px;background:var(--card);border:1px solid var(--brd);border-radius:12px;margin-bottom:16px"><div style="font-size:13px;font-weight:600;margin-bottom:8px">\uD83D\uDCFA Where to Watch<span class="region-pill">'+spData.flag+' '+spData.region+'</span></div><div style="display:flex;gap:6px;flex-wrap:wrap">';
+    for(const[name,info]of Object.entries(spData.providers)){
       const badge=info.type==='sub'?'var(--slb)':info.type==='rent'?'var(--smb)':'var(--el)';
-      const lbl=info.type==='sub'?'Stream':info.type==='rent'?'Rent':info.type==='buy'?'Buy':'Watch';
-      h+='<a '+(info.url?'href="'+esc(info.url)+'" target="_blank"':'')+'style="display:inline-flex;align-items:center;gap:4px;padding:5px 10px;background:'+badge+';border:1px solid var(--brd);border-radius:6px;font-size:11.5px;color:var(--text);text-decoration:none;transition:all .15s"><span style="font-size:10px;color:var(--td)">'+lbl+'</span> '+esc(name)+'</a>'}
-    // Amazon affiliate link
+      const lbl=info.type==='sub'?'Stream':info.type==='rent'?'Rent':info.type==='buy'?'Buy':info.type==='free'?'Free':'Watch';
+      h+='<a '+(info.url?'href="'+esc(info.url)+'" target="_blank" rel="noopener" ':'')+'style="display:inline-flex;align-items:center;gap:4px;padding:5px 10px;background:'+badge+';border:1px solid var(--brd);border-radius:6px;font-size:11.5px;color:var(--text);text-decoration:none;transition:all .15s"><span style="font-size:10px;color:var(--td)">'+lbl+'</span> '+esc(name)+'</a>'}
     if(AMAZON_TAG){h+='<a href="'+amazonLink(r.title,r.media_type)+'" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:4px;padding:5px 10px;background:linear-gradient(135deg,#ff9900,#e47911);border:none;border-radius:6px;font-size:11.5px;color:#111;font-weight:600;text-decoration:none;transition:all .15s">Buy on Amazon</a>'}
-    h+='</div></div>'}
+    h+='</div>';
+    if(spData.fallback){
+      const extra=Object.keys(spData.fallback).filter(k=>!spData.providers[k]).slice(0,5);
+      if(extra.length)h+='<div style="margin-top:8px;font-size:11px;color:var(--td)">\uD83C\uDF0D Also available globally on: '+extra.map(esc).join(', ')+'</div>';
+    }
+    h+='</div>'}
 
   // Amazon link for titles without streaming info
-  if((!strm||!Object.keys(strm).length)&&AMAZON_TAG&&['movie','tv','disc','book','game','music'].includes(r.media_type)){
+  if(!spData.providers&&AMAZON_TAG&&['movie','tv','disc','book','game','music'].includes(r.media_type)){
     h+='<div style="padding:14px;background:var(--card);border:1px solid var(--brd);border-radius:12px;margin-bottom:16px"><div style="display:flex;align-items:center;justify-content:space-between"><span style="font-size:13px;font-weight:600">\uD83D\uDECD\uFE0F Get It</span><a href="'+amazonLink(r.title,r.media_type)+'" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;background:linear-gradient(135deg,#ff9900,#e47911);border:none;border-radius:8px;font-size:13px;color:#111;font-weight:700;text-decoration:none;transition:all .15s">'+(r.media_type==='disc'?'\uD83D\uDCBF Buy Physical':'Buy on Amazon')+'</a></div></div>'}
 
   // Recommendations
@@ -1337,7 +1387,12 @@ async function openD(i){
   h+='<div id="reviews-list"><p style="color:var(--td);font-size:13px">Loading reviews...</p></div>';
 
   document.getElementById('p-detail').innerHTML=h;
-  go('detail');
+  const slug=releaseSlug(r);
+  if(slug){
+    const dStr=r.release_date||vd||D.latest_date||'';
+    history.pushState({page:'detail',date:dStr,slug:slug},'','/?date='+encodeURIComponent(dStr)+'&slug='+encodeURIComponent(slug));
+  }
+  go('detail',false);
   await loadComments(rk);
   loadRating(rk);
   loadReviews(rk);
@@ -1576,7 +1631,8 @@ async function removeFromWL(rk){
 }
 
 function shareRelease(){
-  const siteUrl=window.location.origin+window.location.pathname;
+  const slug=releaseSlug(cr);
+  const siteUrl=slug?(window.location.origin+'/r/'+encodeURIComponent(slug)):(window.location.origin+window.location.pathname);
   const text=cr.title+' — check it out on Unreeled';
   const c=MC[cr.media_type]||MC.movie;
   const shareData={title:cr.title+' on Unreeled',text:text,url:siteUrl};
@@ -2691,6 +2747,74 @@ function buildWeeklyRecap(){
   return h;
 }
 
+// ═══════ UPCOMING & DEEP LINKING ═══════
+let upcomingLoadedFromApi=false,upcomingFilter='all';
+async function renderUpcoming(){
+  const pg=document.getElementById('p-upcoming');
+  if(!pg)return;
+  if(!upcomingLoadedFromApi){
+    upcomingLoadedFromApi=true;
+    try{
+      const resp=await fetch(RELEASES_API_BASE+'/api/upcoming');
+      if(resp.ok){
+        const j=await resp.json();
+        if(Array.isArray(j.releases)&&j.releases.length)D.upcoming=j.releases;
+      }
+    }catch(_){}
+  }
+  const items=(D.upcoming||[]).filter(r=>upcomingFilter==='all'||r.media_type===upcomingFilter);
+  const counts={};(D.upcoming||[]).forEach(r=>counts[r.media_type]=(counts[r.media_type]||0)+1);
+  let h='<h1 class="hero">\uD83D\uDD1C Upcoming Releases</h1><p class="sub">What\'s dropping next across films, TV premieres, and more</p>';
+  h+='<div class="fbar" style="margin-bottom:16px"><button class="fb'+(upcomingFilter==='all'?' on':'')+'" onclick="upcomingFilter=\'all\';renderUpcoming()">All ('+(D.upcoming||[]).length+')</button>';
+  for(const[mt,cnt]of Object.entries(counts)){
+    const c=MC[mt]||MC.movie;
+    h+='<button class="fb'+(upcomingFilter===mt?' on':'')+'" onclick="upcomingFilter=\''+mt+'\';renderUpcoming()">'+c.i+' '+c.l+' ('+cnt+')</button>';
+  }
+  h+='</div>';
+  if(!items.length){
+    h+='<div class="empty"><span class="empty-icon">\uD83D\uDCC5</span><h2>No upcoming releases loaded yet</h2><p>Upcoming drops populate automatically each morning once the daily pipeline runs.</p></div>';
+    pg.innerHTML=h;return;
+  }
+  const byDate={};
+  items.forEach(r=>{const d=r.release_date||'TBA';(byDate[d]=byDate[d]||[]).push(r)});
+  const today=new Date().toISOString().slice(0,10);
+  window._upcomingItems=items;
+  for(const d of Object.keys(byDate).sort()){
+    const diff=Math.ceil((new Date(d+'T12:00:00')-new Date(today+'T12:00:00'))/86400000);
+    const badge=diff<=0?'Today':diff===1?'Tomorrow':'In '+diff+' days';
+    h+='<div class="up-date-hd"><h3>'+fmtD(d)+'</h3><span class="up-countdown">'+badge+'</span></div>';
+    h+='<div style="display:grid;grid-template-columns:1fr;gap:8px">';
+    byDate[d].forEach((r,i)=>{
+      const idx=items.indexOf(r);
+      h+=card(r,i,'openD(window._upcomingItems['+idx+'])');
+    });
+    h+='</div>';
+  }
+  pg.innerHTML=h;
+}
+
+async function openBySlug(slug,dateHint){
+  if(!slug)return false;
+  if(dateHint&&dateHint!==vd){
+    await loadDate(dateHint);
+  }
+  let match=R.find(r=>releaseSlug(r)===slug);
+  if(!match&&(D.upcoming||[]).length){
+    match=(D.upcoming||[]).find(r=>releaseSlug(r)===slug);
+  }
+  if(!match){
+    try{
+      const resp=await fetch(RELEASES_API_BASE+'/api/release/'+encodeURIComponent(slug));
+      if(resp.ok){
+        const j=await resp.json();
+        if(j&&j.release)match=j.release;
+      }
+    }catch(_){}
+  }
+  if(match){openD(match);return true}
+  return false;
+}
+
 // ═══════ INIT ═══════
 let deferredInstallPrompt=null;
 const deferNonCritical=(cb)=>('requestIdleCallback' in window)?requestIdleCallback(cb,{timeout:1200}):setTimeout(cb,16);
@@ -2736,6 +2860,19 @@ document.addEventListener('DOMContentLoaded',async()=>{
   }
   // Public content must render even when the optional auth service is unavailable.
   renderNav();renderFeed();
+  // Deep-link handling (?slug=..., ?date=..., ?tab=...)
+  const params=new URLSearchParams(window.location.search);
+  const qDate=params.get('date');
+  const qSlug=params.get('slug');
+  const qTab=params.get('tab');
+  if(qSlug){
+    openBySlug(qSlug,qDate);
+  }else if(qDate&&qDate!==vd){
+    loadDate(qDate);
+  }else if(qTab&&document.getElementById('p-'+qTab)){
+    go(qTab,false);
+    if(qTab==='upcoming')renderUpcoming();
+  }
   deferNonCritical(()=>{renderTrending();renderGenres();renderArchive();renderCalendar();renderStreams();renderAccount()});
   // Let first-time visitors browse uninterrupted; offer guidance on a return visit.
   if(visitCount>1)scheduleOnboarding(5000);

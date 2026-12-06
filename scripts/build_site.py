@@ -5,15 +5,8 @@ Pipeline:
 1. unreeled_ingest.py writes JSON files into scripts/output/
 2. GitHub Actions copies those files into docs/data/
 3. This script reads docs/data/ and builds docs/index.html
-4. It also generates SEO pages in docs/r/
-
-Reads all release JSON files from docs/data/ and builds:
-- Date index (all available dates)
-- Latest day's releases
-- Trending data (titles appearing across multiple days)
-- Weekly/monthly archive stats
-
-Injects everything into docs/template.html → docs/index.html
+4. Cloudflare Releases Worker dynamically serves /r/:slug SEO pages and /sitemap.xml
+   (optional --generate-seo flag still available for static fallback).
 
 Usage:
     python scripts/build_site.py
@@ -21,84 +14,25 @@ Usage:
 
 import json
 import glob
+import html as html_lib
 import argparse
-import hashlib
 from pathlib import Path
 from datetime import datetime, timezone
 from collections import Counter
 
 
-MAX_RELEASE_FILENAME_BYTES = 240
-MAX_RELEASE_SLUG_BYTES = 160
-RELEASE_SLUG_HASH_LENGTH = 16
-
-
-def _slugify(value, preserve_hyphens=False):
-    """Return a readable slug using the site's existing Unicode rules."""
-    value = str(value).lower().strip()
-    if preserve_hyphens:
-        value = value.replace("-", " ")
-    value = "".join(
-        c if c.isalnum() or c == " " else ""
-        for c in value
-    )
-    return "-".join(value.split())
-
-
-def _truncate_slug(slug, max_bytes, hash_seed):
-    """Truncate a slug by UTF-8 bytes and add a deterministic hash suffix."""
-    if len(slug.encode("utf-8")) <= max_bytes:
-        return slug
-
-    digest = hashlib.sha256(hash_seed.encode("utf-8")).hexdigest()
-    suffix = f"-{digest[:RELEASE_SLUG_HASH_LENGTH]}"
-    prefix_budget = max_bytes - len(suffix)
-    if prefix_budget < 1:
-        raise ValueError("Slug byte budget is too small for the hash suffix")
-
-    prefix = slug.encode("utf-8")[:prefix_budget].decode("utf-8", errors="ignore")
-    prefix = prefix.rstrip("-")
-    return f"{prefix}{suffix}" if prefix else digest[:max_bytes]
-
-
-def make_release_page_slug(date_str, media_type, title):
-    """Build a deterministic release slug whose filename is safely below NAME_MAX."""
-    date_slug = _truncate_slug(
-        _slugify(date_str, preserve_hyphens=True) or "unknown-date",
-        32,
-        str(date_str),
-    )
-    media_slug = _truncate_slug(
-        _slugify(media_type, preserve_hyphens=True) or "movie",
-        32,
-        str(media_type),
-    )
-    prefix = f"{date_slug}-{media_slug}-"
-    filename_overhead = len(f"{prefix}.html".encode("utf-8"))
-    slug_budget = min(
-        MAX_RELEASE_SLUG_BYTES,
-        MAX_RELEASE_FILENAME_BYTES - filename_overhead,
-    )
-
-    slug = _slugify(title)
-    if not slug:
-        return ""
-
-    hash_seed = f"{date_str}|{media_type}|{title}"
-    slug = _truncate_slug(slug, slug_budget, hash_seed)
-    page_slug = f"{prefix}{slug}"
-
-    filename_bytes = len(f"{page_slug}.html".encode("utf-8"))
-    if filename_bytes > MAX_RELEASE_FILENAME_BYTES:
-        raise ValueError(
-            f"Release filename is {filename_bytes} bytes; "
-            f"limit is {MAX_RELEASE_FILENAME_BYTES}"
-        )
-    return page_slug
-
-
 def utcnow_iso():
     return datetime.now(timezone.utc).isoformat()
+
+
+def make_slug(title, date_str, media_type):
+    """Generate a deterministic URL-safe slug matching the Cloudflare Worker."""
+    slug = (title or "").lower().strip()
+    slug = "".join(c if c.isalnum() or c == " " else "" for c in slug)
+    slug = "-".join(slug.split())[:80]
+    if not slug:
+        return ""
+    return f"{date_str}-{media_type or 'movie'}-{slug}"
 
 
 def load_release_file(filepath):
@@ -111,11 +45,75 @@ def load_release_file(filepath):
         return None
 
 
+def deduplicate_releases(releases):
+    """Merge duplicate releases (e.g., TMDB TV + TVMaze, or movie + digital/disc) by normalized title & media group."""
+    merged = {}
+    order = []
+
+    for r in releases:
+        title = (r.get("title") or "").strip()
+        if not title:
+            continue
+        mt = r.get("media_type", "other")
+        group = "movie" if mt in ("movie", "disc") else mt
+        key = (title.lower(), group)
+
+        if key not in merged:
+            item = dict(r)
+            item["metadata"] = dict(r.get("metadata") or {})
+            item["genres"] = list(r.get("genres") or [])
+            merged[key] = item
+            order.append(key)
+        else:
+            existing = merged[key]
+            # Prefer movie over disc as primary type, keep physical formats
+            if existing.get("media_type") == "disc" and mt == "movie":
+                existing["media_type"] = "movie"
+            if not existing.get("poster_url") and r.get("poster_url"):
+                existing["poster_url"] = r["poster_url"]
+            if len(r.get("synopsis") or "") > len(existing.get("synopsis") or ""):
+                existing["synopsis"] = r["synopsis"]
+            # Merge genres
+            seen_g = {g.lower() for g in existing["genres"]}
+            for g in (r.get("genres") or []):
+                if g.lower() not in seen_g:
+                    existing["genres"].append(g)
+                    seen_g.add(g.lower())
+            # Merge metadata
+            em = existing["metadata"]
+            rm = r.get("metadata") or {}
+            if (rm.get("popularity") or 0) > (em.get("popularity") or 0):
+                em["popularity"] = rm.get("popularity")
+            if rm.get("streaming"):
+                em.setdefault("streaming", {}).update(rm["streaming"])
+            if rm.get("streaming_za"):
+                em.setdefault("streaming_za", {}).update(rm["streaming_za"])
+            if rm.get("streaming_global"):
+                em.setdefault("streaming_global", {}).update(rm["streaming_global"])
+            if rm.get("physical_formats"):
+                fmts = set(em.get("physical_formats") or [])
+                fmts.update(rm["physical_formats"])
+                em["physical_formats"] = sorted(fmts)
+            for field in (
+                "trailer_key",
+                "tv_release_kind",
+                "season_number",
+                "episode_number",
+                "episode_name",
+                "vote_average",
+            ):
+                if not em.get(field) and rm.get(field):
+                    em[field] = rm[field]
+
+    return [merged[k] for k in order]
+
+
 def process_releases(releases, max_per_type=30, max_total=200):
     """
-    Select top releases ensuring all media types are represented.
+    Deduplicate and select top releases ensuring all media types are represented.
     Truncate long synopses.
     """
+    releases = deduplicate_releases(releases)
     for r in releases:
         syn = r.get("synopsis") or ""
         if len(syn) > 500:
@@ -155,24 +153,31 @@ def process_releases(releases, max_per_type=30, max_total=200):
     return selected
 
 
-def compute_trending(all_data):
+def compute_trending(all_data, window_days=14):
     """
-    Compute trending titles — titles that appear across multiple days
-    or have high comment counts.
+    Compute trending titles over a rolling recent window (default 14 days)
+    so fresh momentum surfaces instead of all-time historical accumulation.
     """
+    recent_dates = sorted(all_data.keys(), reverse=True)[:window_days]
     title_appearances = Counter()
     title_info = {}
 
-    for date_str, data in all_data.items():
+    for date_str in recent_dates:
+        data = all_data[date_str]
         for r in data.get("releases", []):
-            key = (r.get("title", "").lower().strip(), r.get("media_type", ""))
+            mt = r.get("media_type", "")
+            if mt == "news":
+                continue
+            key = (r.get("title", "").lower().strip(), mt)
+            if not key[0]:
+                continue
             title_appearances[key] += 1
 
             # Keep the most recent version of the info
             if key not in title_info or date_str > title_info[key]["first_seen"]:
                 title_info[key] = {
                     "title": r.get("title", ""),
-                    "media_type": r.get("media_type", ""),
+                    "media_type": mt,
                     "genres": r.get("genres", [])[:3],
                     "synopsis": (r.get("synopsis", "") or "")[:200],
                     "poster_url": r.get("poster_url", ""),
@@ -187,6 +192,7 @@ def compute_trending(all_data):
                             "networks",
                             "runtime_minutes",
                             "score",
+                            "popularity",
                             "platforms",
                             "publisher",
                             "formats",
@@ -196,15 +202,19 @@ def compute_trending(all_data):
                     "first_seen": date_str,
                     "days_seen": title_appearances[key],
                 }
+            else:
+                title_info[key]["days_seen"] = title_appearances[key]
 
-    # Sort by days_seen (multi-day = trending), then by comment count
     trending = sorted(
         title_info.values(),
-        key=lambda t: (t["days_seen"], t.get("comment_count", 0)),
+        key=lambda t: (
+            t["days_seen"],
+            (t.get("metadata") or {}).get("popularity", 0) or 0,
+            t.get("comment_count", 0),
+        ),
         reverse=True,
     )
 
-    # Return top 20 trending
     return trending[:20]
 
 
@@ -220,22 +230,18 @@ def compute_archive_stats(all_data):
     for date_str in sorted(all_data.keys()):
         data = all_data[date_str]
         releases = data.get("releases", [])
-        stats = data.get("source_stats", {})
 
-        # Per-type counts
         type_counts = {}
         for r in releases:
             mt = r.get("media_type", "other")
             type_counts[mt] = type_counts.get(mt, 0) + 1
 
-        date_info = {
+        dates.append({
             "date": date_str,
             "total": len(releases),
             "types": type_counts,
-        }
-        dates.append(date_info)
+        })
 
-        # Weekly grouping (ISO week)
         try:
             dt = datetime.strptime(date_str, "%Y-%m-%d")
             week_key = dt.strftime("%Y-W%W")
@@ -264,7 +270,36 @@ def compute_archive_stats(all_data):
     }
 
 
-def build(generate_seo=True):
+def write_static_sitemap(all_data, docs_dir, max_urls=1000):
+    """Write a newest-first fallback sitemap.xml and robots.txt without creating thousands of static HTML files."""
+    sitemap_entries = []
+    for date_str in sorted(all_data.keys(), reverse=True):
+        for r in all_data[date_str].get("releases", []):
+            page_slug = make_slug(r.get("title", ""), date_str, r.get("media_type", "movie"))
+            if page_slug:
+                sitemap_entries.append((f"https://unreeled.co.za/r/{page_slug}", date_str))
+            if len(sitemap_entries) >= max_urls:
+                break
+        if len(sitemap_entries) >= max_urls:
+            break
+
+    sitemap_xml = '<?xml version="1.0" encoding="UTF-8"?>\n'
+    sitemap_xml += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    sitemap_xml += '  <url><loc>https://unreeled.co.za/</loc><changefreq>daily</changefreq><priority>1.0</priority></url>\n'
+    for url, dt in sitemap_entries:
+        sitemap_xml += f'  <url><loc>{html_lib.escape(url)}</loc><lastmod>{dt}</lastmod><changefreq>weekly</changefreq></url>\n'
+    sitemap_xml += '</urlset>\n'
+
+    with open(docs_dir / "sitemap.xml", "w", encoding="utf-8") as f:
+        f.write(sitemap_xml)
+
+    robots = "User-agent: *\nAllow: /\nSitemap: https://unreeled.co.za/sitemap.xml\n"
+    with open(docs_dir / "robots.txt", "w", encoding="utf-8") as f:
+        f.write(robots)
+    print(f"Wrote newest-first sitemap.xml ({len(sitemap_entries)} URLs) + robots.txt")
+
+
+def build(generate_seo=False):
     project_root = Path(__file__).parent.parent
     docs_dir = project_root / "docs"
 
@@ -273,7 +308,6 @@ def build(generate_seo=True):
     template_file = docs_dir / "template.html"
     output_file = docs_dir / "index.html"
 
-    # Load all release files already copied into docs/data by the workflow.
     all_data = {}
     json_files = sorted(glob.glob(str(data_dir / "releases_*.json")))
 
@@ -294,29 +328,26 @@ def build(generate_seo=True):
             "releases": [],
         }
 
-    # ── Find the latest date ──
     latest_date = max(all_data.keys())
     latest_data = all_data[latest_date]
     print(f"Latest date: {latest_date} ({latest_data.get('total_releases', 0)} releases)")
 
-    # ── Process latest releases for display ──
     latest_releases = process_releases(latest_data.get("releases", []))
-
-    # Keep the full date index available without embedding historical releases.
-    # The browser fetches each archive date from docs/data only when requested.
     sorted_dates_desc = sorted(all_data.keys(), reverse=True)
 
-    # ── Compute trending ──
-    trending = compute_trending(all_data)
-    print(f"Trending titles: {len(trending)}")
+    trending = compute_trending(all_data, window_days=14)
+    print(f"Trending titles (14d rolling): {len(trending)}")
 
-    # ── Compute archive stats ──
     archive = compute_archive_stats(all_data)
     print(
         f"Archive: {len(archive['dates'])} days, {len(archive['weekly'])} weeks, {len(archive['monthly'])} months"
     )
 
-    # ── Build injection payload ──
+    # Load optional upcoming releases (generated by unreeled_ingest.py --upcoming)
+    upcoming_file = data_dir / "upcoming.json"
+    upcoming_data = load_release_file(upcoming_file) if upcoming_file.exists() else None
+    upcoming_releases = (upcoming_data or {}).get("releases", [])[:120]
+
     inject_data = {
         "latest_date": latest_date,
         "built_at": utcnow_iso(),
@@ -329,12 +360,10 @@ def build(generate_seo=True):
         },
         "historical": {},
         "trending": trending,
+        "upcoming": upcoming_releases,
         "archive": archive,
     }
 
-    # Safely serialize JSON for embedding inside a <script> tag.
-    # This prevents content like </script>, <!--, or special separators
-    # from breaking the page and causing JS syntax errors.
     json_str = json.dumps(inject_data, ensure_ascii=False, separators=(",", ":"))
     json_str = (
         json_str
@@ -344,7 +373,6 @@ def build(generate_seo=True):
         .replace("\u2029", "\\u2029")
     )
 
-    # Read the template and inject a single JSON blob for the frontend app.
     if not template_file.exists():
         print(f"ERROR: Template not found at {template_file}")
         return False
@@ -352,7 +380,6 @@ def build(generate_seo=True):
     with open(template_file, "r", encoding="utf-8") as f:
         template = f.read()
 
-    # The frontend reads this injected payload from the placeholder at build time.
     html = template.replace("__RELEASE_DATA_PLACEHOLDER__", json_str)
 
     with open(output_file, "w", encoding="utf-8") as f:
@@ -361,38 +388,40 @@ def build(generate_seo=True):
     file_size = output_file.stat().st_size / 1024
     print(f"Built {output_file} ({file_size:.0f} KB)")
     print(f"  Latest: {len(latest_releases)} releases from {latest_date}")
-    print(f"  Inline historical dates: 0 of {len(all_data)} total")
+    print(f"  Upcoming: {len(upcoming_releases)} releases")
     print(f"  Trending: {len(trending)} titles")
 
     if generate_seo:
         generate_release_pages(all_data, docs_dir)
+    else:
+        write_static_sitemap(all_data, docs_dir)
 
     return True
 
 
 def generate_release_pages(all_data, docs_dir):
-    """Generate individual SEO-friendly HTML pages for each release."""
+    """Generate individual SEO-friendly HTML pages for each release (opt-in legacy mode)."""
     releases_dir = docs_dir / "r"
     releases_dir.mkdir(exist_ok=True)
 
     count = 0
     sitemap_entries = []
 
-    for date_str, data in all_data.items():
+    for date_str in sorted(all_data.keys(), reverse=True):
+        data = all_data[date_str]
         for r in data.get("releases", []):
             title = r.get("title", "")
             if not title:
                 continue
 
             media_type = r.get("media_type", "movie")
-            page_slug = make_release_page_slug(date_str, media_type, title)
+            page_slug = make_slug(title, date_str, media_type)
             if not page_slug:
                 continue
 
-            synopsis = r.get("synopsis", "")
+            synopsis = r.get("synopsis", "") or ""
             genres = ", ".join(r.get("genres", [])[:5])
-            poster = r.get("poster_url", "")
-            meta = r.get("metadata", {})
+            poster = r.get("poster_url", "") or ""
 
             mc_labels = {
                 "movie": "Film",
@@ -409,25 +438,30 @@ def generate_release_pages(all_data, docs_dir):
             type_label = mc_labels.get(media_type, media_type.title())
 
             desc = synopsis[:160] if synopsis else f"New {type_label.lower()} release: {title}"
+            e_title = html_lib.escape(title, quote=True)
+            e_desc = html_lib.escape(desc, quote=True)
+            e_syn = html_lib.escape(synopsis[:300], quote=True)
+            e_genres = html_lib.escape(genres, quote=True)
+            e_poster = html_lib.escape(poster, quote=True)
+            deep_url = f"https://unreeled.co.za/?date={date_str}&slug={page_slug}"
 
-            # Build minimal SEO page that redirects to main app
             html = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title} — {type_label} | UNREELED</title>
-<meta name="description" content="{desc}">
-<meta property="og:title" content="{title} — {type_label} Release">
-<meta property="og:description" content="{desc}">
+<title>{e_title} — {type_label} | UNREELED</title>
+<meta name="description" content="{e_desc}">
+<meta property="og:title" content="{e_title} — {type_label} Release">
+<meta property="og:description" content="{e_desc}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://unreeled.co.za/r/{page_slug}">
 <meta property="og:site_name" content="UNREELED">
-{f'<meta property="og:image" content="{poster}">' if poster else ''}
+{f'<meta property="og:image" content="{e_poster}">' if poster else ''}
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{title} — {type_label} | UNREELED">
-<meta name="twitter:description" content="{desc}">
-{f'<meta name="twitter:image" content="{poster}">' if poster else ''}
+<meta name="twitter:title" content="{e_title} — {type_label} | UNREELED">
+<meta name="twitter:description" content="{e_desc}">
+{f'<meta name="twitter:image" content="{e_poster}">' if poster else ''}
 <link rel="canonical" href="https://unreeled.co.za/r/{page_slug}">
 <style>
 *{{margin:0;padding:0;box-sizing:border-box}}
@@ -447,14 +481,14 @@ h1{{font-size:24px;font-weight:700;letter-spacing:-0.5px;margin-bottom:8px}}
 </head>
 <body>
 <div class="card">
-{f'<img class="poster" src="{poster}" alt="{title}">' if poster else ''}
+{f'<img class="poster" src="{e_poster}" alt="{e_title}">' if poster else ''}
 <div class="info">
 <span class="type">{type_label}</span>
-<h1>{title}</h1>
+<h1>{e_title}</h1>
 <div class="date">Released {date_str}</div>
-{f'<p class="desc">{synopsis[:300]}</p>' if synopsis else ''}
-{f'<div class="genres">{genres}</div>' if genres else ''}
-<a class="cta" href="https://unreeled.co.za">View on UNREELED →</a>
+{f'<p class="desc">{e_syn}</p>' if synopsis else ''}
+{f'<div class="genres">{e_genres}</div>' if genres else ''}
+<a class="cta" href="{deep_url}">View on UNREELED →</a>
 </div>
 <div class="footer">Track daily releases across movies, TV, books, games, anime &amp; more at <a href="https://unreeled.co.za" style="color:#ff6b35">unreeled.co.za</a></div>
 </div>
@@ -465,21 +499,19 @@ h1{{font-size:24px;font-weight:700;letter-spacing:-0.5px;margin-bottom:8px}}
             with open(page_file, "w", encoding="utf-8") as f:
                 f.write(html)
 
-            sitemap_entries.append(f"https://unreeled.co.za/r/{page_slug}")
+            sitemap_entries.append((f"https://unreeled.co.za/r/{page_slug}", date_str))
             count += 1
 
-    # Generate sitemap
     sitemap_xml = '<?xml version="1.0" encoding="UTF-8"?>\n'
     sitemap_xml += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    sitemap_xml += '  <url><loc>https://unreeled.co.za</loc><changefreq>daily</changefreq><priority>1.0</priority></url>\n'
-    for url in sitemap_entries[:5000]:  # Sitemap limit
-        sitemap_xml += f'  <url><loc>{url}</loc><changefreq>weekly</changefreq></url>\n'
-    sitemap_xml += '</urlset>'
+    sitemap_xml += '  <url><loc>https://unreeled.co.za/</loc><changefreq>daily</changefreq><priority>1.0</priority></url>\n'
+    for url, dt in sitemap_entries[:5000]:
+        sitemap_xml += f'  <url><loc>{html_lib.escape(url)}</loc><lastmod>{dt}</lastmod><changefreq>weekly</changefreq></url>\n'
+    sitemap_xml += '</urlset>\n'
 
     with open(docs_dir / "sitemap.xml", "w", encoding="utf-8") as f:
         f.write(sitemap_xml)
 
-    # robots.txt
     robots = "User-agent: *\nAllow: /\nSitemap: https://unreeled.co.za/sitemap.xml\n"
     with open(docs_dir / "robots.txt", "w", encoding="utf-8") as f:
         f.write(robots)
@@ -488,14 +520,18 @@ h1{{font-size:24px;font-weight:700;letter-spacing:-0.5px;margin-bottom:8px}}
     return count
 
 
-# Executable block moved to the very bottom
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Build the Unreeled static site")
     parser.add_argument(
         "--homepage-only",
         action="store_true",
-        help="Build index.html without regenerating individual SEO release pages",
+        help="Build index.html without regenerating individual SEO release pages (now default)",
+    )
+    parser.add_argument(
+        "--generate-seo",
+        action="store_true",
+        help="Also generate static HTML pages in docs/r/ (optional; Cloudflare Worker handles /r/* dynamically)",
     )
     args = parser.parse_args()
-    success = build(generate_seo=not args.homepage_only)
+    success = build(generate_seo=args.generate_seo and not args.homepage_only)
     exit(0 if success else 1)

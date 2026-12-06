@@ -1,13 +1,14 @@
-const CACHE_NAME = 'unreeled-v15';
-const STATIC_ASSETS =[
+const CACHE_NAME = 'unreeled-v16';
+const STATIC_ASSETS = [
   '/',
   '/index.html',
   '/manifest.json',
   '/vendor/supabase.min.js',
   '/assets/merchshake-mark-square.png',
+  '/og-image.png',
 ];
 
-// Install: cache static assets
+// Install: cache core shell assets
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(cache => cache.addAll(STATIC_ASSETS))
@@ -15,7 +16,7 @@ self.addEventListener('install', event => {
   self.skipWaiting();
 });
 
-// Activate: clean old caches
+// Activate: purge older caches
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys().then(keys =>
@@ -25,17 +26,20 @@ self.addEventListener('activate', event => {
   self.clients.claim();
 });
 
-// Fetch: network first, fallback to cache
+// Fetch: network-first for same-origin shell & API; skip third-party & huge archive JSON caching
 self.addEventListener('fetch', event => {
-  // Skip non-GET and Supabase API calls
   if (event.request.method !== 'GET') return;
-  if (event.request.url.includes('supabase.co')) return;
+  const url = new URL(event.request.url);
+
+  // Skip cross-origin requests (posters, Supabase, fonts, analytics) so cache doesn't grow unbounded
+  if (url.origin !== self.location.origin) return;
+  // Don't cache large historical archive JSONs or dynamic API search responses
+  if (url.pathname.startsWith('/data/releases_') || url.pathname.startsWith('/api/')) return;
 
   event.respondWith(
     fetch(event.request)
       .then(response => {
-        // Cache successful responses (and avoid chrome-extension:// errors)
-        if (response.ok && event.request.url.startsWith('http')) {
+        if (response.ok && response.type === 'basic') {
           const clone = response.clone();
           caches.open(CACHE_NAME).then(cache => cache.put(event.request, clone));
         }
@@ -51,8 +55,8 @@ self.addEventListener('push', event => {
   const title = data.title || 'UNREELED';
   const options = {
     body: data.body || 'New releases available!',
-    icon: data.icon || '/favicon.ico',
-    badge: '/favicon.ico',
+    icon: data.icon || '/og-image.png',
+    badge: '/og-image.png',
     tag: 'unreeled-notify',
     data: { url: data.url || '/' },
   };

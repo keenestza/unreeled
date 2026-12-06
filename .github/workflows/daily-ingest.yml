@@ -5,6 +5,9 @@ on:
     - cron: "0 6 * * *"
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   ingest:
     runs-on: ubuntu-latest
@@ -44,8 +47,19 @@ jobs:
           LATEST=$(ls -t scripts/output/releases_*.json | head -1)
           cp "$LATEST" docs/data/latest.json
 
+      - name: Fetch upcoming releases & enrich ZA/Global streaming
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+        run: python scripts/unreeled_upcoming.py --days 14 --out-dir docs/data --enrich docs/data/latest.json
+
       - name: Build site
         run: python scripts/build_site.py
+
+      - name: Sync latest & upcoming releases to Cloudflare D1
+        env:
+          RELEASES_API_URL: ${{ secrets.RELEASES_API_URL }}
+          RELEASES_INGEST_TOKEN: ${{ secrets.RELEASES_INGEST_TOKEN }}
+        run: python scripts/sync_d1.py --latest --upcoming
 
       - name: Commit updated docs
         run: |
