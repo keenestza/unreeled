@@ -1,0 +1,2086 @@
+{
+  "generated_at": "2026-12-07T19:01:19.608664+00:00",
+  "start_date": "2026-12-08",
+  "end_date": "2026-12-21",
+  "total_releases": 98,
+  "releases": [
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "tv",
+      "title": "The Elite: Army Rangers",
+      "release_date": "2026-12-08",
+      "synopsis": "An unprecedented look inside U.S. Army Ranger School, one of the world's most demanding leadership courses. Over 62 grueling days, a class of soldiers pushes through extreme physical and mental challenges to prove they have what it takes to earn one of the military's highest honors: the coveted Ranger Tab",
+      "genres": [
+        "Documentary"
+      ],
+      "metadata": {
+        "original_language": "en",
+        "popularity": 3.3436,
+        "vote_average": 0.0,
+        "tv_release_kind": "series_premiere",
+        "upcoming": true
+      },
+      "poster_url": "",
+      "external_ids": {
+        "tmdb_id": 341792
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "tv",
+      "title": "Accidental Tourist",
+      "release_date": "2026-12-08",
+      "synopsis": "Stephen Mulhern is thrust out of his comfort zone to see if he can truly unearth the adventurer within. Ant & Dec are sending Stephen somewhere he has never been before, in an effort to help to test his resolve and push his boundaries.",
+      "genres": [
+        "Reality"
+      ],
+      "metadata": {
+        "original_language": "en",
+        "popularity": 2.6668,
+        "vote_average": 0.0,
+        "tv_release_kind": "series_premiere",
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/4qSsXKvQXLgw7nXCv1JTaIO9BR.jpg",
+      "external_ids": {
+        "tmdb_id": 285919
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "tv",
+      "title": "Hook Your Heart",
+      "release_date": "2026-12-08",
+      "synopsis": "A retired boxer becomes a young man's coach, unaware his trainee's real goal is to win his heart and his daughter's affection.",
+      "genres": [
+        "Drama",
+        "Action & Adventure"
+      ],
+      "metadata": {
+        "original_language": "th",
+        "popularity": 1.7856,
+        "vote_average": 0.0,
+        "tv_release_kind": "series_premiere",
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/9rmdqjB12ygsjPCQb6m8s3yxZtp.jpg",
+      "external_ids": {
+        "tmdb_id": 307899
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "movie",
+      "title": "Sock It to Me: The Legend of George Schlatter",
+      "release_date": "2026-12-08",
+      "synopsis": "Recalling a seven-decade career as a prolific TV producer and director, George Schlatter created Rowan & Martin’s Laugh-In, the groundbreaking comedy variety hour that launched on NBC in 1968.",
+      "genres": [
+        "Documentary",
+        "Comedy"
+      ],
+      "metadata": {
+        "original_language": "en",
+        "popularity": 1.0106,
+        "vote_average": 0.0,
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/2E8MAcwjM9rRdIYyu0obupGnahV.jpg",
+      "external_ids": {
+        "tmdb_id": 1810582
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "movie",
+      "title": "The Test",
+      "release_date": "2026-12-08",
+      "synopsis": "Caught between a pro bono murder investigation and a law school reunion, Mike Leonardo reconnects with classmates for a weekend to celebrate the past. But when buried secrets surface the reunion curdles into something far more dangerous.",
+      "genres": [
+        "Thriller"
+      ],
+      "metadata": {
+        "original_language": "en",
+        "popularity": 0.8637,
+        "vote_average": 0.0,
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/cvMPS0KaYNHfn3IdiOcxJhHDPxK.jpg",
+      "external_ids": {
+        "tmdb_id": 1736651
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "movie",
+      "title": "Never Use Alone",
+      "release_date": "2026-12-08",
+      "synopsis": "An overdose intervention hotline operator fights to keep callers alive through a relentless overnight shift, racing to dispatch help when voices fall silent. Still haunted by the overdose death of her eldest daughter, Ramona forms raw, intimate connections with callers that force her to confront her own grief and guilt.",
+      "genres": [
+        "Drama"
+      ],
+      "metadata": {
+        "original_language": "en",
+        "popularity": 0.8619,
+        "vote_average": 0.0,
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/w4prXyWOEN4MxEKMrW5BMQ9t3tV.jpg",
+      "external_ids": {
+        "tmdb_id": 1696620
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "movie",
+      "title": "Violette",
+      "release_date": "2026-12-09",
+      "synopsis": "Violette Toussaint, a cemetery caretaker in a small town in Burgundy, is a unique observer and a compassionate listener. Her peaceful life is filled by conversations with quirky cemetery workers and the many visitors who share their stories of love, loss, and life. However, her routine is disrupted when a local police chief arrives at her door with an unusual request. As they grow closer, Violette comes to understand that the truth behind long-buried mysteries in her past must be uncovered if sh",
+      "genres": [
+        "Drama"
+      ],
+      "metadata": {
+        "original_language": "fr",
+        "popularity": 3.8959,
+        "vote_average": 4.5,
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/nZA3tHRA40ZeV33g7JuqaqW04Vm.jpg",
+      "external_ids": {
+        "tmdb_id": 1421967
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "tv",
+      "title": "Yunchu's Vengeance",
+      "release_date": "2026-12-09",
+      "synopsis": "After being betrayed and killed in her first life, noblewoman Yun Chu is given a second chance and returns with a cold, calculated resolve. Using wit and subtle manipulation, she moves through the treacherous royal court to exact revenge on those who ruined her, while fighting to seize control of her own destiny in a world ruled by power and betrayal.",
+      "genres": [
+        "Drama"
+      ],
+      "metadata": {
+        "original_language": "zh",
+        "popularity": 3.3102,
+        "vote_average": 10.0,
+        "tv_release_kind": "series_premiere",
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/w7ESXIZRr53e09X9uJ6QugUk6it.jpg",
+      "external_ids": {
+        "tmdb_id": 310818
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "tv",
+      "title": "Grifters",
+      "release_date": "2026-12-09",
+      "synopsis": "Tired of being broke and buried in family debt, Gabriel is tempted to fall in with his grifter friends, who commit online scams and live the high life.",
+      "genres": [
+        "Drama"
+      ],
+      "metadata": {
+        "original_language": "pt",
+        "popularity": 1.9089,
+        "vote_average": 0.0,
+        "tv_release_kind": "series_premiere",
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/qNFhh1JqBAtJti0w2ztLEvZKvKT.jpg",
+      "external_ids": {
+        "tmdb_id": 336108
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "movie",
+      "title": "Orange-Flavoured Wedding",
+      "release_date": "2026-12-09",
+      "synopsis": "The Puig family has seven children. And today is the wedding of the youngest: Jacques. It's March 1978 in a church in a suburb of Nantes. The father isn't attending the wedding; he's been banished from the family. Jacques is marrying Martine, a young woman who lives in the same neighborhood. It's a love match. But can love heal the wounds of childhood?",
+      "genres": [
+        "Drama",
+        "Comedy"
+      ],
+      "metadata": {
+        "original_language": "fr",
+        "popularity": 1.858,
+        "vote_average": 0.0,
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/zxXlaXcxhDRaKzHEtUIO9rku1j3.jpg",
+      "external_ids": {
+        "tmdb_id": 1563891
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "movie",
+      "title": "Rehearsals for a Revolution",
+      "release_date": "2026-12-09",
+      "synopsis": "Through five portraits of relatives and mentors, five expressions of resistance, Pegah Ahangarani sketches her life story. Drawing from personal archives, home videos, street protests footage, newspapers, and recorded voices, she retraces more than 40 years of Iran’s history. From the early days of 1979, until the war that began in 2026, she pieces together intimate and collective memories, forming the portrait of a country shaped by political repression and in constant hope for a revolution.",
+      "genres": [
+        "Documentary"
+      ],
+      "metadata": {
+        "original_language": "fa",
+        "popularity": 1.619,
+        "vote_average": 0.0,
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/mzocxy2wpTGoStwUlqcfHaNSxm2.jpg",
+      "external_ids": {
+        "tmdb_id": 1666864
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "tv",
+      "title": "The Riot",
+      "release_date": "2026-12-09",
+      "synopsis": "1989 in a newly democratic Poland. A hardened prisoner and a politician on the rise must race to avert bloodshed at Mroki prison, where old ways die hard.",
+      "genres": [
+        "Drama"
+      ],
+      "metadata": {
+        "original_language": "pl",
+        "popularity": 1.4591,
+        "vote_average": 0.0,
+        "tv_release_kind": "series_premiere",
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/dz8ilt25h9BOZ3tHw6JMNzd7Srt.jpg",
+      "external_ids": {
+        "tmdb_id": 338215
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "movie",
+      "title": "Bluefish",
+      "release_date": "2026-12-09",
+      "synopsis": "Fresh out of prison, Gwang-su, a physically impaired ex-thug, returns to his quiet seaside hometown of Yeongdeok. Hardened by years of violence, he drifts through the harbor town doing odd jobs for a small-time gang involved in a shady redevelopment project. After mistakenly assaulting Yeon-jeon, a mute single mother, Gwang-su is confronted with guilt and the fragile humanity he thought he had lost. As an unlikely bond forms between them, he learns that the redevelopment scheme will force her an",
+      "genres": [
+        "Drama",
+        "Action"
+      ],
+      "metadata": {
+        "original_language": "ko",
+        "popularity": 1.4411,
+        "vote_average": 0.0,
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/3800iHKLPlJr0U0yEslMY5wbkXr.jpg",
+      "external_ids": {
+        "tmdb_id": 1653278
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "tv",
+      "title": "Never Have I Spent The Winter With The Romano Brothers",
+      "release_date": "2026-12-09",
+      "synopsis": "Gigi, a big city girl, finally moves into a small town to attend Alaskan High. She intends on not letting anything distract her, especially not boys.",
+      "genres": [
+        "Comedy"
+      ],
+      "metadata": {
+        "original_language": "en",
+        "popularity": 1.391,
+        "vote_average": 0.0,
+        "tv_release_kind": "series_premiere",
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/7TpvPzdpEe4DFPHBENLX5FHKPXP.jpg",
+      "external_ids": {
+        "tmdb_id": 340397
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "movie",
+      "title": "Rewind Barcelona",
+      "release_date": "2026-12-09",
+      "synopsis": "Hascoët, Émile, Léo, and Paul are a rowdy group of teenage skateboarders. They pile into Léo’s mom’s car and drive to Barcelona, the mecca of skateboarding, for their first trip away as almost-adults. They live on vacuum-sealed tortillas, drink warm cans of Lemon Damm, and spend their days and nights at MACBA. The beach might as well not exist, and the Sagrada Família is just something they pass on the way. All that matters is skating, drifting through the city, and burning through those first f",
+      "genres": [
+        "Comedy",
+        "Drama"
+      ],
+      "metadata": {
+        "original_language": "fr",
+        "popularity": 0.9291,
+        "vote_average": 0.0,
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/azYGOnT0gP0GDjoZIIM3nK6PHmf.jpg",
+      "external_ids": {
+        "tmdb_id": 1670376
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "movie",
+      "title": "The Debut",
+      "release_date": "2026-12-10",
+      "synopsis": "When Mona Friedman is cast in a bit part at a small community theater, she transforms from a shy, unassuming housewife into a zealous method actor willing to do anything to protect the artistic integrity of her marginal role—even if it means waging war against the show’s domineering director.",
+      "genres": [
+        "Music",
+        "Comedy",
+        "Drama"
+      ],
+      "metadata": {
+        "original_language": "en",
+        "popularity": 14.4036,
+        "vote_average": 6.0,
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/qk8qWJxM9hZSbSjSoEz0LAzcoPb.jpg",
+      "external_ids": {
+        "tmdb_id": 1391239
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "movie",
+      "title": "Ink",
+      "release_date": "2026-12-10",
+      "synopsis": "After buying a struggling British tabloid in 1969, mogul Rupert Murdoch and editor Larry Lamb band together a group of misfits and visionaries to reshape the image of the news industry as we know it.",
+      "genres": [
+        "Drama",
+        "History"
+      ],
+      "metadata": {
+        "original_language": "en",
+        "popularity": 8.1904,
+        "vote_average": 2.0,
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/aZECpoGsveEXtxogaz0GMiyVB6n.jpg",
+      "external_ids": {
+        "tmdb_id": 1532610
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "tv",
+      "title": "The Murder of JonBenét Ramsey",
+      "release_date": "2026-12-10",
+      "synopsis": "Patsy and John Ramsey navigate grief and scrutiny after their daughter's murder — while a flawed investigation unravels amid conflict and media frenzy.",
+      "genres": [
+        "Drama",
+        "Crime"
+      ],
+      "metadata": {
+        "original_language": "en",
+        "popularity": 8.0358,
+        "vote_average": 0.0,
+        "tv_release_kind": "series_premiere",
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/3kfAjdFEwozdlU341uDnyTpqmVh.jpg",
+      "external_ids": {
+        "tmdb_id": 270596
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "tv",
+      "title": "Timberlake",
+      "release_date": "2026-12-10",
+      "synopsis": "After 30 years of unparalleled success and relentless scrutiny, Justin Timberlake looks at his life today and reckons with the drama, the headlines, and the cost of never slowing down.",
+      "genres": [
+        "Documentary"
+      ],
+      "metadata": {
+        "original_language": "en",
+        "popularity": 2.8293,
+        "vote_average": 0.0,
+        "tv_release_kind": "series_premiere",
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/AiiQODMn4rRUOCrIYEABnKyqbnD.jpg",
+      "external_ids": {
+        "tmdb_id": 343253
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "tv",
+      "title": "Matar a un oso",
+      "release_date": "2026-12-10",
+      "synopsis": "The death of the bear Cachou in the Aran Valley has triggered a criminal investigation—an inquiry of a scale unprecedented in the context of an animal’s death. The suspects are the valley’s own inhabitants, and the valley itself serves as the stage where two worlds collide—the global and the ancestral—and where people of integrity go to great lengths to prevent the mountains from going up in flames.",
+      "genres": [
+        "Mystery",
+        "Drama",
+        "Crime"
+      ],
+      "metadata": {
+        "original_language": "es",
+        "popularity": 2.5167,
+        "vote_average": 0.0,
+        "tv_release_kind": "series_premiere",
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/bRtvuNPAfmDeIVSEvbL6vCqwvCp.jpg",
+      "external_ids": {
+        "tmdb_id": 295276
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "tv",
+      "title": "Grand Hotel by the Sea",
+      "release_date": "2026-12-10",
+      "synopsis": "An eight-episode series centered on the future of the prestigious 'Grand Hotel aan Zee' in Noordwijk, spanning 1912 to 1919. Hotel owner Sandra is determined to transform the Grand Hotel aan Zee within two years into the premier hotel for Europe’s elite along the Dutch coast. In her pursuit, she is confronted with the challenges of being an ambitious woman at the dawn of the 20th century.",
+      "genres": [
+        "Drama"
+      ],
+      "metadata": {
+        "original_language": "nl",
+        "popularity": 2.2586,
+        "vote_average": 0.0,
+        "tv_release_kind": "series_premiere",
+        "upcoming": true
+      },
+      "poster_url": "",
+      "external_ids": {
+        "tmdb_id": 314424
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "tv",
+      "title": "Who the Hell Is Hamish?",
+      "release_date": "2026-12-10",
+      "synopsis": "Inspired by an industrious fraudster, and the group of victims who eventually decided they had had enough of him, the charming and cultured Hamish sets his sights on Bec, a recently divorced single mother with three sons and access to a significant family trust. When Bec notices gaps in his story and some odd behaviour, what starts as private unease widens into something far larger: a pattern of deception spanning continents and suspected of leaving more than $70 million in its wake.",
+      "genres": [
+        "Drama",
+        "Crime"
+      ],
+      "metadata": {
+        "original_language": "en",
+        "popularity": 2.1842,
+        "vote_average": 0.0,
+        "tv_release_kind": "series_premiere",
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/eT2l6bIWCeovWd9DIOGr91m5hxN.jpg",
+      "external_ids": {
+        "tmdb_id": 331480
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "movie",
+      "title": "The Perfect Christmas Date",
+      "release_date": "2026-12-10",
+      "synopsis": "Marie accidentally swaps diaries with a stranger at speed dating. As Christmas approaches, the holiday magic helps her find the right diary, and the right man, to make her Christmas season truly unforgettable.",
+      "genres": [
+        "Romance",
+        "TV Movie"
+      ],
+      "metadata": {
+        "original_language": "en",
+        "popularity": 1.845,
+        "vote_average": 0.0,
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/qoLCxXu3di0bHxwsTMxzcpRoq9s.jpg",
+      "external_ids": {
+        "tmdb_id": 1386749
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "movie",
+      "title": "Permafrost",
+      "release_date": "2026-12-10",
+      "synopsis": "Follows Marcus Tell and Ann Wilding, the Swedish police's most unlikely duo, forced to unite when their seemingly vastly different investigations lead to the same dramatic conclusion: an attack during Stockholm's Nobel Week.",
+      "genres": [
+        "Drama",
+        "Comedy",
+        "Action"
+      ],
+      "metadata": {
+        "original_language": "sv",
+        "popularity": 1.4143,
+        "vote_average": 0.0,
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/fxlJ2rbqyYSDv2dPcMq6pwutwX3.jpg",
+      "external_ids": {
+        "tmdb_id": 1625106
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "movie",
+      "title": "Giaffa The Great",
+      "release_date": "2026-12-10",
+      "synopsis": "Giacomo Falta is a man ignored by everyone, unable to find his place in the world. When he meets the charismatic Giason the Great, the man who embodies everything he has always wanted to be, he makes a dangerous decision, convinced that putting on a different face is all he needs to do to finally be seen. Thus begins a long night, in which the boundary between identity and illusion grows increasingly blurred, to the point where Giacomo's very existence is put at risk.",
+      "genres": [
+        "Drama"
+      ],
+      "metadata": {
+        "original_language": "it",
+        "popularity": 1.1633,
+        "vote_average": 0.0,
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/gT0bV8V9Ta9XF0rvno70Dx6mowe.jpg",
+      "external_ids": {
+        "tmdb_id": 1620872
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "movie",
+      "title": "Yolki 13",
+      "release_date": "2026-12-10",
+      "synopsis": "The stories of people's destinies, intertwined by genuine New Year's magic and sorcery in one grand story, are told through the serial number of the new installment, a symbol of change and transformation. The hero of one of the short stories, filming of which recently concluded in Moscow, is a wayward businessman named Igor, who finds himself caught in a whirlwind of adventures on New Year's Eve: a fortune teller places a curse on him that can only be lifted by reuniting with his daughter, whose",
+      "genres": [
+        "Comedy",
+        "Family"
+      ],
+      "metadata": {
+        "original_language": "ru",
+        "popularity": 1.0715,
+        "vote_average": 0.0,
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/zACvr860cjKyFGKblBybsdGmaut.jpg",
+      "external_ids": {
+        "tmdb_id": 1644597
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "movie",
+      "title": "A Christmas Cookie Caper: A Puzzle Time Mystery",
+      "release_date": "2026-12-10",
+      "synopsis": "When a celebrity baker is found unconscious during Winter Haven's 100th Annual Christmas Cookie Challenge, amateur sleuth Vera Vexley races to clear her friend's name. With stolen recipes, hidden secrets and a cryptic crossword clue leading the way, Vera must solve the mystery before Christmas.",
+      "genres": [
+        "Mystery",
+        "TV Movie"
+      ],
+      "metadata": {
+        "original_language": "en",
+        "popularity": 0.9168,
+        "vote_average": 0.0,
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/kIFtTfggNx3hl3DN6mmp2ZjtSsx.jpg",
+      "external_ids": {
+        "tmdb_id": 1786213
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "movie",
+      "title": "Jani Be Good",
+      "release_date": "2026-12-10",
+      "synopsis": "Ten days after her sister Julia leaves home without a word, Jani (13) wants only one thing: her return. Jani knows her mother, Winnie, is the reason Julia left, and the two are growing distant while Winnie buries her guilt in work. Only Oma, the grandmother, comforts Jani. Unknown to Winnie and Oma, Jani secretly keeps in touch with Julia. Over four December days, Jani must choose: stay silent or confront her mother.",
+      "genres": [
+        "Drama",
+        "Family"
+      ],
+      "metadata": {
+        "original_language": "id",
+        "popularity": 0.869,
+        "vote_average": 0.0,
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/gsDYurbNLdUzqnsjTA9gRR3fl5P.jpg",
+      "external_ids": {
+        "tmdb_id": 1398505
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "movie",
+      "title": "Recep Ivedik 8: On Tab",
+      "release_date": "2026-12-11",
+      "synopsis": "Nurullah’s coffeehouse is on the verge of closing under mounting unpaid tabs. When Recep learns that one of its biggest debtors, Hulusi, was fired and denied his retirement payment, he decides to step in. Taking Hulusi’s place, Recep becomes a security guard for the first time. His new job soon leads him into a string of funny, unexpected, and increasingly complicated adventures in every new role.",
+      "genres": [
+        "Comedy"
+      ],
+      "metadata": {
+        "original_language": "tr",
+        "popularity": 44.9726,
+        "vote_average": 0.0,
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/ceBi43r8lBssQ59hFqWxzN1tJ0s.jpg",
+      "external_ids": {
+        "tmdb_id": 1584720
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "movie",
+      "title": "Bad Day",
+      "release_date": "2026-12-11",
+      "synopsis": "On one of the worst and wildest days of her life, single mom Joy fights to keep one little promise to her daughter.",
+      "genres": [
+        "Comedy",
+        "Action"
+      ],
+      "metadata": {
+        "original_language": "en",
+        "popularity": 9.3773,
+        "vote_average": 0.0,
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/sWtEGYtjxdWnStGDObst0QQK7Ij.jpg",
+      "external_ids": {
+        "tmdb_id": 1515392
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "movie",
+      "title": "Clarissa",
+      "release_date": "2026-12-11",
+      "synopsis": "Across a single day in Lagos, Clarissa prepares to host a high society party at her home, as her complicated past begins to consume her, in the form of now-distant friends and loves from her youth. Simultaneously, Septimus, a young soldier, is haunted by his own memories of the horrors he has witnessed and endured. As perspectives traverse past and present, across the bourgeois and those too easily forgotten by society, a delicate portrait of contemporary Nigeria emerges.",
+      "genres": [
+        "Drama"
+      ],
+      "metadata": {
+        "original_language": "en",
+        "popularity": 8.3565,
+        "vote_average": 9.0,
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/9qS8heXhQdLoyGsqZHHb3HkrK62.jpg",
+      "external_ids": {
+        "tmdb_id": 1630464
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "tv",
+      "title": "Tantara",
+      "release_date": "2026-12-11",
+      "synopsis": "In years of crackdowns and fear, Korea's show world kept the lights on and the dream alive — fighting for a stage where grit could turn to glory.",
+      "genres": [
+        "Drama",
+        "War & Politics"
+      ],
+      "metadata": {
+        "original_language": "ko",
+        "popularity": 7.8874,
+        "vote_average": 0.0,
+        "tv_release_kind": "series_premiere",
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/63basY5kmrmqYRsgV2K6WToZdnl.jpg",
+      "external_ids": {
+        "tmdb_id": 256726
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "movie",
+      "title": "Tender Loving Care",
+      "release_date": "2026-12-11",
+      "synopsis": "Amy, a government child protection worker, moves back with her upbeat best friend Rosie, a social services officer facing daily anger and resentment. Amy's aging parents worry about her happiness while dealing with their own crisis.",
+      "genres": [
+        "Drama",
+        "Comedy"
+      ],
+      "metadata": {
+        "original_language": "en",
+        "popularity": 4.0631,
+        "vote_average": 6.0,
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/ritUkpIiQU1IofeQdG4RFMrSu9J.jpg",
+      "external_ids": {
+        "tmdb_id": 1370191
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "movie",
+      "title": "Bunker",
+      "release_date": "2026-12-11",
+      "synopsis": "When an architect accepts a morally ambiguous project — building a survivalist bunker for a tech billionaire — his wife of 17 years begins to question their relationship.",
+      "genres": [
+        "Drama",
+        "Thriller"
+      ],
+      "metadata": {
+        "original_language": "en",
+        "popularity": 3.7312,
+        "vote_average": 6.0,
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/gPo96q7vKzoCiZlLH4T78FYStk0.jpg",
+      "external_ids": {
+        "tmdb_id": 1473784
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "movie",
+      "title": "The Apothecary Diaries: The Late Lady's Treasure",
+      "release_date": "2026-12-11",
+      "synopsis": "The emperor gives Jinshi an order: He must grant the final wish of a concubine who passed away five years ago by returning her to her homeland. In order to return her to her family, Jinshi examines the remains, only to discover that they're in pristine condition. To solve the mystery of the remains, Jinshi drags Maomao along on a journey to Binan-shu, the southern province ruled by the Bi clan. Maomao is excited to see herbs and medicines she has never seen before, but tensions are high in the a",
+      "genres": [
+        "Animation",
+        "Drama",
+        "Mystery"
+      ],
+      "metadata": {
+        "original_language": "ja",
+        "popularity": 3.4866,
+        "vote_average": 0.0,
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/2EqHHvFwcJLG1cxJTTLwefO3dfT.jpg",
+      "external_ids": {
+        "tmdb_id": 1566920
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "tv",
+      "title": "Garfield",
+      "release_date": "2026-12-11",
+      "synopsis": "Follows Garfield, the lasagna-loving orange cat, along with his owner Jon Arbuckle and Odie the dog, as they navigate daily life and various adventures.",
+      "genres": [
+        "Animation",
+        "Comedy",
+        "Family"
+      ],
+      "metadata": {
+        "original_language": "en",
+        "popularity": 3.2259,
+        "vote_average": 0.0,
+        "tv_release_kind": "series_premiere",
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/5bu2JTptdQDvw4mT3vzHTfV41D2.jpg",
+      "external_ids": {
+        "tmdb_id": 255834
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "movie",
+      "title": "Killing Castro",
+      "release_date": "2026-12-11",
+      "synopsis": "In 1960, Fidel Castro comes to America to speak at the UN. He is invited by Malcolm X to stay in Harlem at the famous Hotel Theresa. Unsure of his intentions, the FBI, CIA and the Mafia, all attempt to eliminate him by any means necessary.",
+      "genres": [
+        "Drama",
+        "History"
+      ],
+      "metadata": {
+        "original_language": "en",
+        "popularity": 2.8803,
+        "vote_average": 4.286,
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/pxiUYMlevGn56mnfPqfADdvo9ab.jpg",
+      "external_ids": {
+        "tmdb_id": 1213643
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "tv",
+      "title": "Riviersonderend",
+      "release_date": "2026-12-11",
+      "synopsis": "This powerful four-part documentary series explores the life and legacy of South Africa’s musical icon, Anton Goosen. From his early defiance against Apartheid’s censorship to his groundbreaking success and influence on Afrikaans rock, it captures Goosen’s remarkable journey. With rare interviews, lost footage, key performances, and rise to fame, it chronicles his revolutionary impact on the music scene – shaping South African culture and music over five decades.",
+      "genres": [
+        "Documentary"
+      ],
+      "metadata": {
+        "original_language": "af",
+        "popularity": 2.5919,
+        "vote_average": 0.0,
+        "tv_release_kind": "series_premiere",
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/iy1GQuLSNT7Opxs36WXzWDmh1OZ.jpg",
+      "external_ids": {
+        "tmdb_id": 341831
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "tv",
+      "title": "Dr. Hassan",
+      "release_date": "2026-12-11",
+      "synopsis": "An eccentric genius doctor unravels complex medical mysteries with a team of specialists, all the while navigating their own personal dynamics.",
+      "genres": [
+        "Drama"
+      ],
+      "metadata": {
+        "original_language": "hi",
+        "popularity": 2.1885,
+        "vote_average": 0.0,
+        "tv_release_kind": "series_premiere",
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/1itkQt5zUclSi1lagsY9O7TfgYw.jpg",
+      "external_ids": {
+        "tmdb_id": 283356
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "movie",
+      "title": "Proxies",
+      "release_date": "2026-12-11",
+      "synopsis": "A man walks into a police station with a confession, but soon reveals a larger scheme that sets off a twisted game connected to an impossible murder.",
+      "genres": [
+        "Thriller"
+      ],
+      "metadata": {
+        "original_language": "es",
+        "popularity": 1.9079,
+        "vote_average": 0.0,
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/90DQ2n1DbTsJSYowJAVynB0Kmtd.jpg",
+      "external_ids": {
+        "tmdb_id": 1623160
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "movie",
+      "title": "Mysaa",
+      "release_date": "2026-12-11",
+      "synopsis": "Unafraid of war and unwilling to stop until she finds that one answer. She carries no doubts. Only the ache of an answer she's searched her whole life.",
+      "genres": [
+        "Action",
+        "Drama",
+        "Thriller"
+      ],
+      "metadata": {
+        "original_language": "te",
+        "popularity": 1.7017,
+        "vote_average": 0.0,
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/rJa7VbffwJcGatv7bFISTlma5FQ.jpg",
+      "external_ids": {
+        "tmdb_id": 1504630
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "tv",
+      "title": "Endless River",
+      "release_date": "2026-12-11",
+      "synopsis": "This powerful four-part documentary series explores the life and legacy of South Africa’s musical icon, Anton Goosen. From his early defiance against Apartheid’s censorship to his groundbreaking success and influence on Afrikaans rock, it captures Goosen’s remarkable journey. With rare interviews, lost footage, key performances, and rise to fame, it chronicles his revolutionary impact on the music scene – shaping South African culture and music over five decades.",
+      "genres": [
+        "Documentary"
+      ],
+      "metadata": {
+        "original_language": "af",
+        "popularity": 1.5194,
+        "vote_average": 0.0,
+        "tv_release_kind": "series_premiere",
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/1ktO6ktENlLZ5fFGSyeYM54I2DU.jpg",
+      "external_ids": {
+        "tmdb_id": 342166
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "movie",
+      "title": "Paathira Kurukkan",
+      "release_date": "2026-12-11",
+      "synopsis": "When a bizarre crisis traps two police officers, a Hindu monk, and a traditional Muslim man together, their unlikely alliance sparks a chain of humorous misadventures as they try to escape.",
+      "genres": [
+        "Comedy",
+        "Drama"
+      ],
+      "metadata": {
+        "original_language": "ml",
+        "popularity": 1.4238,
+        "vote_average": 0.0,
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/tru2W9xDeHLejVNRCwoLv1Umw38.jpg",
+      "external_ids": {
+        "tmdb_id": 1752428
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "movie",
+      "title": "Padayaatra",
+      "release_date": "2026-12-11",
+      "synopsis": "It is the story of an individual's experiments with truth - a doctor who wants to live an ethical life in his profession and also as a human being. Dr Devadas comes from a poor family. His widowed mother had to put up with a lot of struggles to educate him and make him a doctor. True to his humble beginnings and struggles in life.",
+      "genres": [
+        "Drama"
+      ],
+      "metadata": {
+        "original_language": "ml",
+        "popularity": 1.3142,
+        "vote_average": 0.0,
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/AgFM1BxXqTDMD453y9w7A9w8ZZz.jpg",
+      "external_ids": {
+        "tmdb_id": 1569041
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "movie",
+      "title": "Straight Circle",
+      "release_date": "2026-12-11",
+      "synopsis": "A pair of enemy soldiers stationed on a remote border in a vast featureless desert descend into a state of profound disorientation after forgetting which side of the border is which. As they grapple with their identities, loyalties, and the absurdity of their situation, their isolation slowly gives way to an unfathomable nightmare that will blur the line between friend and foe.",
+      "genres": [
+        "Comedy",
+        "War",
+        "Drama"
+      ],
+      "metadata": {
+        "original_language": "en",
+        "popularity": 1.3058,
+        "vote_average": 0.0,
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/urCuGTKuKxMCwyyq8hRwxEZmm5I.jpg",
+      "external_ids": {
+        "tmdb_id": 1433601
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "movie",
+      "title": "Idupu Kayitham",
+      "release_date": "2026-12-11",
+      "synopsis": "",
+      "genres": [
+        "Romance",
+        "Comedy",
+        "Drama"
+      ],
+      "metadata": {
+        "original_language": "te",
+        "popularity": 1.1447,
+        "vote_average": 0.0,
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/obRjpzvsDQFgYrlOh9H1cpl5RKT.jpg",
+      "external_ids": {
+        "tmdb_id": 1619638
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "movie",
+      "title": "Earth Song",
+      "release_date": "2026-12-11",
+      "synopsis": "Rojin, a Kurdish-Finnish woman in Helsinki, faces upheaval when her father unexpectedly visits, forcing her to confront her past. Her family life with husband Ferhat and adopted daughter Azad unravels, revealing a complicated history.",
+      "genres": [
+        "Drama"
+      ],
+      "metadata": {
+        "original_language": "fi",
+        "popularity": 1.0728,
+        "vote_average": 0.0,
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/3myLEPWtlNzBzB8bIZxf7DDdMdo.jpg",
+      "external_ids": {
+        "tmdb_id": 1204010
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "movie",
+      "title": "Duped (The Jezbel Experience)",
+      "release_date": "2026-12-11",
+      "synopsis": "Alexandria Wright meets Elijah Martinez and the demonic journey begins. Elijah Martinez finds himself ensnared in a romantic involvement with Alexandria Wright, an unfaithful Covert Narcissist. She convinces him they are soulmates and they take a vow before God for His blessing with the penalty of betrayal being death. After years pass, Alexandria forgets the vows and begins cheating behind Elijah's back. Just a week before Christmas, she abruptly betrays him. To his astonishment, she swiftly tr",
+      "genres": [
+        "Drama",
+        "Horror",
+        "Thriller"
+      ],
+      "metadata": {
+        "original_language": "en",
+        "popularity": 1.0665,
+        "vote_average": 0.0,
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/baGjpoypvlXFp0oh2PTC3R9ZjlQ.jpg",
+      "external_ids": {
+        "tmdb_id": 1250854
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "movie",
+      "title": "Thevar",
+      "release_date": "2026-12-11",
+      "synopsis": "Three young people from diverse backgrounds pursue their dreams until a mystical statue rumored to have miraculous powers disrupts their paths, sparking a chain of comedic and magical happenings.",
+      "genres": [
+        "Fantasy",
+        "Comedy"
+      ],
+      "metadata": {
+        "original_language": "ml",
+        "popularity": 1.0362,
+        "vote_average": 0.0,
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/6U8MkwIrqPxk3tN8zM7DeCajcX9.jpg",
+      "external_ids": {
+        "tmdb_id": 1826744
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "movie",
+      "title": "Mr & Mrs Grey",
+      "release_date": "2026-12-11",
+      "synopsis": "Beneath the surface of Chahat and Manav’s marriage lies a world of desire, obsession and secrets. As love turns into a dangerous game, the line between what’s right and what’s wrong begins to blur.  Because in their world, nothing is black or white. Everything is Grey.",
+      "genres": [
+        "Drama",
+        "Mystery",
+        "Thriller"
+      ],
+      "metadata": {
+        "original_language": "hi",
+        "popularity": 0.9781,
+        "vote_average": 0.0,
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/cQH3XPV97MLdJ5oEmWFW66zCJMp.jpg",
+      "external_ids": {
+        "tmdb_id": 1815854
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "movie",
+      "title": "Tunnel 26: The Curse Beneath the Mountain",
+      "release_date": "2026-12-11",
+      "synopsis": "When an event triggers a blockage of tunnel in a hydro power project in Bhutan, frantic rescue teams from Nepal and Bhutan race against time to save the trapped workers and students unaware that an ancient gate has been unsealed and the survivors are battling not just the rubble, but a rising tide of possession and karmic doom.",
+      "genres": [
+        "Horror",
+        "Thriller"
+      ],
+      "metadata": {
+        "original_language": "dz",
+        "popularity": 0.9728,
+        "vote_average": 0.0,
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/96LpeLphjpZHnavo2IcXQRhYu11.jpg",
+      "external_ids": {
+        "tmdb_id": 1750538
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "movie",
+      "title": "Dos + Dos",
+      "release_date": "2026-12-11",
+      "synopsis": "Adrián and Julieta are a model married couple… on the surface. He’s a renowned plastic surgeon with an easily bruised ego. She’s a weather presenter who has spent years forecasting emotional storms at home. After seventeen years together, their conversations feel more like boxing matches than romantic dates. Until dinner with their best friends, Tomás and Silvia, changes the rules of the game. Over a glass of wine, their friends announce with beaming smiles that they’re swingers. They swap partn",
+      "genres": [
+        "Comedy"
+      ],
+      "metadata": {
+        "original_language": "es",
+        "popularity": 0.9662,
+        "vote_average": 0.0,
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/5UXx14uJl8nh7k67fCWJ17mrInU.jpg",
+      "external_ids": {
+        "tmdb_id": 1605999
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "movie",
+      "title": "#ihatemybf",
+      "release_date": "2026-12-11",
+      "synopsis": "Max and his girlfriend walk home after a night of partying and have to face the current status of their relationship.",
+      "genres": [
+        "Thriller",
+        "Drama",
+        "Romance"
+      ],
+      "metadata": {
+        "original_language": "en",
+        "popularity": 0.935,
+        "vote_average": 0.0,
+        "upcoming": true
+      },
+      "poster_url": "",
+      "external_ids": {
+        "tmdb_id": 1827201
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "movie",
+      "title": "the eternal sunshine diaries: the making of the tour",
+      "release_date": "2026-12-11",
+      "synopsis": "The documentary follows Ariana Grande during the 30 days before the opening of her sold-out tour, capturing the intense preparations as she and her team work to bring the ambitious production to life. Alongside the tour preparations, Ariana is completing her eighth studio album, offering an intimate glimpse into her creative process during an important chapter of her career.",
+      "genres": [
+        "Documentary",
+        "Music"
+      ],
+      "metadata": {
+        "original_language": "en",
+        "popularity": 0.8771,
+        "vote_average": 0.0,
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/1axfahrNnrMKjDRzhPFPFwPlorv.jpg",
+      "external_ids": {
+        "tmdb_id": 1842604
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "movie",
+      "title": "The Canary's Lullaby",
+      "release_date": "2026-12-11",
+      "synopsis": "In a storm-scared village, 70-year-old Tae lives a quiet life until she rescues Haru, a mysterious mountain creature. As she feeds and nurtures him with her wanzi, she finds a renewed sense of purpose. However, when rumors of a monster spread, fear turns the villagers against them. Tae is forcibly hospitalized, and Haru is hunted as a harbinger of disaster. To protect him, she stages a fake funeral. When a new storm strikes, Tae must learn that love is not possession but letting go.",
+      "genres": [
+        "Drama",
+        "Comedy"
+      ],
+      "metadata": {
+        "original_language": "ja",
+        "popularity": 0.8756,
+        "vote_average": 0.0,
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/mn6nfBD3ZZCEUh9YQFtI8RCybvx.jpg",
+      "external_ids": {
+        "tmdb_id": 1620525
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "tv",
+      "title": "Sempre Desbravador",
+      "release_date": "2026-12-12",
+      "synopsis": "",
+      "genres": [
+        "Drama",
+        "Action & Adventure",
+        "Mystery"
+      ],
+      "metadata": {
+        "original_language": "pt",
+        "popularity": 1.5693,
+        "vote_average": 0.0,
+        "tv_release_kind": "series_premiere",
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/uRwS5pVgpYpd8dCawAJT3TE0hN7.jpg",
+      "external_ids": {
+        "tmdb_id": 338868
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "movie",
+      "title": "the eternal sunshine tour",
+      "release_date": "2026-12-12",
+      "synopsis": "In Ariana Grande's long-awaited return to the stage, she journeys through the collapse of her reality, a cosmic rebirth, a reconnection with her inner child, and the memories that shaped her. She transforms the Eternal Sunshine Tour into a cinematic celebration of healing, connection, and the music that has defined her life.",
+      "genres": [
+        "Music"
+      ],
+      "metadata": {
+        "original_language": "en",
+        "popularity": 1.4229,
+        "vote_average": 0.0,
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/snc1ZpcrS1ZENVNiAbpbWA2HbTN.jpg",
+      "external_ids": {
+        "tmdb_id": 1841136
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "movie",
+      "title": "THIS SYMPHONY MAY CONTAIN HOPE.",
+      "release_date": "2026-12-13",
+      "synopsis": "RAYE brings her acclaimed album THIS MUSIC MAY CONTAIN HOPE. to the big screen in a breathtaking orchestral experience filmed at London’s Royal Albert Hall. Joined by 117 musicians, she reimagines the album in a powerful four-act journey through love, loss, faith, joy and the complexities of being human. Blending cinematic grandeur with intimate, heartfelt moments, this extraordinary performance celebrates family, resilience and the healing power of music.",
+      "genres": [
+        "Music"
+      ],
+      "metadata": {
+        "original_language": "en",
+        "popularity": 1.2236,
+        "vote_average": 0.0,
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/5V5VEgSGH3rg5eMwfNseirCCiZI.jpg",
+      "external_ids": {
+        "tmdb_id": 1832527
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "movie",
+      "title": "A Very Evergreen Christmas",
+      "release_date": "2026-12-13",
+      "synopsis": "Abby inherits her aunt's tree farm under the condition she spends two weeks working there. With the help from Ethan, the farm's longtime caretaker and Abby's best childhood friend, Abby learns that the farm is much more than just a place.",
+      "genres": [
+        "TV Movie",
+        "Comedy",
+        "Romance"
+      ],
+      "metadata": {
+        "original_language": "en",
+        "popularity": 0.9232,
+        "vote_average": 0.0,
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/zz3CDYZXXnKiBaG2mlLhcW6API1.jpg",
+      "external_ids": {
+        "tmdb_id": 1702318
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "movie",
+      "title": "Batman: Knightfall Part 2: Knightquest",
+      "release_date": "2026-12-14",
+      "synopsis": "Batman lies broken at the hands of the villainous mastermind Bane. With Bruce Wayne paralyzed from the waist down and unable to continue as Batman, a new successor must be chosen to defend Gotham City. Jean-Paul Valley, the man also known as Azrael, must take up the mantle of the Batman. But will his more violent methods be enough to stop Bane?",
+      "genres": [
+        "Animation",
+        "Action",
+        "Adventure"
+      ],
+      "metadata": {
+        "original_language": "en",
+        "popularity": 7.3797,
+        "vote_average": 0.0,
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/9jGwTCEYaOg3xxnKFaL5ukVexLp.jpg",
+      "external_ids": {
+        "tmdb_id": 1389765
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "tv",
+      "title": "Kireedam: Vilkkappetta Swapnangal",
+      "release_date": "2026-12-14",
+      "synopsis": "",
+      "genres": [],
+      "metadata": {
+        "original_language": "ml",
+        "popularity": 2.5338,
+        "vote_average": 0.0,
+        "tv_release_kind": "series_premiere",
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/u4PzCIWiuGk8sKDVavJhZIaOwcE.jpg",
+      "external_ids": {
+        "tmdb_id": 341964
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "tv",
+      "title": "警是個大佬",
+      "release_date": "2026-12-14",
+      "synopsis": "After a gang leader is left in a coma, his soul possesses a traffic officer, forcing the unlikely pair to uncover a betrayal and protect his daughter from a deadly struggle for control of the organization.",
+      "genres": [
+        "Drama"
+      ],
+      "metadata": {
+        "original_language": "cn",
+        "popularity": 1.9787,
+        "vote_average": 0.0,
+        "tv_release_kind": "series_premiere",
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/iVYiUuw0ygDOKHfP3I8ygrCPCAW.jpg",
+      "external_ids": {
+        "tmdb_id": 341265
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "tv",
+      "title": "Madam Police",
+      "release_date": "2026-12-14",
+      "synopsis": "Meet the silly and strict cops of Maddam Police as they crack cases their own way.",
+      "genres": [
+        "Crime",
+        "Drama",
+        "Comedy"
+      ],
+      "metadata": {
+        "original_language": "ta",
+        "popularity": 1.7621,
+        "vote_average": 0.0,
+        "tv_release_kind": "series_premiere",
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/dP8af4b7nCb1TK7utlp7MvhYl8q.jpg",
+      "external_ids": {
+        "tmdb_id": 339001
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "movie",
+      "title": "WWE Raw: John Cena Classic",
+      "release_date": "2026-12-14",
+      "synopsis": "History is made with the inaugural John Cena Classic on a special edition of Monday Night Raw.",
+      "genres": [
+        "Action",
+        "Drama"
+      ],
+      "metadata": {
+        "original_language": "en",
+        "popularity": 1.2299,
+        "vote_average": 0.0,
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/7nrFNPsMTVu1WqBUvdAuC6hGVgp.jpg",
+      "external_ids": {
+        "tmdb_id": 1824267
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "movie",
+      "title": "Dune: Part Three",
+      "release_date": "2026-12-15",
+      "synopsis": "Nearly two decades after he seized control of the Imperium, Paul Atreides is now a ruthless Emperor, and must face the consequences of his reign as old allies return, terrifying new threats emerge, and betrayal lurks in every shadow. Haunted by visions of Imperial collapse and the reappearance of his long-lost love, Paul is drawn into a sweeping conspiracy, with Chani at the heart of its unfolding mystery. As enemies close in, Paul must confront the true cost of power and the fate of those he lo",
+      "genres": [
+        "Science Fiction",
+        "Adventure"
+      ],
+      "metadata": {
+        "original_language": "en",
+        "popularity": 106.4951,
+        "vote_average": 0.0,
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/d43fvHQsIMa4kpyhKXw0haEJIvI.jpg",
+      "external_ids": {
+        "tmdb_id": 1170608
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "tv",
+      "title": "Esref Tek",
+      "release_date": "2026-12-15",
+      "synopsis": "Set before the events of Eşref Rüya, Eşref Tek follows Eşref’s early years in the criminal underworld and his alliance with Kadir. The series explores the past, choices, and relationships that shaped Eşref into the man he would become.",
+      "genres": [
+        "Action & Adventure",
+        "Crime"
+      ],
+      "metadata": {
+        "original_language": "tr",
+        "popularity": 38.2975,
+        "vote_average": 0.0,
+        "tv_release_kind": "series_premiere",
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/e1hj14Ry0CnYeZfcheKbpt2LXXz.jpg",
+      "external_ids": {
+        "tmdb_id": 337372
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "tv",
+      "title": "Hamal",
+      "release_date": "2026-12-15",
+      "synopsis": "",
+      "genres": [
+        "Drama"
+      ],
+      "metadata": {
+        "original_language": "tr",
+        "popularity": 2.7381,
+        "vote_average": 0.0,
+        "tv_release_kind": "series_premiere",
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/9T8W30rtKmoXctAUJn4UaAqEXBX.jpg",
+      "external_ids": {
+        "tmdb_id": 337982
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "tv",
+      "title": "Sunshine Girls",
+      "release_date": "2026-12-15",
+      "synopsis": "A sudden move from NYC to California lands go-getter Olivia at Valley High, where influencer Riley and horse-loving Taylor shake up her freshman year.",
+      "genres": [
+        "Drama"
+      ],
+      "metadata": {
+        "original_language": "en",
+        "popularity": 2.0971,
+        "vote_average": 0.0,
+        "tv_release_kind": "series_premiere",
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/kH9nmA3spXyBqJ6UaWtFL23sB8Y.jpg",
+      "external_ids": {
+        "tmdb_id": 331822
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "movie",
+      "title": "Cheer Bloody Murder",
+      "release_date": "2026-12-15",
+      "synopsis": "Cheerleaders attending a cheer camp are stalked by a masked murder.",
+      "genres": [
+        "Horror"
+      ],
+      "metadata": {
+        "original_language": "en",
+        "popularity": 1.0423,
+        "vote_average": 0.0,
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/uNRTwFqQTjvk159vqMlGBBuaiyt.jpg",
+      "external_ids": {
+        "tmdb_id": 926382
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "movie",
+      "title": "True to the Game: Quadir's Redemption",
+      "release_date": "2026-12-15",
+      "synopsis": "Gena and Quadir continue to establish their life together amid Quadir's complicated ties to the drug world. Questions surrounding Gena's baby threaten to permanently change their relationship.",
+      "genres": [
+        "Crime",
+        "Drama",
+        "Thriller"
+      ],
+      "metadata": {
+        "original_language": "en",
+        "popularity": 0.8781,
+        "vote_average": 0.0,
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/rB7gt1YwQ8ebtbMrFIkXPwqk5AK.jpg",
+      "external_ids": {
+        "tmdb_id": 1812061
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "movie",
+      "title": "Avengers: Doomsday",
+      "release_date": "2026-12-16",
+      "synopsis": "Beloved heroes from three distinct universes are set on a deadly collision course and face an existential threat unlike anything they've ever encountered.",
+      "genres": [
+        "Science Fiction",
+        "Action",
+        "Adventure"
+      ],
+      "metadata": {
+        "original_language": "en",
+        "popularity": 314.5889,
+        "vote_average": 0.0,
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/jzPwsojjFStf5lR5Nm07w2hH56G.jpg",
+      "external_ids": {
+        "tmdb_id": 1003596
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "movie",
+      "title": "Give Me Some Sugah",
+      "release_date": "2026-12-16",
+      "synopsis": "A Chicago bakery owner is stunned by a miraculous discovery that challenges her to reclaim lost time, heal old wounds, and find purpose in the unexpected.",
+      "genres": [
+        "Drama"
+      ],
+      "metadata": {
+        "original_language": "en",
+        "popularity": 4.7035,
+        "vote_average": 0.0,
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/jCo0WJZtVqAlNfgB4mthc5yGyuy.jpg",
+      "external_ids": {
+        "tmdb_id": 1559982
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "movie",
+      "title": "Viva Carmen",
+      "release_date": "2026-12-16",
+      "synopsis": "1845, Seville, a pulsating town of sailors and small-time crooks. Teenage Salvador, assistant to the gifted knife grinder Antonio, encounters a captivating young gypsy woman, Carmen. Her stunning beauty and independent spirit set the town abuzz, but Antonio's mystical ability to glimpse the future in sharpened blades foretells a tragic fate for Carmen at the hands of a soldier, José. With unwavering resolve, Salvador musters an eclectic band of misfit street kids, led by the spirited Belén, to c",
+      "genres": [
+        "Animation",
+        "Music",
+        "Drama",
+        "Adventure"
+      ],
+      "metadata": {
+        "original_language": "fr",
+        "popularity": 1.6406,
+        "vote_average": 0.0,
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/iQi9sswCkXsaY30eG3eMZj93hqC.jpg",
+      "external_ids": {
+        "tmdb_id": 1061821
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "movie",
+      "title": "Bad Medicine",
+      "release_date": "2026-12-16",
+      "synopsis": "Bad Medicine follows the trail of hard evidence while laying out a step-by-step exposé of the tricks and tactics used to capture and control entire populations. Without understanding these methods we will remain vulnerable to future psychological operations.",
+      "genres": [
+        "Documentary"
+      ],
+      "metadata": {
+        "original_language": "en",
+        "popularity": 1.5222,
+        "vote_average": 0.0,
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/ubyaLDaTv5jt9SAmUFfBA7xJXgh.jpg",
+      "external_ids": {
+        "tmdb_id": 1826761
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "movie",
+      "title": "Six Months in a Pink and Blue Building",
+      "release_date": "2026-12-16",
+      "synopsis": "Mexico City, early 90s. The day Bruno turns 11, his growing feelings for his best friend Vladimir clash with the sudden announcement that his father has HIV. Like in salsa songs, his family tries to sing and dance their pain away. Thirty years later, Bruno films and reimagine the memory of what he could not quite perceive as a child.",
+      "genres": [
+        "Drama"
+      ],
+      "metadata": {
+        "original_language": "es",
+        "popularity": 1.4347,
+        "vote_average": 0.0,
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/lyLZDgacnDkTFWIkWr9iiASLb4z.jpg",
+      "external_ids": {
+        "tmdb_id": 1025407
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "tv",
+      "title": "ted: the animated series",
+      "release_date": "2026-12-17",
+      "synopsis": "Now with families of their own, lovable stoners John and Ted continue enabling each other's bad ideas about marriage, parenting and adulthood.",
+      "genres": [
+        "Animation",
+        "Comedy"
+      ],
+      "metadata": {
+        "original_language": "en",
+        "popularity": 5.7187,
+        "vote_average": 0.0,
+        "tv_release_kind": "series_premiere",
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/xG2uaXJfosfKPUzO3ZkaOgECvYy.jpg",
+      "external_ids": {
+        "tmdb_id": 291074
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "tv",
+      "title": "Quiztopia",
+      "release_date": "2026-12-17",
+      "synopsis": "In an alternate Japan, a charismatic host runs a deadly quiz where winners get any wish and losers pay dearly. His world unravels when rebels target him.",
+      "genres": [
+        "Sci-Fi & Fantasy",
+        "Action & Adventure",
+        "Drama"
+      ],
+      "metadata": {
+        "original_language": "ja",
+        "popularity": 3.5547,
+        "vote_average": 0.0,
+        "tv_release_kind": "series_premiere",
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/3L8El6VH4CL1pdz9JgnGsHXeGra.jpg",
+      "external_ids": {
+        "tmdb_id": 283220
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "tv",
+      "title": "Lust",
+      "release_date": "2026-12-17",
+      "synopsis": "Sold into the care of an unreadable, powerful man to clear a massive debt, Talay navigates a blurring line between duty and dangerous desire.",
+      "genres": [
+        "Drama"
+      ],
+      "metadata": {
+        "original_language": "th",
+        "popularity": 2.6467,
+        "vote_average": 0.0,
+        "tv_release_kind": "series_premiere",
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/sUU0IiCvSwHgo1YrPmVh3k32lh.jpg",
+      "external_ids": {
+        "tmdb_id": 305156
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "tv",
+      "title": "Unaccustomed Earth",
+      "release_date": "2026-12-17",
+      "synopsis": "When a health crisis forces a devoted mother and her family to return to the US, she confronts buried desires that upend her Indian American community.",
+      "genres": [
+        "Drama"
+      ],
+      "metadata": {
+        "original_language": "en",
+        "popularity": 2.4626,
+        "vote_average": 0.0,
+        "tv_release_kind": "series_premiere",
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/woKoBzADQDl6roxcCERAnGLgYf9.jpg",
+      "external_ids": {
+        "tmdb_id": 289729
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "tv",
+      "title": "Hide and See!",
+      "release_date": "2026-12-17",
+      "synopsis": "When a murder lands on a fearless journalist's desk, a sleepy small town's tangled bonds and buried secrets come undone, one devastating truth at a time.",
+      "genres": [
+        "Drama",
+        "Crime"
+      ],
+      "metadata": {
+        "original_language": "tr",
+        "popularity": 1.7887,
+        "vote_average": 0.0,
+        "tv_release_kind": "series_premiere",
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/k9SMusl7aw4yLe4n4s58c9pYmTO.jpg",
+      "external_ids": {
+        "tmdb_id": 320759
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "tv",
+      "title": "OROUQ AL MELH",
+      "release_date": "2026-12-17",
+      "synopsis": "Every crime poses a question. Every clue signals a dangerous answer. As law enforcement and criminals engage in a battle of intellect and deception, the pursuit of justice becomes a test of who can read between the lies.",
+      "genres": [
+        "Crime",
+        "Drama"
+      ],
+      "metadata": {
+        "original_language": "ar",
+        "popularity": 1.664,
+        "vote_average": 0.0,
+        "tv_release_kind": "series_premiere",
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/tUFAy5HDUztZ098ICRR9RLQu2ZG.jpg",
+      "external_ids": {
+        "tmdb_id": 341985
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "movie",
+      "title": "Chor Nikal Ke Bhaga 2",
+      "release_date": "2026-12-17",
+      "synopsis": "Cornered and on the run, master thief Neha faces vengeful enemies who blackmail her into pulling off an impossible cruise heist: swiping a royal crown.",
+      "genres": [
+        "Action",
+        "Thriller"
+      ],
+      "metadata": {
+        "original_language": "hi",
+        "popularity": 1.5265,
+        "vote_average": 0.0,
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/9SmqfBuxlnybVeeV0IziY4N2rCv.jpg",
+      "external_ids": {
+        "tmdb_id": 1417487
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "movie",
+      "title": "Hijamat",
+      "release_date": "2026-12-17",
+      "synopsis": "Fifty-year-old Murad’s life is shaken to the core when he learns that his younger brother is gay. Murad would like to support his brother, but their traditional Muslim family is against it. As a result, he finds himself subjected to pressures from all sides – from his father, who has close ties to the local imam, and from his brother’s circle of friends as well. He would like to help everyone, but as he slowly falls into a spiral of conflicts and mounting difficulties, he finds that he, too, is ",
+      "genres": [
+        "Drama"
+      ],
+      "metadata": {
+        "original_language": "de",
+        "popularity": 1.5039,
+        "vote_average": 0.0,
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/9ogOaLikTv2ZVxK2lImbOsJ3N1R.jpg",
+      "external_ids": {
+        "tmdb_id": 1706730
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "tv",
+      "title": "The Outcast Becomes Everyone's Bias",
+      "release_date": "2026-12-17",
+      "synopsis": "Outcast Lee Hoon's miserable life slowly brightens as more and more people stand by him. ※AI-generated scenes included.",
+      "genres": [
+        "Drama",
+        "Mystery",
+        "Comedy"
+      ],
+      "metadata": {
+        "original_language": "ko",
+        "popularity": 1.2762,
+        "vote_average": 0.0,
+        "tv_release_kind": "series_premiere",
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/oblJ5m7RFaWSsaoXslwHgOOQyxv.jpg",
+      "external_ids": {
+        "tmdb_id": 338742
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "movie",
+      "title": "For Better And For Worse",
+      "release_date": "2026-12-17",
+      "synopsis": "A group of friends, and the power of memory.",
+      "genres": [
+        "Drama"
+      ],
+      "metadata": {
+        "original_language": "it",
+        "popularity": 1.0655,
+        "vote_average": 0.0,
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/3JMWodmlFZj0SFzQ1z03pHFlh3A.jpg",
+      "external_ids": {
+        "tmdb_id": 1632174
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "tv",
+      "title": "Frisco King",
+      "release_date": "2026-12-18",
+      "synopsis": "New Orleans gangster Russell Lee Washington Jr. lands in Frisco, Texas, where he transforms small hustles into big business, with the help of an ambitious protégé, a loyal driver, and a growing network of eccentric partners.",
+      "genres": [
+        "Crime",
+        "Drama",
+        "Comedy"
+      ],
+      "metadata": {
+        "original_language": "en",
+        "popularity": 6.5446,
+        "vote_average": 0.0,
+        "tv_release_kind": "series_premiere",
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/9wNdTWthGpTZZaOBKlO07pK77pU.jpg",
+      "external_ids": {
+        "tmdb_id": 296244
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "tv",
+      "title": "Dégage",
+      "release_date": "2026-12-18",
+      "synopsis": "During a sweltering Montreal summer, two childhood friends reunite after a trip fraught with ambiguity. Between festive evenings at the skatepark, shocking revelations, and unsettling intimacy, Oli and Malik search for balance and meaning in their lives. Dégage encapsulates the exuberance of early twenties, the burning desire of first love, and the inevitable collision between the queer community and the heteronormative world of sports.",
+      "genres": [
+        "Drama"
+      ],
+      "metadata": {
+        "original_language": "fr",
+        "popularity": 3.638,
+        "vote_average": 0.0,
+        "tv_release_kind": "series_premiere",
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/5NKLXNjgyeVDnHflwwN6ZE4qpcV.jpg",
+      "external_ids": {
+        "tmdb_id": 339528
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "movie",
+      "title": "Order of the Dragon",
+      "release_date": "2026-12-18",
+      "synopsis": "In a world teetering on chaos, elite assassin John Rico is the go-to solution when the government wants threats removed-quietly and permanently. But when a mission goes sideways, he's given one last shot at redemption: track down and eliminate Mason Ryker, the final ghost of the feared underground unit known as The Order of the Dragon. As Rico's mission leads him to a small, danger-ridden town in Serbia, the lines between good and evil begin to blur. Is Ryker the monster he's made out to be, or ",
+      "genres": [
+        "Action",
+        "Adventure"
+      ],
+      "metadata": {
+        "original_language": "en",
+        "popularity": 1.7519,
+        "vote_average": 0.0,
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/rjLYCeQvDJpQrlT2PGdoBFtGvim.jpg",
+      "external_ids": {
+        "tmdb_id": 1530062
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "tv",
+      "title": "Living the Dream",
+      "release_date": "2026-12-18",
+      "synopsis": "Best friends Des and Ray are a couple of guys from London who feel they should have made it big by now. Instead they’re stuck at a we’re-gonna-save-the-planet type company called Ecofood, working on its social media team for hardly any money. Now they must navigate awkward workplace romance, HR blunders, directives from the Los Angeles office and Ray’s dad’s disapproval.",
+      "genres": [
+        "Animation",
+        "Comedy"
+      ],
+      "metadata": {
+        "original_language": "en",
+        "popularity": 1.6272,
+        "vote_average": 0.0,
+        "tv_release_kind": "series_premiere",
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/jbLrXQiw8HBZ7x3gzNWOZLPuY1v.jpg",
+      "external_ids": {
+        "tmdb_id": 305520
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "tv",
+      "title": "Beyond Society",
+      "release_date": "2026-12-18",
+      "synopsis": "The story of Flight 571 did not end on the day the survivors were rescued from the Andes. For them, and for the families of those who did not return, the hardest part was about to begin. Whilst silence reigned amongst those directly involved, the rest of the world continued to try to understand what had happened through books, films and documentaries. But how does one rebuild a life after such a tragedy?",
+      "genres": [
+        "Documentary"
+      ],
+      "metadata": {
+        "original_language": "es",
+        "popularity": 1.3117,
+        "vote_average": 0.0,
+        "tv_release_kind": "series_premiere",
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/mI0LygMjn0ke4tZi3kpgJiqaxGW.jpg",
+      "external_ids": {
+        "tmdb_id": 330808
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "movie",
+      "title": "After the Silence",
+      "release_date": "2026-12-18",
+      "synopsis": "When his sister vanishes without a trace, a former true-crime podcaster returns to rural New England and finds himself locked in a dangerous game with a powerful man and drawn to a grieving widow who may be his only ally.",
+      "genres": [
+        "Mystery",
+        "Thriller"
+      ],
+      "metadata": {
+        "original_language": "en",
+        "popularity": 1.22,
+        "vote_average": 0.0,
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/pqSVjArHQgOcWp0fRlARMCsJJV8.jpg",
+      "external_ids": {
+        "tmdb_id": 1393964
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "movie",
+      "title": "Crappy Birthday to You",
+      "release_date": "2026-12-18",
+      "synopsis": "A husband tries to salvage his marriage with a special birthday celebration for his wife. However, what begins as a perfect evening soon descends into chaos when the arrival of a psychic shatters the celebratory atmosphere and the guests become entangled in their deepest lies in a house that seems to have a life of its own.",
+      "genres": [
+        "Comedy"
+      ],
+      "metadata": {
+        "original_language": "es",
+        "popularity": 0.8576,
+        "vote_average": 0.0,
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/m7AgRea50I6AAtDuX0trrx6fxWs.jpg",
+      "external_ids": {
+        "tmdb_id": 1619544
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "tv",
+      "title": "I Will Always Save You",
+      "release_date": "2026-12-19",
+      "synopsis": "When musician Pepper is forced to enter the witness protection program after witnessing a murder committed by the son of an influential politician, Lieutenant Pongpuen is assigned to protect him. The two have a complicated history involving Pongpuen's ex. Despite clashing, Pongpuen has sworn to protect Pepper from any danger that might threaten him.",
+      "genres": [
+        "Drama",
+        "Comedy"
+      ],
+      "metadata": {
+        "original_language": "th",
+        "popularity": 1.9814,
+        "vote_average": 0.0,
+        "tv_release_kind": "series_premiere",
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/aF9RqpwbXyKPi4MVplDfxNHy0Qi.jpg",
+      "external_ids": {
+        "tmdb_id": 306583
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "movie",
+      "title": "Barking All the Way",
+      "release_date": "2026-12-19",
+      "synopsis": "Billie is a workaholic realtor who heads home for Christmas but her journey is derailed after a loveable but chaotic canine named Yappy almost causes her car to crash. After talking to Yappy's owner, the mysterious yet oddly familiar Mrs. C, Billie agrees to watch Yappy while she visits her grandchildren for the holidays. Yappy ends up playing the role of matchmaker and new best friend, pulling Billie towards her traveling contractor ex-boyfriend from high school, Hutch. Eager to move on, she's ",
+      "genres": [
+        "Romance",
+        "TV Movie",
+        "Comedy"
+      ],
+      "metadata": {
+        "original_language": "en",
+        "popularity": 1.0883,
+        "vote_average": 0.0,
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/kPXPyz0SR419i4z7ow22PcPrxPp.jpg",
+      "external_ids": {
+        "tmdb_id": 1773266
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "tv",
+      "title": "Found Family",
+      "release_date": "2026-12-20",
+      "synopsis": "A high school senior becomes unexpectedly pregnant. Unwilling to let fate dictate her future, she decides to place her baby for adoption so she can pursue the life she originally planned. Determined to find the ideal family herself, she draws interest from a same-sex couple who have not yet come out to their families and a lonely, unmarried social worker searching for a family of her own. But what is truly the best choice for the child?",
+      "genres": [
+        "Family",
+        "Drama"
+      ],
+      "metadata": {
+        "original_language": "zh",
+        "popularity": 1.7045,
+        "vote_average": 0.0,
+        "tv_release_kind": "series_premiere",
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/j6trSLdBF1jVZu1gbvuINgHFd0O.jpg",
+      "external_ids": {
+        "tmdb_id": 316616
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "tv",
+      "title": "Kokkai",
+      "release_date": "2026-12-20",
+      "synopsis": "Shota, a college student, is sentenced to prison following a drunk-driving hit-and-run that claims a woman’s life. Years after serving his sentence, he finds himself living alongside the victim’s grieving husband, Fumihisa Noriwa, as their lives become intertwined in an unexpected turn of events that explores guilt, grief, and the lasting consequences of an unforgivable crime.",
+      "genres": [
+        "Crime",
+        "Drama"
+      ],
+      "metadata": {
+        "original_language": "ja",
+        "popularity": 1.6705,
+        "vote_average": 0.0,
+        "tv_release_kind": "series_premiere",
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/1Lkx8PLlpe2NEV18OKTyZIpMpxW.jpg",
+      "external_ids": {
+        "tmdb_id": 342307
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "tv",
+      "title": "Kiss Me, Remember?",
+      "release_date": "2026-12-20",
+      "synopsis": "After losing his wealth, Kit finds unexpected refuge in Pas, a mysterious man with amnesia whose lost memories slowly return with every tender kiss.",
+      "genres": [
+        "Drama",
+        "Comedy"
+      ],
+      "metadata": {
+        "original_language": "th",
+        "popularity": 1.6082,
+        "vote_average": 0.0,
+        "tv_release_kind": "series_premiere",
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/dkOmFWpO7E2uTDRcsTUj8bt49Or.jpg",
+      "external_ids": {
+        "tmdb_id": 306622
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "movie",
+      "title": "Untold: One Giant Upset",
+      "release_date": "2026-12-21",
+      "synopsis": "Follows the greatest upset in Super Bowl history: the New York Giants' 2008 championship win over the undefeated New England Patriots. Well, undefeated no longer.",
+      "genres": [
+        "Documentary"
+      ],
+      "metadata": {
+        "original_language": "en",
+        "popularity": 1.2026,
+        "vote_average": 0.0,
+        "upcoming": true
+      },
+      "poster_url": "",
+      "external_ids": {
+        "tmdb_id": 1827575
+      }
+    }
+  ]
+}
