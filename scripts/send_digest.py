@@ -294,10 +294,11 @@ def send_weekly_recap():
     week_end = today.strftime("%b %d, %Y")
     today_str = today.strftime("%Y-%m-%d")
 
+    recap_header = unreeled_header_html("\U0001f3ac Weekly Recap", f"{week_start} — {week_end}")
     html = f'''<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
 <body style="margin:0;padding:0;background:#08090c;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif">
 <div style="max-width:600px;margin:0 auto;padding:20px">
-{unreeled_header_html("\U0001f3ac Weekly Recap", f"{week_start} — {week_end}")}
+{recap_header}
 
 <div style="padding:20px 0">
 <p style="color:#a0a0ae;font-size:14px;margin-bottom:16px">This week on <a href="{SITE_URL}" style="color:#ff6b35;text-decoration:none">Unreeled</a>: <b style="color:#e8e8ec">{len(week_releases)} releases</b> across {len(type_counts)} media types.</p>
@@ -318,10 +319,11 @@ def send_weekly_recap():
         raw_syn = r.get("synopsis") or ""
         syn = html_lib.escape(raw_syn[:100] + ("..." if len(raw_syn) > 100 else ""))
 
+        syn_html = f'<div style="font-size:12px;color:#8888a0;line-height:1.4">{syn}</div>' if syn else ""
         html += f'''<div style="display:flex;gap:12px;padding:12px;background:#0f1014;border:1px solid #1e1f28;border-left:3px solid {mc["color"]};border-radius:8px;margin-bottom:8px">
 <div style="width:28px;height:28px;border-radius:6px;background:rgba(255,107,53,0.12);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#ff6b35;flex-shrink:0">{i+1}</div>
 <div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:600;color:#e8e8ec;margin-bottom:2px"><a href="{url}" style="color:#e8e8ec;text-decoration:none">{title}</a> <span style="font-size:10px;color:{mc["color"]}">{mc["label"]}</span></div>
-{f'<div style="font-size:12px;color:#8888a0;line-height:1.4">{syn}</div>' if syn else ''}</div></div>'''
+{syn_html}</div></div>'''
 
     html += f'''</div>
 <div style="text-align:center;padding:24px 0"><a href="{SITE_URL}" style="display:inline-block;background:#ff6b35;color:#fff;padding:12px 32px;border-radius:8px;font-size:14px;font-weight:600;text-decoration:none">Explore All Releases on unreeled.co.za \u2192</a></div>
