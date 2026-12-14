@@ -2,7 +2,16 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "unreeled-analytics",
   "main": "src/index.js",
-  "compatibility_date": "2026-06-10",
+  "compatibility_date": "2026-12-14",
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "triggers": {
+    "crons": ["50 11 * * *"]
+  },
   "d1_databases": [
     {
       "binding": "ANALYTICS_DB",
