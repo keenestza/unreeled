@@ -218,8 +218,16 @@ def build_email_html(username, matched, date, unsub_token):
         html += '</div>'
 
     total = len(unique_wl) + len(unique_sub) + len(unique_tv)
+    plural = "s" if total != 1 else ""
+    # Built outside the big f-string: GitHub runs Python 3.11, which allows no backslashes
+    # or nested f-strings inside an f-string expression.
+    footer = footer_html(
+        "Today's digest contains " + str(total) + " release" + plural + ' from <a href="' + SITE_URL
+        + '" style="color:#ff6b35;text-decoration:none">unreeled.co.za</a>.',
+        unsub_token,
+    )
     html += f'''<div style="text-align:center;padding:24px 0"><a href="{SITE_URL}" style="display:inline-block;background:#ff6b35;color:#fff;padding:12px 32px;border-radius:8px;font-size:14px;font-weight:600;text-decoration:none">Browse Today's Releases on unreeled.co.za \u2192</a></div>
-{footer_html(f'Today\'s digest contains {total} release{"s" if total != 1 else ""} from <a href="{SITE_URL}" style="color:#ff6b35;text-decoration:none">unreeled.co.za</a>.', unsub_token)}
+{footer}
 </div></body></html>'''
     return html
 
