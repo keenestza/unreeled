@@ -19,7 +19,9 @@ Remove-Variable token
 Write-Host ""
 Write-Host "Token copied to the clipboard. In the GitHub page that opens:"
 Write-Host "  New repository secret  ->  Name: DIGEST_TOKEN  ->  paste  ->  Add secret"
-Start-Process "https://github.com/keenestza/unreeled/settings/secrets/actions/new"
+$secretsUrl = "https://github.com/keenestza/unreeled/settings/secrets/actions/new"
+try { Start-Process "firefox" -ArgumentList $secretsUrl -ErrorAction Stop }
+catch { Write-Host "Firefox not found, opening the default browser"; Start-Process $secretsUrl }
 Read-Host "Press Enter once the GitHub secret is saved (this clears the clipboard)"
 Set-Clipboard -Value " "
 Write-Host "Done."
