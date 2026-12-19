@@ -9,6 +9,14 @@
       "enabled": true
     }
   },
+  // Private admin site (Cloudflare Access app on this hostname; ACCESS_AUD = that app's AUD tag).
+  "routes": [{ "pattern": "unreeled-admin.neopopshop.com", "custom_domain": true }],
+  "vars": {
+    "ADMIN_HOST": "unreeled-admin.neopopshop.com",
+    "ADMIN_EMAILS": "keenest@gmail.com",
+    "ACCESS_TEAM_DOMAIN": "https://quiet-sky-a69e.cloudflareaccess.com",
+    "ACCESS_AUD": ""
+  },
   "triggers": {
     "crons": ["50 11 * * *"]
   },

@@ -1,3 +1,5 @@
+import { handleAdmin as handleAdminSite } from "./admin.js";
+
 const ALLOWED_EVENTS = new Set([
   "digest_signup_submitted",
   "filter_used",
@@ -407,6 +409,10 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const path = url.pathname;
+
+    // Private admin site: its own hostname, behind Cloudflare Access (checked again in admin.js).
+    if (env.ADMIN_HOST && url.hostname === env.ADMIN_HOST) return handleAdminSite(request, env, url);
+    if (env.DEV_ADMIN && path.startsWith("/admin")) return handleAdminSite(request, env, url); // wrangler dev only
 
     // Links opened from emails: no Origin header, plain pages.
     if (path === "/digest/confirm" && request.method === "GET") return handleConfirm(url, env);

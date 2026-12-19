@@ -82,6 +82,8 @@ input{font-family:inherit}
 .tab.on{color:var(--text);background:var(--el)}
 .nav-r{display:flex;align-items:center;gap:8px}
 .btn-a{padding:6px 15px;background:var(--accent);border-radius:6px;color:#fff;font-size:12.5px;font-weight:600;transition:all .15s}
+.btn-g{padding:5px 12px;border:1px solid var(--brd);border-radius:6px;color:var(--ts);font-size:12.5px;font-weight:600;text-decoration:none;white-space:nowrap}.btn-g:hover{color:var(--text);border-color:var(--accent)}
+@media(max-width:600px){.btn-g{padding:5px 8px}.adm-l{display:none}}
 .btn-a:hover{filter:brightness(1.1)}
 .user-pill{display:flex;align-items:center;gap:6px;padding:4px 12px 4px 4px;background:var(--el);border:1px solid var(--brd);border-radius:100px;font-size:12px;color:var(--ts);cursor:pointer;transition:all .15s}
 .user-pill:hover{border-color:var(--bl);color:var(--text)}
@@ -628,7 +630,11 @@ window.addEventListener('popstate',e=>{
 
 function renderNav(){
   const el=document.getElementById('nav-r');
-  el.innerHTML='<button class="btn-a" onclick="showDigest(\'nav\')">\uD83D\uDCE7 Daily digest</button>';
+  // Admin link: only on a browser that opened ?admin=1 once (the admin page links back that way).
+// The admin site itself is locked by Cloudflare Access, so the link alone grants nothing.
+try{const q=new URLSearchParams(location.search).get('admin');if(q==='1')localStorage.setItem('unreeled-admin','1');if(q==='0')localStorage.removeItem('unreeled-admin')}catch(e){}
+let adm='';try{if(localStorage.getItem('unreeled-admin')==='1')adm='<a class="btn-g" href="https://unreeled-admin.neopopshop.com/" target="_blank" rel="noopener" title="Admin: analytics, subscribers, feedback">\uD83D\uDD12<span class="adm-l"> Admin</span></a>'}catch(e){}
+el.innerHTML=adm+'<button class="btn-a" onclick="showDigest(\'nav\')">\uD83D\uDCE7 Daily digest</button>';
   document.getElementById('umenu').classList.remove('show');
 }
 
