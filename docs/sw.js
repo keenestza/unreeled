@@ -1,9 +1,8 @@
-const CACHE_NAME = 'unreeled-v17';
+const CACHE_NAME = 'unreeled-v18';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
   '/manifest.json',
-  '/vendor/supabase.min.js',
   '/assets/merchshake-mark-square.png?v=2',
   '/og-image.png',
 ];
@@ -31,7 +30,7 @@ self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
 
-  // Skip cross-origin requests (posters, Supabase, fonts, analytics) so cache doesn't grow unbounded
+  // Skip cross-origin requests (posters, digest/analytics Worker, fonts) so cache doesn't grow unbounded
   if (url.origin !== self.location.origin) return;
   // Don't cache large historical archive JSONs or dynamic API search responses
   if (url.pathname.startsWith('/data/releases_') || url.pathname.startsWith('/api/')) return;

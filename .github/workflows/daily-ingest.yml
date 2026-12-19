@@ -68,10 +68,12 @@ jobs:
           git commit -m "Daily build $(date -u +%Y-%m-%d)" || echo "No changes"
           git push
 
+      # Subscribers live in Cloudflare D1 behind the unreeled-analytics Worker.
+      # continue-on-error: an email problem must not stop the Bluesky post.
       - name: Send digest
+        continue-on-error: true
         env:
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          DIGEST_TOKEN: ${{ secrets.DIGEST_TOKEN }}
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
         run: python scripts/send_digest.py
 

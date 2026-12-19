@@ -1,0 +1,40 @@
+name: Digest confirmations
+
+# Started by the `unreeled-analytics` Worker each time someone signs up for the email
+# digest on the site. Sends the "confirm your signup" email via Resend.
+# Logs are public (public repo): the scripts only ever print masked addresses.
+
+on:
+  workflow_dispatch:
+
+# A burst of signups becomes one queued run: each run sends everything still waiting.
+concurrency:
+  group: digest-confirmations
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v5
+        with:
+          sparse-checkout: scripts
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Send confirmation emails
+        env:
+          DIGEST_TOKEN: ${{ secrets.DIGEST_TOKEN }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+        run: python scripts/send_confirmations.py

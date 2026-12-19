@@ -16,3 +16,7 @@ Thumbs.db
 
 # Local output (GitHub Actions generates these)
 scripts/output/
+
+# Wrangler local state + local-only secrets
+.wrangler/
+.dev.vars

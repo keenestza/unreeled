@@ -1,31 +1,32 @@
 """
 Unreeled - Daily Email Digest
-Sends personalized emails to users about new releases matching their
-watchlist items and subscriptions.
+Sends each confirmed subscriber the day's releases that match the categories
+and genres they picked on the site, plus a Friday weekly recap.
+
+Subscribers come from the `unreeled-analytics` Worker (Cloudflare D1), not Supabase.
 
 Requires:
-  RESEND_API_KEY, SUPABASE_URL, SUPABASE_SERVICE_KEY (service role)
+  RESEND_API_KEY, DIGEST_TOKEN (and optionally DIGEST_API_URL), see digest_api.py
 
-Usage: python scripts/send_digest.py
+Usage: python scripts/send_digest.py [--dry-run]
 """
 
 import os
+import sys
 import json
 import html as html_lib
 import logging
-import time
 from datetime import datetime, timedelta, timezone
 
-import requests
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from digest_api import (  # noqa: E402
+    DIGEST_TOKEN, RESEND_API_KEY, SITE_URL, api, mask_email, send_email, unsubscribe_url,
+)
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 logger = logging.getLogger("unreeled_digest")
 
-RESEND_API_KEY = os.environ.get("RESEND_API_KEY", "")
-SUPABASE_URL = os.environ.get("SUPABASE_URL", "")
-SUPABASE_SERVICE_KEY = os.environ.get("SUPABASE_SERVICE_KEY", "")
-SITE_URL = "https://unreeled.co.za"
-FROM_EMAIL = "Unreeled <digest@unreeled.co.za>"
+DRY_RUN = "--dry-run" in sys.argv
 
 MC = {
     "movie": {"icon": "\U0001f3ac", "label": "Film", "color": "#6366f1"},
@@ -70,38 +71,19 @@ def unreeled_header_html(heading, subtitle):
 </div>'''
 
 
-def supabase_get(path, params=None):
-    """Retry transient read failures, but still fail if Supabase stays unavailable."""
-    headers = {
-        "apikey": SUPABASE_SERVICE_KEY,
-        "Authorization": f"Bearer {SUPABASE_SERVICE_KEY}",
-        "Content-Type": "application/json",
-    }
-    for attempt in range(1, 5):
-        try:
-            resp = requests.get(f"{SUPABASE_URL}/{path}", headers=headers, params=params, timeout=30)
-            resp.raise_for_status()
-        except requests.HTTPError as exc:
-            if exc.response is None or exc.response.status_code not in (502, 503, 504) or attempt == 4:
-                raise
-            reason = f"HTTP {exc.response.status_code}"
-            exc.response.close()
-        except (requests.Timeout, requests.ConnectionError) as exc:
-            if attempt == 4:
-                raise
-            reason = type(exc).__name__
-        else:
-            try:
-                return resp.json()
-            finally:
-                resp.close()
-        delay = 2 ** attempt
-        logger.warning("Supabase GET %s failed (%s); retry %d/3 in %ds", path, reason, attempt, delay)
-        time.sleep(delay)
+def footer_html(intro, unsub_token):
+    return (
+        '<div style="border-top:1px solid #1e1f28;padding:20px 0;text-align:center"><p style="color:#8888a0;font-size:11px;margin:0">'
+        f'{intro}<br><a href="{SITE_URL}/?tab=streams" style="color:#ff6b35;text-decoration:none">Change your picks</a> '
+        'by signing up again on the Streams page.<br><br>'
+        f'<a href="{unsubscribe_url(unsub_token)}" style="color:#8888a0;text-decoration:underline">Unsubscribe</a>'
+        '</p></div>'
+    )
 
 
-def sb_get(endpoint, params=None):
-    return supabase_get(f"rest/v1/{endpoint}", params)
+def load_active_subscribers():
+    data = api("GET", "/digest/subscribers")
+    return data.get("subscribers", [])
 
 
 def load_todays_releases():
@@ -124,25 +106,18 @@ def load_todays_releases():
     return releases, date_str
 
 
-def get_user_emails():
-    data = supabase_get("auth/v1/admin/users", {"per_page": 1000})
-    users = data.get("users", data) if isinstance(data, dict) else data
-    return {u["id"]: u.get("email", "") for u in users if u.get("email")}
-
-
-def match_releases(releases, subs, watchlist):
+def match_releases(releases, picks):
+    """picks = {"media_types": [...], "genres": [...]} as chosen on the site.
+    TV gets its own section, but only for people who picked TV (before Dec 2026
+    every digest listed all TV releases, whatever the picks)."""
     matched = {"watchlist": [], "subscription": [], "tv": []}
-    sub_types = {s["subscription_value"] for s in subs if s["subscription_type"] == "media_type"}
-    sub_genres = {s["subscription_value"].lower() for s in subs if s["subscription_type"] == "genre"}
-    wl_titles = {w["release_title"].lower() for w in watchlist}
+    sub_types = set(picks.get("media_types") or [])
+    sub_genres = {g.lower() for g in (picks.get("genres") or [])}
 
     for r in releases:
-        title_lower = (r.get("title") or "").lower()
-        if title_lower in wl_titles:
-            matched["watchlist"].append(r)
-            continue
         if r.get("media_type") == "tv":
-            matched["tv"].append(r)
+            if "tv" in sub_types:
+                matched["tv"].append(r)
             continue
         if r.get("media_type") in sub_types:
             matched["subscription"].append(r)
@@ -168,7 +143,7 @@ def tv_badge_html(r):
     return ""
 
 
-def build_email_html(username, matched, date):
+def build_email_html(username, matched, date, unsub_token):
     wl = matched["watchlist"]
     sub = matched["subscription"][:20]
     tv = matched["tv"]
@@ -218,7 +193,7 @@ def build_email_html(username, matched, date):
         html += '</div>'
 
     if unique_sub:
-        html += '<div style="padding:16px 0"><h2 style="color:#a0a0ae;font-size:16px;font-weight:700;margin:0 0 12px">\U0001f4e1 From Your Subscriptions</h2>'
+        html += '<div style="padding:16px 0"><h2 style="color:#a0a0ae;font-size:16px;font-weight:700;margin:0 0 12px">\U0001f4e1 From Your Picks</h2>'
         for r in unique_sub:
             mc = MC.get(r.get("media_type", "movie"), MC["movie"])
             title = html_lib.escape(r.get("title", "Unknown"))
@@ -231,7 +206,7 @@ def build_email_html(username, matched, date):
         html += '</div>'
 
     if unique_tv:
-        html += '<div style="padding:16px 0"><h2 style="color:#a855f7;font-size:16px;font-weight:700;margin:0 0 12px">\U0001f4fa All TV Releases</h2>'
+        html += '<div style="padding:16px 0"><h2 style="color:#a855f7;font-size:16px;font-weight:700;margin:0 0 12px">\U0001f4fa TV Releases</h2>'
         for r in unique_tv:
             title = html_lib.escape(r.get("title", "Unknown"))
             url = make_release_url(r, date)
@@ -244,25 +219,12 @@ def build_email_html(username, matched, date):
 
     total = len(unique_wl) + len(unique_sub) + len(unique_tv)
     html += f'''<div style="text-align:center;padding:24px 0"><a href="{SITE_URL}" style="display:inline-block;background:#ff6b35;color:#fff;padding:12px 32px;border-radius:8px;font-size:14px;font-weight:600;text-decoration:none">Browse Today's Releases on unreeled.co.za \u2192</a></div>
-<div style="border-top:1px solid #1e1f28;padding:20px 0;text-align:center"><p style="color:#8888a0;font-size:11px;margin:0">Today's digest contains {total} release{"s" if total != 1 else ""} from <a href="{SITE_URL}" style="color:#ff6b35;text-decoration:none">unreeled.co.za</a>.<br><a href="{SITE_URL}/?tab=streams" style="color:#ff6b35;text-decoration:none">Manage your subscriptions</a> to change your personalized matches.<br><br><a href="{SITE_URL}/?tab=account" style="color:#8888a0;text-decoration:underline">Unsubscribe from daily emails</a> — go to My Account and toggle off the Daily Email Digest.</p></div>
+{footer_html(f'Today\'s digest contains {total} release{"s" if total != 1 else ""} from <a href="{SITE_URL}" style="color:#ff6b35;text-decoration:none">unreeled.co.za</a>.', unsub_token)}
 </div></body></html>'''
     return html
 
 
-def send_email(to, subject, html):
-    resp = requests.post(
-        "https://api.resend.com/emails",
-        headers={"Authorization": f"Bearer {RESEND_API_KEY}", "Content-Type": "application/json"},
-        json={"from": FROM_EMAIL, "to": [to], "subject": subject, "html": html},
-        timeout=30,
-    )
-    if resp.status_code in (200, 201):
-        return True
-    logger.error(f"Resend error {to}: {resp.status_code} {resp.text}")
-    return False
-
-
-def send_weekly_recap():
+def send_weekly_recap(subscribers):
     """Send Friday weekly recap email with the week's top releases."""
     today = datetime.now(timezone.utc)
     if today.weekday() != 4:  # Only on Fridays
@@ -327,95 +289,71 @@ def send_weekly_recap():
 
     html += f'''</div>
 <div style="text-align:center;padding:24px 0"><a href="{SITE_URL}" style="display:inline-block;background:#ff6b35;color:#fff;padding:12px 32px;border-radius:8px;font-size:14px;font-weight:600;text-decoration:none">Explore All Releases on unreeled.co.za \u2192</a></div>
-<div style="border-top:1px solid #1e1f28;padding:20px 0;text-align:center"><p style="color:#8888a0;font-size:11px;margin:0">Weekly recap from <a href="{SITE_URL}" style="color:#ff6b35;text-decoration:none">unreeled.co.za</a><br><a href="{SITE_URL}/?tab=account" style="color:#8888a0;text-decoration:underline">Unsubscribe</a> — toggle off in My Account.</p></div>
+__FOOTER__
 </div></body></html>'''
-
-    subs = sb_get("subscriptions", {"select": "user_id", "email_digest": "eq.true"})
-    recap_users = list({s["user_id"] for s in subs})
-    emails_map = get_user_emails()
 
     sent = 0
     subject = f"\U0001f525 Unreeled Weekly Recap — {week_start} to {week_end}"
-    for uid in recap_users:
-        email = emails_map.get(uid)
-        if not email:
+    recap_intro = f'Weekly recap from <a href="{SITE_URL}" style="color:#ff6b35;text-decoration:none">unreeled.co.za</a>.'
+    for s in subscribers:
+        personal = html.replace("__FOOTER__", footer_html(recap_intro, s["token"]))
+        if DRY_RUN:
+            logger.info("[dry run] would send recap to %s", mask_email(s["email"]))
             continue
-        if send_email(email, subject, html):
+        if send_email(s["email"], subject, personal, unsubscribe_token=s["token"]):
             sent += 1
 
-    logger.info(f"Weekly recap: sent to {sent} users")
+    logger.info(f"Weekly recap: sent to {sent} subscribers")
 
 
 def main():
-    if not RESEND_API_KEY:
+    if not RESEND_API_KEY and not DRY_RUN:
         logger.error("RESEND_API_KEY not set")
         return
-    if not SUPABASE_URL or not SUPABASE_SERVICE_KEY:
-        logger.error("Supabase creds not set")
-        return
+    if not DIGEST_TOKEN:
+        logger.error("DIGEST_TOKEN not set — can't read the subscriber list")
+        sys.exit(1)
 
     releases, today = load_todays_releases()
     if not releases:
         logger.info("No releases — skipping")
         return
 
-    subs = sb_get("subscriptions", {"select": "user_id,subscription_type,subscription_value", "email_digest": "eq.true"})
-    watchlist = sb_get("watchlist", {"select": "user_id,release_title,media_type"})
-    profiles = sb_get("profiles", {"select": "id,username"})
-    profile_map = {p["id"]: p["username"] for p in profiles}
-    emails = get_user_emails()
-
-    users = {}
-    digest_users = set()
-    for s in subs:
-        users.setdefault(s["user_id"], {"subs": [], "wl": []})["subs"].append(s)
-        digest_users.add(s["user_id"])
-    for w in watchlist:
-        if w["user_id"] in digest_users:
-            users.setdefault(w["user_id"], {"subs": [], "wl": []})["wl"].append(w)
-
-    logger.info(f"{len(emails)} users with emails, {len(users)} with subs/watchlist")
+    subscribers = load_active_subscribers()
+    logger.info(f"{len(subscribers)} confirmed subscribers")
 
     sent = skipped = errors = 0
     fdate = datetime.strptime(today, "%Y-%m-%d").strftime("%b %d")
 
-    for uid, data in users.items():
-        email = emails.get(uid)
-        if not email:
-            skipped += 1
-            continue
-
-        matched = match_releases(releases, data["subs"], data["wl"])
-        if not matched["watchlist"] and not matched["subscription"] and not matched["tv"]:
-            skipped += 1
-            continue
-
-        username = profile_map.get(uid, "there")
-        html = build_email_html(username, matched, today)
+    for s in subscribers:
+        matched = match_releases(releases, s.get("picks") or {})
+        html = build_email_html("there", matched, today, s["token"])
         if not html:
             skipped += 1
             continue
 
-        wc, sc, tc = len(matched["watchlist"]), len(matched["subscription"]), len(matched["tv"])
+        sc, tc = len(matched["subscription"]), len(matched["tv"])
         parts = []
-        if wc:
-            parts.append(f"{wc} watchlisted")
         if sc:
             parts.append(f"{sc} new")
         if tc:
             parts.append(f"{tc} TV")
-        subject = f"\U0001f3ac {' + '.join(parts)} release{'s' if (wc + sc + tc) > 1 else ''} — {fdate}"
+        subject = f"\U0001f3ac {' + '.join(parts)} release{'s' if (sc + tc) > 1 else ''} — {fdate}"
 
-        if send_email(email, subject, html):
+        if DRY_RUN:
+            logger.info("[dry run] would send to %s: %s", mask_email(s["email"]), subject)
             sent += 1
-            logger.info(f"Sent to {email} ({wc} wl, {sc} sub, {tc} TV)")
+            continue
+        if send_email(s["email"], subject, html, unsubscribe_token=s["token"]):
+            sent += 1
+            logger.info(f"Sent to {mask_email(s['email'])} ({sc} picks, {tc} TV)")
         else:
             errors += 1
 
-    logger.info(f"Done: {sent} sent, {skipped} skipped, {errors} errors")
+    logger.info(f"Done: {sent} sent, {skipped} skipped (nothing matched), {errors} errors")
 
     try:
-        send_weekly_recap()
+        send_weekly_recap(subscribers)
     except Exception as e:
         logger.error(f"Weekly recap failed: {e}")
 
