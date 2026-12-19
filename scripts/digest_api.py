@@ -21,7 +21,8 @@ import requests
 logger = logging.getLogger("unreeled_digest")
 
 DIGEST_API_URL = os.environ.get("DIGEST_API_URL", "https://unreeled-analytics.keenest.workers.dev").rstrip("/")
-DIGEST_TOKEN = os.environ.get("DIGEST_TOKEN", "")
+# strip(): a pasted secret often carries a trailing newline, which is invalid in a header.
+DIGEST_TOKEN = os.environ.get("DIGEST_TOKEN", "").strip()
 RESEND_API_KEY = os.environ.get("RESEND_API_KEY", "")
 SITE_URL = "https://unreeled.co.za"
 FROM_EMAIL = "Unreeled <digest@unreeled.co.za>"

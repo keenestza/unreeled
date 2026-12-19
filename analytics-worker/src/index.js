@@ -120,9 +120,10 @@ function page(title, bodyHtml, status = 200) {
 }
 
 async function bearerOk(request, env) {
-  const expected = env.DIGEST_TOKEN || "";
+  // trim(): the secret may have been stored with a trailing newline (piped or pasted).
+  const expected = (env.DIGEST_TOKEN || "").trim();
   const header = request.headers.get("Authorization") || "";
-  const given = header.startsWith("Bearer ") ? header.slice(7) : "";
+  const given = header.startsWith("Bearer ") ? header.slice(7).trim() : "";
   if (!expected || given.length !== expected.length) return false;
   const enc = new TextEncoder();
   return crypto.subtle.timingSafeEqual(enc.encode(given), enc.encode(expected));
