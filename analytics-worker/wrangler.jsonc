@@ -15,7 +15,7 @@
     "ADMIN_HOST": "unreeled-admin.neopopshop.com",
     "ADMIN_EMAILS": "keenest@gmail.com",
     "ACCESS_TEAM_DOMAIN": "https://quiet-sky-a69e.cloudflareaccess.com",
-    "ACCESS_AUD": ""
+    "ACCESS_AUD": "368631a19ca052316cf6339f897052758509a4443f6c56fdfa19edeb1ff43203"
   },
   "triggers": {
     "crons": ["50 11 * * *"]
