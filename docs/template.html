@@ -85,14 +85,6 @@ input{font-family:inherit}
 .btn-g{padding:5px 12px;border:1px solid var(--brd);border-radius:6px;color:var(--ts);font-size:12.5px;font-weight:600;text-decoration:none;white-space:nowrap;background:none;cursor:pointer;font-family:inherit}.btn-g:hover{color:var(--text);border-color:var(--accent)}
 @media(max-width:600px){.btn-g{padding:5px 8px}.adm-l{display:none}}
 .btn-a:hover{filter:brightness(1.1)}
-.user-pill{display:flex;align-items:center;gap:6px;padding:4px 12px 4px 4px;background:var(--el);border:1px solid var(--brd);border-radius:100px;font-size:12px;color:var(--ts);cursor:pointer;transition:all .15s}
-.user-pill:hover{border-color:var(--bl);color:var(--text)}
-.user-pill .uav{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff}
-.umenu{position:fixed;top:52px;right:20px;background:var(--card);border:1px solid var(--brd);border-radius:10px;padding:6px;min-width:180px;display:none;z-index:2000;box-shadow:0 8px 32px rgba(0,0,0,0.5)}
-.umenu.show{display:block}
-.umenu button{display:block;width:100%;text-align:left;padding:8px 12px;font-size:12.5px;color:var(--text);border-radius:6px;transition:all .12s}
-.umenu button:hover{background:var(--el);color:var(--text)}
-.umenu hr{border:none;border-top:1px solid var(--brd);margin:4px 0}
 .page{display:none;max-width:920px;margin:0 auto;padding:28px 20px 60px;animation:pageIn .25s ease}.page.on{display:block}
 @keyframes pageIn{from{opacity:0}to{opacity:1}}
 h1.hero{font-family:'Fraunces',serif;font-size:32px;font-weight:700;letter-spacing:-1.5px;margin-bottom:6px;line-height:1.1}
@@ -326,8 +318,6 @@ h1.hero{font-family:'Fraunces',serif;font-size:32px;font-weight:700;letter-spaci
   .arci em{font-size:20px}
   .trc{gap:10px;padding:12px}
   .trk{width:28px;height:28px;font-size:12px}
-  .user-pill{font-size:11px;padding:3px 10px 3px 3px}
-  .user-pill .uav{width:22px;height:22px;font-size:9px}
   .pwa-banner{bottom:68px;left:8px;right:8px}
   .cal-grid{gap:2px}
   .cal-day{font-size:10px;padding:4px 2px;min-height:36px}
@@ -421,7 +411,6 @@ h1.hero{font-family:'Fraunces',serif;font-size:32px;font-weight:700;letter-spaci
     <button class="mobile-search-clear" id="mobile-search-clear" onclick="clearMobileSearch()" aria-label="Clear search">&#10005;</button>
   </div>
 </div>
-<div class="umenu" id="umenu"></div>
 <!-- AUTH MODAL -->
 <div class="modal-bg" id="auth-modal" onclick="if(event.target===this)closeModal()">
   <div class="modal" id="auth-box"></div>
@@ -438,12 +427,8 @@ h1.hero{font-family:'Fraunces',serif;font-size:32px;font-weight:700;letter-spaci
 <div id="p-archive" class="page"></div>
 <div id="p-calendar" class="page"></div>
 <div id="p-genres" class="page"></div>
-<div id="p-profile" class="page"></div>
 <div id="p-streams" class="page"></div>
 <div id="p-account" class="page"></div>
-<div id="p-admin" class="page"></div>
-<div id="p-notifications" class="page"></div>
-<div id="p-analytics" class="page"></div>
 <div id="p-feedback" class="page"></div>
 <div id="p-privacy" class="page"></div>
 <div id="p-rules" class="page"></div>
@@ -464,9 +449,8 @@ const AMAZON_TAG='unreeled-20'; // Amazon Associates tag
 const WORKER_URL='https://unreeled-analytics.keenest.workers.dev';
 const ANALYTICS_URL=WORKER_URL+'/event';
 const RELEASES_API_BASE=''; // Same-origin /api/* via Cloudflare Releases Worker (falls back to static /data/*)
-// `user` stays null for good: old account-only code paths check it and stay hidden.
-let sb=null,user=null,profile=null,userSubs=[],userWatchlist=[];
-let authIntent='login',searchAnalyticsTimer=null,analyticsSectionObserver=null;
+let userSubs=[];
+let searchAnalyticsTimer=null,analyticsSectionObserver=null;
 let reachedAnalyticsSections=new Set();
 try{reachedAnalyticsSections=new Set(JSON.parse(sessionStorage.getItem('unreeled-reached-sections')||'[]'))}catch(e){}
 
@@ -512,7 +496,7 @@ const MC={movie:{i:"\uD83C\uDFAC",l:"Film",c:"#6366f1"},tv:{i:"\uD83D\uDCFA",l:"
 const SP={none:{l:"No Spoilers",bg:"var(--el)",c:"var(--td)",b:"var(--brd)"},light:{l:"\uD83D\uDFE2 Light",bg:"var(--slb)",c:"var(--sl)",b:"var(--slr)"},medium:{l:"\uD83D\uDFE1 Medium",bg:"var(--smb)",c:"var(--sm)",b:"var(--smr)"},heavy:{l:"\uD83D\uDD34 Heavy",bg:"var(--shb)",c:"var(--sh)",b:"var(--shr)"}};
 const STM=[{t:"Platforms & Studios",items:[{n:"Netflix Originals",i:"\uD83D\uDCFA",d:"Every Netflix original film and series",f:"~30/mo"},{n:"HBO Originals",i:"\uD83D\uDCFA",d:"New episodes and premieres across HBO/Max",f:"~15/mo"},{n:"Disney+ Originals",i:"\uD83C\uDFF0",d:"Disney, Marvel, Star Wars, Pixar originals",f:"~12/mo"},{n:"Apple TV+ Originals",i:"\uD83C\uDF4E",d:"Apple original films and series",f:"~10/mo"},{n:"Amazon Prime Video",i:"\uD83D\uDCE6",d:"Prime original films, series and exclusives",f:"~20/mo"},{n:"Hulu Originals",i:"\uD83D\uDFE2",d:"Hulu original series and films",f:"~12/mo"},{n:"Paramount+ Originals",i:"\u26F0\uFE0F",d:"Paramount original content and exclusives",f:"~10/mo"},{n:"Peacock Originals",i:"\uD83E\uDD9A",d:"NBCUniversal originals and exclusives",f:"~8/mo"},{n:"A24 Releases",i:"\uD83C\uDFAC",d:"Every A24 theatrical and streaming release",f:"~8/mo"},{n:"Neon Films",i:"\uD83C\uDFAC",d:"Neon distributed theatrical releases",f:"~4/mo"},{n:"Lionsgate Films",i:"\uD83E\uDD81",d:"Lionsgate theatrical and home releases",f:"~6/mo"},{n:"Studio Ghibli",i:"\uD83C\uDF8C",d:"New and re-released Ghibli films",f:"~2/mo"},{n:"Marvel Studios",i:"\uD83E\uDDB8",d:"MCU films, series, and specials",f:"~4/mo"},{n:"DC Studios",i:"\uD83E\uDDB8\u200D\u2642\uFE0F",d:"DC films, series, and animated features",f:"~3/mo"},{n:"Crunchyroll Simulcasts",i:"\uD83C\uDF8C",d:"Every new simulcast episode as it airs",f:"~40/mo"},{n:"Funimation Releases",i:"\uD83C\uDF8C",d:"Dubbed anime releases and home video",f:"~15/mo"},{n:"PlayStation Exclusives",i:"\uD83C\uDFAE",d:"First-party and exclusive PS5 launches",f:"~4/mo"},{n:"Xbox Game Studios",i:"\uD83C\uDFAE",d:"Microsoft first-party game releases",f:"~4/mo"},{n:"Nintendo Releases",i:"\uD83C\uDFAE",d:"Nintendo first-party and exclusive titles",f:"~3/mo"},{n:"Steam New Releases",i:"\uD83D\uDDA5\uFE0F",d:"Top new releases on Steam",f:"~50/mo"},{n:"Tor Books",i:"\uD83D\uDCD6",d:"New fantasy and sci-fi from Tor",f:"~12/mo"},{n:"Penguin Random House",i:"\uD83D\uDCD6",d:"Major new releases from PRH imprints",f:"~30/mo"},{n:"HarperCollins",i:"\uD83D\uDCD6",d:"New releases across HC imprints",f:"~20/mo"},{n:"Napalm Records",i:"\uD83C\uDFB5",d:"New metal and rock from Napalm",f:"~10/mo"},{n:"Sub Pop Records",i:"\uD83C\uDFB5",d:"Indie and alternative from Sub Pop",f:"~5/mo"},{n:"Spotify Exclusives",i:"\uD83C\uDFA7",d:"Spotify exclusive podcasts and music",f:"~10/mo"},{n:"BBC iPlayer",i:"\uD83D\uDCFA",d:"New BBC originals and premieres",f:"~15/mo"},{n:"Showmax Originals",i:"\uD83C\uDDFF\uD83C\uDDE6",d:"African originals and exclusives",f:"~8/mo"},{n:"Canal+ Originals",i:"\uD83C\uDDEB\uD83C\uDDF7",d:"French original series and films",f:"~6/mo"},{n:"Blumhouse Productions",i:"\uD83D\uDC7B",d:"Horror films from Blumhouse",f:"~3/mo"}]},{t:"Curated Picks",items:[{n:"Horror (All Media)",i:"\uD83D\uDD2A",d:"Horror across all media types",f:"~18/mo"},{n:"Sci-Fi (All Media)",i:"\uD83D\uDE80",d:"Science fiction across all media",f:"~20/mo"},{n:"Fantasy (All Media)",i:"\u2694\uFE0F",d:"Fantasy across all media types",f:"~22/mo"},{n:"True Crime",i:"\uD83D\uDD0D",d:"True crime docs, podcasts, and books",f:"~15/mo"},{n:"K-Drama & K-Pop",i:"\uD83C\uDDF0\uD83C\uDDF7",d:"Korean dramas, films, and music",f:"~12/mo"},{n:"Anime & Manga",i:"\uD83C\uDF8C",d:"All anime episodes and manga releases",f:"~30/mo"},{n:"New Vinyl",i:"\uD83C\uDFB5",d:"Latest vinyl pressings across genres",f:"~15/mo"},{n:"Award Season",i:"\uD83C\uDFC6",d:"Oscar, Emmy, and Grammy contenders",f:"Seasonal"}]},{t:"Series & Franchises",items:[{n:"Star Wars Universe",i:"\u2B50",d:"All Star Wars films, series, books, games",f:"Varies"},{n:"Marvel Cinematic Universe",i:"\uD83E\uDDB8",d:"MCU films, Disney+ series, and tie-ins",f:"~4/mo"},{n:"DC Universe",i:"\uD83E\uDDB8\u200D\u2642\uFE0F",d:"DC films, series, animated, and comics",f:"~3/mo"},{n:"The Witcher",i:"\u2694\uFE0F",d:"Series, films, books, and games",f:"Varies"},{n:"Game of Thrones",i:"\uD83D\uDC09",d:"House of the Dragon, books, and spin-offs",f:"Varies"},{n:"Lord of the Rings",i:"\uD83D\uDC8D",d:"Rings of Power, films, books, games",f:"Varies"},{n:"Harry Potter",i:"\u26A1",d:"Series reboot, Fantastic Beasts, books, games",f:"Varies"},{n:"Dune Universe",i:"\uD83C\uDFDC\uFE0F",d:"Films, series, books, and games",f:"Varies"},{n:"James Bond",i:"\uD83D\uDD2B",d:"Films, books, and games",f:"Varies"},{n:"John Wick",i:"\uD83D\uDD2B",d:"Films, series spin-offs, and games",f:"Varies"},{n:"Fast & Furious",i:"\uD83C\uDFCE\uFE0F",d:"Films, spin-offs, and animated series",f:"Varies"},{n:"Mission: Impossible",i:"\uD83D\uDD75\uFE0F",d:"Films and related releases",f:"Varies"},{n:"Stranger Things",i:"\uD83D\uDD2E",d:"Series, spin-offs, books, and games",f:"Varies"},{n:"The Last of Us",i:"\uD83C\uDF3F",d:"HBO series and game releases",f:"Varies"},{n:"Halo",i:"\uD83D\uDE80",d:"Series, games, books, and comics",f:"Varies"},{n:"Pokémon",i:"\u26A1",d:"Games, anime, TCG, and films",f:"~8/mo"},{n:"Dragon Ball",i:"\uD83D\uDCA5",d:"Anime, manga, films, and games",f:"Varies"},{n:"Naruto / Boruto",i:"\uD83C\uDF8C",d:"Anime, manga, and games",f:"Weekly"},{n:"One Piece",i:"\uD83C\uDF8C",d:"Anime, manga, and live-action",f:"Weekly"},{n:"Jujutsu Kaisen",i:"\uD83C\uDF8C",d:"Anime, manga, and films",f:"Weekly"},{n:"Demon Slayer",i:"\uD83C\uDF8C",d:"Anime, manga, films, and games",f:"Varies"},{n:"My Hero Academia",i:"\uD83C\uDF8C",d:"Main series, Vigilantes, spin-offs",f:"Weekly+"},{n:"Attack on Titan",i:"\uD83C\uDF8C",d:"Final chapters and spin-offs",f:"Varies"},{n:"Golden Kamuy",i:"\uD83C\uDF8C",d:"Final season and manga releases",f:"Weekly"},{n:"Fate Series",i:"\uD83C\uDF8C",d:"All Fate anime, movies, games",f:"Varies"},{n:"Chainsaw Man",i:"\uD83C\uDF8C",d:"Anime, manga, and films",f:"Weekly"},{n:"Spy x Family",i:"\uD83C\uDF8C",d:"Anime, manga, and films",f:"Varies"},{n:"The Walking Dead",i:"\uD83E\uDDDF",d:"Series, spin-offs, comics, and games",f:"Varies"},{n:"Yellowstone",i:"\uD83E\uDD20",d:"Main series, 1883, 1923, and spin-offs",f:"Varies"},{n:"The Expanse",i:"\uD83D\uDE80",d:"Books, series, and related media",f:"Varies"}]}];
 
-let cf="all",cr=null,ccf="all",rv=new Set(),curPage="feed",selSpoiler="none";
+let cf="all",cr=null,curPage="feed";
 let vd=D.latest_date||"",R=(D.latest?D.latest.releases:D.releases)||[];
 const dates=D.dates_available||[vd];
 D.historical=D.historical||{};
@@ -574,43 +558,17 @@ function toggleTheme(){
 // ═══════ SKELETON ═══════
 function showSkeleton(el,count){let h='';for(let i=0;i<(count||5);i++)h+='<div class="skel skel-card" style="animation-delay:'+(i*0.1)+'s"></div>';el.innerHTML=h}
 
-// ═══════ RATINGS ═══════
-async function rateRelease(rk,stars){
-  if(!user)return showAuth('login');
-  const{data,error}=await sb.from('ratings').upsert({user_id:user.id,release_key:rk,rating:stars},{onConflict:'user_id,release_key'}).select().single();
-  if(error){console.error('Rating error:',error);toast('Error saving rating');return}
-  toast('Rated '+stars+' star'+(stars!==1?'s':'')+'!');
-  loadRating(rk);
-}
-async function loadRating(rk){
-  try{
-    const{data}=await sb.from('ratings').select('rating,user_id').eq('release_key',rk);
-    const ratings=data||[];
-    const avg=ratings.length?ratings.reduce((s,r)=>s+r.rating,0)/ratings.length:0;
-    const myR=user?ratings.find(r=>r.user_id===user.id):null;
-    const el=document.getElementById('rating-display');
-    if(!el)return;
-    let h='<div class="stars" id="star-row">';
-    for(let i=1;i<=5;i++){h+='<span class="'+(myR&&myR.rating>=i?'on':'')+'" onclick="rateRelease(\''+rk+'\','+i+')">\u2605</span>'}
-    h+='</div>';
-    if(ratings.length)h+='<span class="avg-rating"><em>'+avg.toFixed(1)+'</em> ('+ratings.length+')</span>';
-    else h+='<span class="avg-rating">No ratings yet</span>';
-    el.innerHTML=h;
-  }catch(e){console.error('Load rating error:',e)}
-}
-
 // ═══════ NAV ═══════
 function go(p,push){
   document.querySelectorAll('.page').forEach(x=>x.classList.remove('on'));
   const pg=document.getElementById('p-'+p);
   pg.classList.add('on');
   // Show skeleton while async pages load
-  if(p==='profile')showSkeleton(pg,4);
   document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
-  const activeTab=document.querySelector('.tab[data-p="'+(p==='detail'||p==='account'||p==='profile'||p==='admin'||p==='notifications'||p==='analytics'||p==='feedback'||p==='privacy'||p==='rules'?'feed':p)+'"]');
+  const activeTab=document.querySelector('.tab[data-p="'+(p==='detail'||p==='account'||p==='feedback'||p==='privacy'||p==='rules'?'feed':p)+'"]');
   if(activeTab)activeTab.classList.add('on');
   document.querySelectorAll('.bnav button').forEach(b=>b.classList.remove('on'));
-  const bp=p==='detail'||p==='profile'||p==='admin'||p==='notifications'||p==='analytics'||p==='feedback'||p==='privacy'||p==='rules'?'feed':p;
+  const bp=p==='detail'||p==='feedback'||p==='privacy'||p==='rules'?'feed':p;
   const activeBottomNav=document.querySelector('.bnav button[data-p="'+bp+'"]');
   if(activeBottomNav)activeBottomNav.classList.add('on');
   if(push!==false&&p!==curPage){
@@ -618,7 +576,6 @@ function go(p,push){
     history.pushState({page:p},'',targetUrl);
   }
   curPage=p;window.scrollTo({top:0,behavior:'smooth'});
-  document.getElementById('umenu').classList.remove('show');
 }
 window.addEventListener('popstate',e=>{
   const st=e.state||{};
@@ -636,7 +593,6 @@ try{const q=new URLSearchParams(location.search).get('admin');if(q==='1')localSt
 let adm='';try{if((acct&&acct.is_admin)||localStorage.getItem('unreeled-admin')==='1')adm='<a class="btn-g" href="https://unreeled-admin.neopopshop.com/" target="_blank" rel="noopener" title="Admin: analytics, subscribers, feedback">\uD83D\uDD12<span class="adm-l"> Admin</span></a>'}catch(e){}
 if(acct)el.innerHTML=adm+'<button class="btn-g" onclick="go(\'account\');renderAccount()" title="Signed in as '+escAttr(acct.email)+': My digest">\uD83D\uDC64<span class="adm-l"> '+esc(maskMail(acct.email))+'</span></button>';
 else el.innerHTML=adm+'<button class="btn-g" onclick="showSignin()">Sign in</button><button class="btn-a" onclick="showDigest(\'nav\')">\uD83D\uDCE7<span class="adm-l"> Daily digest</span></button>';
-  document.getElementById('umenu').classList.remove('show');
 }
 
 // ═══════ EMAIL DIGEST (no accounts) ═══════
@@ -703,10 +659,7 @@ function showDigest(source){
   document.getElementById('auth-modal').classList.add('show');
 }
 // Old "sign in" links anywhere on the page now open the digest form.
-function showAuth(){showDigest('legacy_prompt')}
 function closeModal(){document.getElementById('auth-modal').classList.remove('show')}
-function showErr(msg){const e=document.getElementById('aerr');if(e){e.textContent=msg;e.classList.add('show')}}
-function showOk(msg){const e=document.getElementById('aok');if(e){e.textContent=msg;e.classList.add('show')}}
 
 function refreshDigestViews(){
   rememberDigestDraft();
@@ -828,8 +781,6 @@ async function signOut(){
 }
 
 function isSubbed(type,value){return userSubs.some(s=>s.subscription_type===type&&s.subscription_value===value)}
-function isWatchlisted(key){return userWatchlist.some(w=>w.release_key===key)}
-function releaseKey(r){return (r.release_date||vd)+':'+r.media_type+':'+(r.title||'').toLowerCase().replace(/[^a-z0-9]+/g,'_').slice(0,80)}
 function releaseSlug(r){
   if(r&&r.slug)return r.slug;
   const d=(r&&r.release_date)||vd||D.latest_date||'';
@@ -845,7 +796,6 @@ function getStreamingProviders(r){
   if(glob)return{providers:glob,region:'Global',flag:'\uD83C\uDF0D',fallback:null};
   return{providers:null,region:'',flag:'',fallback:null};
 }
-function isAdmin(){return profile&&(profile.role==='admin'||profile.role==='moderator')}
 
 // ═══════ HELPERS ═══════
 function esc(s){if(!s)return'';const d=document.createElement('div');d.textContent=s;return d.innerHTML}
@@ -936,7 +886,6 @@ async function loadDate(d){
     toast('Could not load releases for '+fmtD(d));
   }
 }
-function selectedDateTotal(){return R.length}
 function card(r,i,oc){const c=MC[r.media_type]||MC.movie,sp=r.spoiler_counts||{},hs=(sp.light||0)+(sp.medium||0)+(sp.heavy||0)>0;let dots='';if(hs){dots='<span class="sds">';if(sp.light)dots+='<i class="l"></i>';if(sp.medium)dots+='<i class="m"></i>';if(sp.heavy)dots+='<i class="h"></i>';dots+='</span> Spoilers'}const gt=(r.genres||[]).slice(0,3).map(g=>'<span>'+esc(g)+'</span>').join('');const isNew=r.release_date===D.latest_date;const nbadge=r.media_type==='tv'?tvReleaseBadge(r):(isNew?'<span class="new-badge">New</span>':'');const strbadge=(r.metadata||{}).digital_release?'<span style="display:inline-block;padding:2px 6px;background:rgba(14,165,233,0.15);color:#0ea5e9;border-radius:4px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-left:4px;vertical-align:middle">\uD83D\uDCFA Streaming</span>':'';return'<div class="rc t-'+r.media_type+'" onclick="'+oc+'" style="animation-delay:'+Math.min(i*.03,.3)+'s">'+poster(r,68,95,24)+'<div class="ri"><div class="rt"><div class="rn">'+esc(r.title)+nbadge+strbadge+'</div><span class="mb '+r.media_type+'">'+c.l+'</span></div><div class="rm">'+meta(r)+'</div>'+(r.synopsis?'<p class="rs">'+esc(r.synopsis)+'</p>':'')+'<div class="rf"><div class="gt">'+gt+'</div><div class="rst"><span>\uD83D\uDCAC '+(r.comment_count||0)+'</span>'+(hs?'<span>'+dots+'</span>':'')+'</div></div></div></div>'}
 
 // ═══════ FEED ═══════
@@ -1157,7 +1106,7 @@ function renderFeed(){
   let h='';
 
   // Show the marketing introduction only during an anonymous visitor's first session.
-  if(!user&&isL&&!searchQ&&welcomeHeroExpanded){
+  if(isL&&!searchQ&&welcomeHeroExpanded){
     const totalTypes=Object.keys(cn).length;
     h+='<div class="welcome-hero">';
     h+='<button onclick="collapseWelcomeHero()" style="position:absolute;top:10px;right:12px;padding:5px 9px;border-radius:6px;color:var(--ts);font-size:11px;background:var(--el);border:1px solid var(--brd)">Show less</button>';
@@ -1175,7 +1124,7 @@ function renderFeed(){
     h+='</div><div style="display:flex;gap:12px;justify-content:center;margin-top:14px"><a onclick="go(\'privacy\');renderPrivacy()" style="font-size:11px;color:var(--td);cursor:pointer;text-decoration:underline">Privacy Policy</a><a onclick="go(\'rules\');renderRules()" style="font-size:11px;color:var(--td);cursor:pointer;text-decoration:underline">Community Rules</a>';
     h+='</div></div>';
   } else if(isL&&!searchQ) {
-    h+='<div class="today-compact"><div><strong>Today: '+R.length+'+ releases</strong><div><span>'+dayN(vd)+' across '+Object.keys(cn).length+' media types</span></div></div><div style="display:flex;gap:6px">'+(!user?'<button onclick="expandWelcomeHero()" style="padding:6px 10px;border-radius:7px;color:var(--ts);font-size:11px">About</button>':'')+'<button onclick="const f=document.querySelector(\'.fbar\');if(f)f.scrollIntoView({behavior:\'smooth\'})" style="padding:6px 11px;border-radius:7px;background:var(--el);border:1px solid var(--brd);color:var(--ts);font-size:11px;white-space:nowrap">Browse</button></div></div>';
+    h+='<div class="today-compact"><div><strong>Today: '+R.length+'+ releases</strong><div><span>'+dayN(vd)+' across '+Object.keys(cn).length+' media types</span></div></div><div style="display:flex;gap:6px"><button onclick="expandWelcomeHero()" style="padding:6px 10px;border-radius:7px;color:var(--ts);font-size:11px">About</button><button onclick="const f=document.querySelector(\'.fbar\');if(f)f.scrollIntoView({behavior:\'smooth\'})" style="padding:6px 11px;border-radius:7px;background:var(--el);border:1px solid var(--brd);color:var(--ts);font-size:11px;white-space:nowrap">Browse</button></div></div>';
   } else {
     h+='<h1 class="hero">'+(isL?'Today in Media':'Releases')+'</h1>';
   }
@@ -1236,20 +1185,6 @@ function renderFeed(){
 
   if(isL&&!searchQ&&cf==='all'&&!filterGenre&&!filterCountry){
     h+=merchShakeBanner();
-  }
-
-  // Personalized recommendations
-  if(isL&&user&&!searchQ&&cf==='all'&&!filterGenre&&!filterCountry){
-    const recs=getRecommendations(6);
-    if(recs.length>=3){
-      h+='<div style="margin-bottom:16px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span style="font-size:13px;font-weight:600;color:var(--ts)">🎯 For You</span>'+(getDismissedRecs().length?'<button onclick="clearDismissedRecs()" style="font-size:10px;color:var(--td);background:none;border:none;cursor:pointer">Reset hidden</button>':'')+'</div>';
-      h+='<div style="display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none">';
-      recs.forEach(({r,idx})=>{
-        const rc=MC[r.media_type]||MC.movie;
-        h+='<div style="flex-shrink:0;width:110px;text-align:center;position:relative"><button onclick="event.stopPropagation();dismissRec(\''+esc(r.title).replace(/'/g,"\\'")+'\')" style="position:absolute;top:2px;right:2px;z-index:2;width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,0.6);color:#fff;font-size:11px;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0.7;transition:opacity .15s" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.7">✕</button><div onclick="openD('+idx+')" style="cursor:pointer"><div style="width:110px;height:150px;border-radius:10px;overflow:hidden;margin-bottom:6px;border:1px solid var(--brd)">'+(r.poster_url?'<img src="'+esc(r.poster_url)+'" alt="'+escAttr(r.title||'Release')+'" style="width:100%;height:100%;object-fit:cover" loading="lazy">':'<div style="width:100%;height:100%;background:'+rc.c+'22;display:flex;align-items:center;justify-content:center;font-size:28px">'+rc.i+'</div>')+'</div><div style="font-size:11px;font-weight:600;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(r.title)+'</div><div style="font-size:10px;color:var(--ts)">'+rc.l+'</div></div></div>';
-      });
-      h+='</div></div>';
-    }
   }
 
   h+='<div class="dp">';
@@ -1374,7 +1309,6 @@ async function openD(i){
   cr=typeof i==='object'?i:R[i];
   if(!cr){toast('Release not found');return}
   scheduleOnboarding(2500);
-  rv=new Set();ccf='all';selSpoiler='none';
   const r=cr,c=MC[r.media_type]||MC.movie,sp=r.spoiler_counts||{};
   const subbed=isSubbed('media_type',r.media_type);
 
@@ -1488,222 +1422,8 @@ function findRelated(r,max){
   return scored.slice(0,max).map(s=>s.rel);
 }
 
-function pickSp(btn){selSpoiler=btn.dataset.sl;document.querySelectorAll('.slb').forEach(b=>{b.style.background='transparent';b.style.fontWeight='600';b.style.transform='none';b.style.boxShadow='none'});const bgs={none:'var(--el)',light:'var(--slb)',medium:'var(--smb)',heavy:'var(--shb)'};const rings={none:'var(--brd)',light:'var(--sl)',medium:'var(--sm)',heavy:'var(--sh)'};btn.style.background=bgs[selSpoiler]||'transparent';btn.style.boxShadow='0 0 0 2px '+(rings[selSpoiler]||'transparent');btn.style.transform='scale(1.05)'}
+// ═══════ SHARE ═══════
 
-async function loadComments(rk){
-  try{
-    // Try join first
-    let{data,error}=await sb.from('comments').select('*,profiles(username,avatar_color)').eq('release_key',rk).order('created_at',{ascending:false});
-    if(error){
-      console.warn('Join query failed, fetching separately:',error);
-      // Fallback: fetch comments then profiles
-      const res=await sb.from('comments').select('*').eq('release_key',rk).order('created_at',{ascending:false});
-      data=res.data||[];
-      if(data.length){
-        const uids=[...new Set(data.map(c=>c.user_id))];
-        const{data:profs}=await sb.from('profiles').select('id,username,avatar_color').in('id',uids);
-        const profMap={};(profs||[]).forEach(p=>profMap[p.id]=p);
-        data.forEach(c=>c.profiles=profMap[c.user_id]||{username:'anon',avatar_color:'#ff6b35'});
-      }
-    }
-    detailComments=data||[];
-    const el=document.getElementById('cmt-count');
-    if(el)el.textContent='Discussion ('+detailComments.length+')';
-    renderComments();
-  }catch(e){console.error('Load comments exception:',e);detailComments=[];renderComments()}
-}
-
-let replyTo=null;
-function renderComments(){
-  if(!document.getElementById('cml'))return;
-  const f=ccf==='all'?detailComments:detailComments.filter(c=>c.spoiler_level===ccf);
-  // Separate top-level and replies
-  const topLevel=f.filter(c=>!c.parent_id);
-  const replies={};
-  f.filter(c=>c.parent_id).forEach(c=>{if(!replies[c.parent_id])replies[c.parent_id]=[];replies[c.parent_id].push(c)});
-
-  if(!topLevel.length&&!f.length){document.getElementById('cml').innerHTML='<p style="color:var(--td);font-size:13px;padding:20px 0;text-align:center">No comments yet. Be the first!</p>';return}
-  const adm=isAdmin();
-
-  function renderOne(c,isReply){
-    const s=SP[c.spoiler_level]||SP.none;
-    const hs=c.spoiler_level!=='none';
-    const ir=rv.has(c.id);const bl=hs&&!ir;
-    const p=c.profiles||{};
-    const un=p.username||'anon';
-    const ac=p.avatar_color||'#ff6b35';
-    const init=un.slice(0,2).toUpperCase();
-    const isOwn=user&&c.user_id===user.id;
-    const isHidden=c.hidden;
-    let html='<div class="cm" style="'+(isReply?'margin-left:32px;border-left:2px solid var(--brd);padding-left:12px;':'')+'"'+(isHidden&&adm?' style="opacity:0.5;border-color:var(--sh)"':'')+'><div class="cmh"><div class="cmu"><div class="av" style="background:'+ac+';'+(isReply?'width:28px;height:28px;font-size:10px':'')+'">'+init+'</div><div><div class="cmn"><a onclick="openProfile(\''+c.user_id+'\',\''+esc(un).replace(/'/g,"\\'")+'\')" style="cursor:pointer;color:var(--text)">'+esc(un)+'</a>'+(isHidden&&adm?'<span class="hidden-tag">HIDDEN</span>':'')+'</div><div class="cmt">'+timeAgo(c.created_at)+(c.report_count&&adm?' \u00B7 '+c.report_count+' reports':'')+'</div></div></div><span class="sb" style="background:'+s.bg+';color:'+s.c+';border:1px solid '+s.b+'">'+s.l+'</span></div>';
-    html+='<div class="cmb'+(bl?' bl':'')+'">'+esc(c.body)+'</div>';
-    if(bl)html+='<div class="rvb" onclick="rv.add(\''+c.id+'\');renderComments()">\uD83D\uDC41 Reveal '+c.spoiler_level+' spoiler</div>';
-    html+='<div class="cmf"><span onclick="vote(\''+c.id+'\',\'up\')">\u25B2 '+c.upvotes+'</span><span onclick="vote(\''+c.id+'\',\'down\')">\u25BC '+c.downvotes+'</span>';
-    if(user&&!isReply)html+='<span onclick="startReply(\''+c.id+'\',\''+esc(un).replace(/'/g,"\\'")+'\')">\u21A9 Reply</span>';
-    if(user&&!isOwn)html+='<span onclick="showReport(\''+c.id+'\')">\uD83D\uDEA9 Report</span>';
-    if(isOwn)html+='<span onclick="deleteOwnComment(\''+c.id+'\')">\uD83D\uDDD1 Delete</span>';
-    html+='</div>';
-    // Reply composer
-    if(replyTo===c.id)html+='<div style="margin:8px 0 8px 32px;display:flex;gap:6px"><input class="finput" id="reply-body" placeholder="Reply to '+esc(un)+'..." style="margin:0;flex:1;font-size:12px"><button class="bps" style="font-size:11px;padding:6px 12px" onclick="postReply(\''+c.id+'\')">Reply</button><button style="font-size:11px;color:var(--td);padding:6px" onclick="replyTo=null;renderComments()">Cancel</button></div>';
-    if(adm){
-      html+='<div class="mod-bar">';
-      if(!isHidden)html+='<button class="mod-btn hide" onclick="modHide(\''+c.id+'\')">Hide</button>';
-      else html+='<button class="mod-btn ok" onclick="modUnhide(\''+c.id+'\')">Unhide</button>';
-      if(c.user_id!==user.id)html+='<button class="mod-btn ban" onclick="modBan(\''+c.user_id+'\',\''+esc(un)+'\')">Ban User</button>';
-      if(c.report_count>0)html+='<button class="mod-btn ok" onclick="modDismissReports(\''+c.id+'\')">Dismiss Reports</button>';
-      html+='</div>';
-    }
-    html+='</div>';
-    return html;
-  }
-
-  let html='';
-  topLevel.forEach(c=>{
-    html+=renderOne(c,false);
-    const reps=replies[c.id]||[];
-    reps.sort((a,b)=>new Date(a.created_at)-new Date(b.created_at));
-    reps.forEach(r=>html+=renderOne(r,true));
-  });
-  document.getElementById('cml').innerHTML=html;
-}
-
-function startReply(cid,username){replyTo=cid;renderComments();setTimeout(()=>{const el=document.getElementById('reply-body');if(el)el.focus()},50)}
-
-async function postReply(parentId){
-  const body=document.getElementById('reply-body').value.trim();
-  if(!body)return toast('Write something first!');
-  if(!user)return showAuth('login');
-  const rk=releaseKey(cr);
-  try{
-    const{error}=await sb.from('comments').insert({user_id:user.id,release_key:rk,body:body,spoiler_level:selSpoiler,parent_id:parentId});
-    if(error){console.error('Reply error:',error);toast('Error: '+error.message);return}
-    replyTo=null;
-    toast('Reply posted!');
-    await loadComments(rk);
-  }catch(e){console.error('Reply exception:',e);toast('Error posting reply')}
-}
-
-function fCmt(f,btn){ccf=f;document.querySelectorAll('.cfb').forEach(b=>b.classList.remove('on'));btn.classList.add('on');renderComments()}
-
-async function postComment(){
-  const bodyEl=document.getElementById('cmt-body');
-  const body=bodyEl?bodyEl.value.trim():'';
-  if(!body)return toast('Write something first!');
-  if(!user)return showAuth('login');
-  const rk=releaseKey(cr);
-  const btn=document.getElementById('post-btn');
-  if(!btn)return;
-  try{
-    btn.disabled=true;btn.textContent='Posting...';
-    const{data,error}=await sb.from('comments').insert({user_id:user.id,release_key:rk,body:body,spoiler_level:selSpoiler}).select();
-    btn.disabled=false;btn.textContent='Post';
-    if(error){console.error('Post error:',error);toast('Error: '+error.message);return}
-    bodyEl.value='';
-    toast('Comment posted!');
-    await loadComments(rk);
-  }catch(e){btn.disabled=false;btn.textContent='Post';console.error('Post exception:',e);toast('Error posting comment')}
-}
-
-async function vote(cid,type){
-  if(!user)return showAuth('login');
-  const{data:existing}=await sb.from('comment_votes').select('*').eq('user_id',user.id).eq('comment_id',cid).single();
-  if(existing){
-    if(existing.vote_type===type){await sb.from('comment_votes').delete().eq('id',existing.id)}
-    else{await sb.from('comment_votes').update({vote_type:type}).eq('id',existing.id)}
-  } else {
-    await sb.from('comment_votes').insert({user_id:user.id,comment_id:cid,vote_type:type});
-  }
-  await loadComments(releaseKey(cr));
-}
-
-// ═══════ REPORTS & MODERATION ═══════
-function showReport(cid){
-  if(!user)return showAuth('login');
-  const box=document.getElementById('report-box');
-  box.innerHTML='<button class="close" onclick="document.getElementById(\'report-modal\').classList.remove(\'show\')">\u2715</button><h2>Report Comment</h2><p class="ms">Why are you reporting this comment?</p><div class="ferr" id="rerr"></div><div class="rpt-reasons"><label><input type="radio" name="rpt" value="spam"><span>Spam or advertising</span></label><label><input type="radio" name="rpt" value="offensive"><span>Offensive or abusive content</span></label><label><input type="radio" name="rpt" value="harassment"><span>Harassment or bullying</span></label><label><input type="radio" name="rpt" value="spoiler_misuse"><span>Spoiler level is wrong</span></label><label><input type="radio" name="rpt" value="other"><span>Other</span></label></div><textarea class="finput" id="rpt-details" placeholder="Additional details (optional)" style="min-height:60px;resize:vertical"></textarea><button class="fbtn" onclick="submitReport(\''+cid+'\')">Submit Report</button>';
-  document.getElementById('report-modal').classList.add('show');
-}
-
-async function submitReport(cid){
-  const reason=document.querySelector('input[name=rpt]:checked');
-  if(!reason){const e=document.getElementById('rerr');e.textContent='Please select a reason';e.classList.add('show');return}
-  const details=document.getElementById('rpt-details').value.trim();
-  const{error}=await sb.from('reports').insert({reporter_id:user.id,comment_id:cid,reason:reason.value,details:details});
-  document.getElementById('report-modal').classList.remove('show');
-  if(error){if(error.code==='23505')toast('You already reported this comment');else toast('Error: '+error.message);return}
-  toast('Report submitted. Thank you.');
-}
-
-async function deleteOwnComment(cid){
-  if(!confirm('Delete this comment?'))return;
-  await sb.from('comments').delete().eq('id',cid).eq('user_id',user.id);
-  toast('Comment deleted');
-  await loadComments(releaseKey(cr));
-}
-
-async function modHide(cid){
-  if(!confirm('Hide this comment from all users?'))return;
-  await sb.from('comments').update({hidden:true,hidden_reason:'Hidden by moderator'}).eq('id',cid);
-  await sb.from('mod_log').insert({moderator_id:user.id,action:'hide_comment',target_comment_id:cid,reason:'Manual hide'});
-  toast('Comment hidden');
-  await loadComments(releaseKey(cr));
-}
-
-async function modUnhide(cid){
-  await sb.from('comments').update({hidden:false,hidden_reason:null}).eq('id',cid);
-  await sb.from('mod_log').insert({moderator_id:user.id,action:'unhide_comment',target_comment_id:cid});
-  toast('Comment restored');
-  await loadComments(releaseKey(cr));
-}
-
-async function modBan(uid,username){
-  if(!confirm('Ban user "'+username+'"? They will not be able to post comments.'))return;
-  const reason=prompt('Ban reason (optional):');
-  await sb.from('profiles').update({banned:true,banned_at:new Date().toISOString(),ban_reason:reason||'Banned by moderator'}).eq('id',uid);
-  await sb.from('mod_log').insert({moderator_id:user.id,action:'ban_user',target_user_id:uid,reason:reason||'Banned by moderator'});
-  toast('User banned');
-}
-
-async function modDismissReports(cid){
-  await sb.from('reports').update({status:'dismissed',reviewed_by:user.id,reviewed_at:new Date().toISOString()}).eq('comment_id',cid).eq('status','pending');
-  await sb.from('comments').update({report_count:0}).eq('id',cid);
-  await sb.from('mod_log').insert({moderator_id:user.id,action:'dismiss_report',target_comment_id:cid});
-  toast('Reports dismissed');
-  await loadComments(releaseKey(cr));
-}
-
-// ═══════ WATCHLIST ═══════
-async function toggleWL(){
-  trackEvent('watchlist_attempt',{authenticated:!!user,action:user&&cr&&isWatchlisted(releaseKey(cr))?'remove':'add'});
-  if(!user){
-    if(offerOnboarding())return;
-    return showAuth('login');
-  }
-  const rk=releaseKey(cr);
-  if(isWatchlisted(rk)){
-    const{error}=await sb.from('watchlist').delete().eq('user_id',user.id).eq('release_key',rk);
-    if(error){console.error('Watchlist remove error:',error);toast('Error removing — try again');return}
-    userWatchlist=userWatchlist.filter(w=>w.release_key!==rk);
-    toast('Removed from watchlist');
-  } else {
-    const rd={synopsis:cr.synopsis||'',genres:cr.genres||[],metadata:cr.metadata||{},spoiler_counts:cr.spoiler_counts||{}};
-    const{data,error}=await sb.from('watchlist').insert({user_id:user.id,release_key:rk,release_title:cr.title,media_type:cr.media_type,poster_url:cr.poster_url||'',release_data:rd}).select().single();
-    if(error){console.error('Watchlist add error:',error);toast('Error adding — try again');return}
-    if(data)userWatchlist.push(data);
-    toast('Added to watchlist!');
-  }
-  const wl=isWatchlisted(rk);
-  const btn=document.getElementById('wl-btn');
-  if(btn){btn.textContent=wl?'\u2705 Watchlisted':'\u2B50 Watchlist';btn.className=wl?'o active':'o'}
-}
-
-async function removeFromWL(rk){
-  const{error}=await sb.from('watchlist').delete().eq('user_id',user.id).eq('release_key',rk);
-  if(error){console.error('Watchlist remove error:',error);toast('Error removing');return}
-  userWatchlist=userWatchlist.filter(w=>w.release_key!==rk);
-  toast('Removed from watchlist');
-  renderAccount();
-}
 
 function shareRelease(){
   const slug=releaseSlug(cr);
@@ -1747,7 +1467,7 @@ function toggleSub(type,value){
 
 // ═══════ TRENDING ═══════
 let TR=D.trending||[];
-function openTr(i){cr=TR[i];rv=new Set();ccf='all';selSpoiler='none';const r=cr,c=MC[r.media_type]||MC.movie,sp=r.spoiler_counts||{};const rk=(r.first_seen||vd)+':'+r.media_type+':'+(r.title||'').toLowerCase().replace(/[^a-z0-9]+/g,'_').slice(0,80);
+function openTr(i){cr=TR[i];const r=cr,c=MC[r.media_type]||MC.movie,sp=r.spoiler_counts||{};const rk=(r.first_seen||vd)+':'+r.media_type+':'+(r.title||'').toLowerCase().replace(/[^a-z0-9]+/g,'_').slice(0,80);
 let h='<button class="dbk" onclick="go(\'trending\')">\u2190 Back to Trending</button><div class="dh">'+poster(r,150,210,48)+'<div style="flex:1"><span class="mb '+r.media_type+'">'+c.l+'</span><h1 class="dn">'+esc(r.title)+tvReleaseBadge(r)+'</h1><div class="rm">'+meta(r)+(r.genres&&r.genres.length?'<span class="s">\u00B7</span>'+r.genres.map(esc).join(', '):'')+'</div>'+(r.synopsis?'<p class="dd">'+esc(r.synopsis)+'</p>':'')+'</div></div>'+(r.first_seen?'<p style="font-size:12px;color:var(--td);margin-bottom:16px">First seen: '+fmtD(r.first_seen)+(r.days_seen>1?' \u00B7 Appeared '+r.days_seen+' days':'')+'</p>':'');
 document.getElementById('p-detail').innerHTML=h;go('detail')}
 function renderTrending(){TR=D.trending||[];let h='<h1 class="hero">\uD83D\uDD25 Trending</h1><p class="sub">Titles generating buzz across multiple days</p>';if(!TR.length){h+='<div class="empty"><h2>Not enough data yet</h2><p>Trending builds up as the pipeline runs daily.</p></div>'}else{TR.forEach((t,i)=>{const c=MC[t.media_type]||MC.movie,mp=[],m=t.metadata||{};if(m.artists&&m.artists.length)mp.push(m.artists[0]);if(m.authors&&m.authors.length)mp.push(m.authors[0]);if(m.studios&&m.studios.length)mp.push(m.studios[0]);if(m.networks&&m.networks.length)mp.push(m.networks[0]);const g=(t.genres||[]).slice(0,3).join(', ');if(g)mp.push(g);h+='<div class="trc" onclick="openTr('+i+')" style="cursor:pointer"><div class="trk">'+(i+1)+'</div>'+poster(t,56,78,20)+'<div class="tri"><div style="display:flex;align-items:center;gap:8px;margin-bottom:2px"><div class="trt">'+esc(t.title)+'</div><span class="mb '+t.media_type+'">'+c.l+'</span></div><div class="trm">'+mp.join('<span class="s">\u00B7</span>')+'</div>'+(t.synopsis?'<p class="rs" style="margin:4px 0">'+esc(t.synopsis)+'</p>':'')+'</div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0">'+(t.days_seen>1?'<span class="trd">\uD83D\uDD25 '+t.days_seen+' days</span>':'')+(t.comment_count?'<span style="font-size:11px;color:var(--td)">\uD83D\uDCAC '+t.comment_count+'</span>':'')+'</div></div>'})}document.getElementById('p-trending').innerHTML=h}
@@ -1930,224 +1650,6 @@ function renderGenres(){
   document.getElementById('p-genres').innerHTML=h;
 }
 
-// ═══════ USER PROFILE ═══════
-async function openProfile(userId,username){
-  go('profile');
-  const pg=document.getElementById('p-profile');
-  showSkeleton(pg,5);
-
-  try{
-    // Fetch user's profile
-    const{data:prof}=await sb.from('profiles').select('*').eq('id',userId).single();
-    if(!prof){pg.innerHTML='<div class="empty"><span class="empty-icon">\uD83D\uDC64</span><h2>User not found</h2></div>';return}
-
-    // Fetch user's comments
-    const{data:comments}=await sb.from('comments').select('*').eq('user_id',userId).eq('hidden',false).order('created_at',{ascending:false}).limit(20);
-
-    // Fetch user's ratings
-    const{data:ratings}=await sb.from('ratings').select('*').eq('user_id',userId).order('created_at',{ascending:false}).limit(20);
-
-    const init=prof.username.slice(0,2).toUpperCase();
-    const joined=new Date(prof.created_at).toLocaleDateString('en-US',{year:'numeric',month:'long'});
-
-    let h='<button class="dbk" onclick="history.back()">\u2190 Back</button>';
-    // Profile header
-    h+='<div style="text-align:center;padding:24px 0 16px"><div class="av" style="background:'+prof.avatar_color+';width:64px;height:64px;font-size:24px;border-radius:16px;margin:0 auto 12px">'+init+'</div>';
-    h+='<h1 style="font-family:\'Fraunces\',serif;font-size:24px">'+esc(prof.username)+'</h1>';
-    h+='<p style="font-size:12px;color:var(--td);margin-top:4px">Joined '+joined+'</p>';
-    // Follow button (not on own profile)
-    if(user&&userId!==user.id){
-      const flw=isFollowing(userId);
-      h+='<div style="margin-top:10px"><button onclick="toggleFollow(\''+userId+'\',\''+esc(prof.username).replace(/'/g,"\\\'")+'\');setTimeout(()=>openProfile(\''+userId+'\',\''+esc(prof.username).replace(/'/g,"\\\'")+'\'),300)" style="padding:6px 20px;border-radius:8px;font-size:12px;font-weight:600;'+(flw?'background:var(--accent);color:#fff;border:1px solid var(--accent)':'background:var(--el);color:var(--td);border:1px solid var(--brd)')+'">'+(flw?'\u2713 Following':'+ Follow')+'</button></div>';
-    }
-    h+='</div>';
-
-    // Stats
-    const commentCount=(comments||[]).length;
-    const ratingCount=(ratings||[]).length;
-    const avgRating=ratingCount?((ratings||[]).reduce((s,r)=>s+r.rating,0)/ratingCount).toFixed(1):'—';
-    h+='<div style="display:flex;gap:12px;justify-content:center;margin-bottom:24px">';
-    h+='<div style="text-align:center;padding:12px 20px;background:var(--card);border:1px solid var(--brd);border-radius:10px"><div style="font-size:20px;font-weight:700">'+commentCount+'</div><div style="font-size:10px;color:var(--td)">Comments</div></div>';
-    h+='<div style="text-align:center;padding:12px 20px;background:var(--card);border:1px solid var(--brd);border-radius:10px"><div style="font-size:20px;font-weight:700">'+ratingCount+'</div><div style="font-size:10px;color:var(--td)">Ratings</div></div>';
-    h+='<div style="text-align:center;padding:12px 20px;background:var(--card);border:1px solid var(--brd);border-radius:10px"><div style="font-size:20px;font-weight:700">\u2605 '+avgRating+'</div><div style="font-size:10px;color:var(--td)">Avg Rating</div></div>';
-    h+='</div>';
-
-    // Recent comments
-    h+='<div class="st">\uD83D\uDCAC Recent Comments</div>';
-    if(commentCount){
-      (comments||[]).slice(0,10).forEach(c=>{
-        const s=SP[c.spoiler_level]||SP.none;
-        h+='<div style="padding:10px 14px;background:var(--card);border:1px solid var(--brd);border-radius:8px;margin-bottom:6px">';
-        h+='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><span style="font-size:11px;color:var(--td)">'+c.release_key.split(':').pop()+'</span><span class="sb" style="font-size:10px;background:'+s.bg+';color:'+s.c+';border:1px solid '+s.b+'">'+s.l+'</span></div>';
-        h+='<div style="font-size:13px">'+esc((c.body||'').slice(0,150))+'</div>';
-        h+='<div style="font-size:10px;color:var(--td);margin-top:4px">'+timeAgo(c.created_at)+'</div>';
-        h+='</div>';
-      });
-    } else {h+='<p style="color:var(--td);font-size:13px;padding:16px 0">No comments yet.</p>'}
-
-    // Recent ratings
-    h+='<div class="st" style="margin-top:16px">\u2B50 Recent Ratings</div>';
-    if(ratingCount){
-      (ratings||[]).slice(0,10).forEach(r=>{
-        const stars='\u2605'.repeat(r.rating)+'\u2606'.repeat(5-r.rating);
-        h+='<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:var(--card);border:1px solid var(--brd);border-radius:8px;margin-bottom:4px">';
-        h+='<span style="font-size:12px">'+r.release_key.split(':').pop()+'</span>';
-        h+='<span style="color:#f0c038;font-size:14px">'+stars+'</span>';
-        h+='</div>';
-      });
-    } else {h+='<p style="color:var(--td);font-size:13px;padding:16px 0">No ratings yet.</p>'}
-
-    pg.innerHTML=h;
-  }catch(e){console.error('Profile error:',e);pg.innerHTML='<div class="empty"><span class="empty-icon">\uD83D\uDC64</span><h2>Error loading profile</h2><p>'+e.message+'</p></div>'}
-}
-
-// ═══════ ADMIN DASHBOARD ═══════
-async function renderAdmin(){
-  const pg=document.getElementById('p-admin');
-  if(!user||!isAdmin()){pg.innerHTML='<div class="empty"><span class="empty-icon">\uD83D\uDD12</span><h2>Access Denied</h2><p>Admin only.</p></div>';return}
-  showSkeleton(pg,6);
-
-  try{
-    // Fetch stats
-    const[commentsRes,ratingsRes,usersRes,reportsRes,hiddenRes,reviewReportsRes,reviewHiddenRes,feedbackOpenRes]=await Promise.all([
-      sb.from('comments').select('id',{count:'exact',head:true}),
-      sb.from('ratings').select('id',{count:'exact',head:true}),
-      sb.from('profiles').select('id',{count:'exact',head:true}),
-      sb.from('comments').select('id',{count:'exact',head:true}).gt('report_count',0),
-      sb.from('comments').select('id',{count:'exact',head:true}).eq('hidden',true),
-      sb.from('reviews').select('id',{count:'exact',head:true}).gt('report_count',0),
-      sb.from('reviews').select('id',{count:'exact',head:true}).eq('hidden',true),
-      sb.from('feedback').select('id',{count:'exact',head:true}).eq('status','open'),
-    ]);
-
-    const totalComments=commentsRes.count||0;
-    const totalRatings=ratingsRes.count||0;
-    const totalUsers=usersRes.count||0;
-    const reportedCount=reportsRes.count||0;
-    const hiddenCount=hiddenRes.count||0;
-    const reviewReportedCount=reviewReportsRes.count||0;
-    const reviewHiddenCount=reviewHiddenRes.count||0;
-
-    // Fetch recent reported comments
-    const{data:reported}=await sb.from('comments').select('*,profiles(username,avatar_color)').gt('report_count',0).order('report_count',{ascending:false}).limit(20);
-
-    // Fetch recent hidden comments
-    const{data:hidden}=await sb.from('comments').select('*,profiles(username,avatar_color)').eq('hidden',true).order('created_at',{ascending:false}).limit(10);
-
-    // Fetch reported reviews
-    const{data:reportedReviews}=await sb.from('reviews').select('*,profiles(username,avatar_color)').gt('report_count',0).order('report_count',{ascending:false}).limit(20);
-
-    // Fetch hidden reviews
-    const{data:hiddenReviews}=await sb.from('reviews').select('*,profiles(username,avatar_color)').eq('hidden',true).order('created_at',{ascending:false}).limit(10);
-
-    let h='<h1 class="hero">\uD83D\uDEE1 Admin Dashboard</h1><p class="sub">Site moderation and statistics</p>';
-
-    // Stats grid
-    h+='<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:20px 0">';
-    const stats=[
-      {n:totalUsers,l:'Users',i:'\uD83D\uDC65',c:'var(--accent)'},
-      {n:totalComments,l:'Comments',i:'\uD83D\uDCAC',c:'#6366f1'},
-      {n:totalRatings,l:'Ratings',i:'\u2B50',c:'#f0c038'},
-      {n:R.length,l:'Releases Today',i:'\uD83C\uDFAC',c:'#14b8a6'},
-      {n:reportedCount,l:'Reported Comments',i:'\uD83D\uDEA9',c:'var(--sm)'},
-      {n:hiddenCount,l:'Hidden Comments',i:'\uD83D\uDEAB',c:'var(--sh)'},
-      {n:reviewReportedCount,l:'Reported Reviews',i:'\uD83D\uDEA9',c:'#f97316'},
-      {n:reviewHiddenCount,l:'Hidden Reviews',i:'\uD83D\uDEAB',c:'#ef4444'},
-      {n:(feedbackOpenRes.count||0),l:'Open Feedback',i:'\uD83D\uDCEC',c:'#22d3ee'},
-    ];
-    stats.forEach(s=>{
-      h+='<div style="padding:16px;background:var(--card);border:1px solid var(--brd);border-radius:10px;text-align:center">';
-      h+='<div style="font-size:24px;margin-bottom:4px">'+s.i+'</div>';
-      h+='<div style="font-size:22px;font-weight:700;color:'+s.c+'">'+s.n+'</div>';
-      h+='<div style="font-size:11px;color:var(--td)">'+s.l+'</div></div>';
-    });
-    h+='</div>';
-
-    // Reported comments
-    h+='<div class="st">\uD83D\uDEA9 Reported Comments ('+reportedCount+')</div>';
-    if((reported||[]).length){
-      reported.forEach(c=>{
-        const p=c.profiles||{};
-        const un=p.username||'anon';
-        h+='<div style="padding:12px;background:var(--card);border:1px solid var(--shr);border-radius:8px;margin-bottom:8px">';
-        h+='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><span style="font-size:13px;font-weight:600">'+esc(un)+'</span><span style="font-size:11px;color:var(--sh)">\uD83D\uDEA9 '+c.report_count+' reports</span></div>';
-        h+='<div style="font-size:13px;margin-bottom:8px">'+esc((c.body||'').slice(0,200))+'</div>';
-        h+='<div style="display:flex;gap:6px">';
-        if(!c.hidden)h+='<button onclick="modHide(\''+c.id+'\');setTimeout(renderAdmin,500)" style="padding:4px 10px;font-size:11px;background:var(--shb);color:var(--sh);border:1px solid var(--shr);border-radius:6px">Hide</button>';
-        else h+='<button onclick="modUnhide(\''+c.id+'\');setTimeout(renderAdmin,500)" style="padding:4px 10px;font-size:11px;background:var(--slb);color:var(--sl);border:1px solid var(--slr);border-radius:6px">Unhide</button>';
-        h+='<button onclick="modDismissReports(\''+c.id+'\');setTimeout(renderAdmin,500)" style="padding:4px 10px;font-size:11px;background:var(--el);color:var(--td);border:1px solid var(--brd);border-radius:6px">Dismiss</button>';
-        h+='</div></div>';
-      });
-    } else {h+='<p style="color:var(--td);font-size:13px;padding:16px 0">\u2705 No reported comments. All clear!</p>'}
-
-    // Hidden comments
-    h+='<div class="st" style="margin-top:16px">\uD83D\uDEAB Hidden Comments ('+hiddenCount+')</div>';
-    if((hidden||[]).length){
-      hidden.forEach(c=>{
-        const p=c.profiles||{};
-        h+='<div style="padding:10px;background:var(--card);border:1px solid var(--brd);border-radius:8px;margin-bottom:6px;opacity:0.7">';
-        h+='<div style="font-size:12px;color:var(--td);margin-bottom:4px">'+(p.username||'anon')+' \u00B7 '+timeAgo(c.created_at)+'</div>';
-        h+='<div style="font-size:13px">'+esc((c.body||'').slice(0,150))+'</div>';
-        h+='<button onclick="modUnhide(\''+c.id+'\');setTimeout(renderAdmin,500)" style="margin-top:6px;padding:4px 10px;font-size:11px;background:var(--slb);color:var(--sl);border:1px solid var(--slr);border-radius:6px">Unhide</button>';
-        h+='</div>';
-      });
-    } else {h+='<p style="color:var(--td);font-size:13px;padding:16px 0">No hidden comments.</p>'}
-
-    // Reported reviews
-    h+='<div class="st" style="margin-top:16px">\uD83D\uDEA9 Reported Reviews ('+reviewReportedCount+')</div>';
-    if((reportedReviews||[]).length){
-      reportedReviews.forEach(r=>{
-        const p=r.profiles||{};
-        const un=p.username||'anon';
-        h+='<div style="padding:12px;background:var(--card);border:1px solid var(--shr);border-radius:8px;margin-bottom:8px">';
-        h+='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><span style="font-size:13px;font-weight:600">'+esc(un)+' <span style="color:var(--accent);font-size:12px">'+'\u2605'.repeat(r.rating)+'</span></span><span style="font-size:11px;color:var(--sh)">\uD83D\uDEA9 '+r.report_count+' reports</span></div>';
-        h+='<div style="font-size:11px;color:var(--td);margin-bottom:4px">'+esc(r.release_title)+'</div>';
-        h+='<div style="font-size:13px;margin-bottom:8px">'+esc((r.body||'').slice(0,200))+'</div>';
-        h+='<div style="display:flex;gap:6px">';
-        if(!r.hidden)h+='<button onclick="modHideReview(\''+r.id+'\');setTimeout(renderAdmin,500)" style="padding:4px 10px;font-size:11px;background:var(--shb);color:var(--sh);border:1px solid var(--shr);border-radius:6px">Hide</button>';
-        else h+='<button onclick="modUnhideReview(\''+r.id+'\');setTimeout(renderAdmin,500)" style="padding:4px 10px;font-size:11px;background:var(--slb);color:var(--sl);border:1px solid var(--slr);border-radius:6px">Unhide</button>';
-        h+='<button onclick="modDismissReviewReports(\''+r.id+'\');setTimeout(renderAdmin,500)" style="padding:4px 10px;font-size:11px;background:var(--el);color:var(--td);border:1px solid var(--brd);border-radius:6px">Dismiss</button>';
-        h+='<button onclick="modDeleteReview(\''+r.id+'\');setTimeout(renderAdmin,500)" style="padding:4px 10px;font-size:11px;background:var(--el);color:var(--sh);border:1px solid var(--brd);border-radius:6px">Delete</button>';
-        h+='</div></div>';
-      });
-    } else {h+='<p style="color:var(--td);font-size:13px;padding:16px 0">\u2705 No reported reviews.</p>'}
-
-    // Hidden reviews
-    h+='<div class="st" style="margin-top:16px">\uD83D\uDEAB Hidden Reviews ('+reviewHiddenCount+')</div>';
-    if((hiddenReviews||[]).length){
-      hiddenReviews.forEach(r=>{
-        const p=r.profiles||{};
-        h+='<div style="padding:10px;background:var(--card);border:1px solid var(--brd);border-radius:8px;margin-bottom:6px;opacity:0.7">';
-        h+='<div style="font-size:12px;color:var(--td);margin-bottom:4px">'+(p.username||'anon')+' \u00B7 '+'\u2605'.repeat(r.rating)+' \u00B7 '+timeAgo(r.created_at)+'</div>';
-        h+='<div style="font-size:11px;color:var(--td);margin-bottom:2px">'+esc(r.release_title)+'</div>';
-        h+='<div style="font-size:13px">'+esc((r.body||'').slice(0,150))+'</div>';
-        h+='<div style="display:flex;gap:6px;margin-top:6px">';
-        h+='<button onclick="modUnhideReview(\''+r.id+'\');setTimeout(renderAdmin,500)" style="padding:4px 10px;font-size:11px;background:var(--slb);color:var(--sl);border:1px solid var(--slr);border-radius:6px">Unhide</button>';
-        h+='<button onclick="modDeleteReview(\''+r.id+'\');setTimeout(renderAdmin,500)" style="padding:4px 10px;font-size:11px;background:var(--el);color:var(--sh);border:1px solid var(--brd);border-radius:6px">Delete</button>';
-        h+='</div></div>';
-      });
-    } else {h+='<p style="color:var(--td);font-size:13px;padding:16px 0">No hidden reviews.</p>'}
-
-    // Media type breakdown for today
-    h+='<div class="st" style="margin-top:16px">\uD83D\uDCCA Today\'s Breakdown</div>';
-    h+='<div style="padding:14px;background:var(--card);border:1px solid var(--brd);border-radius:10px">';
-    const cn={};R.forEach(r=>cn[r.media_type]=(cn[r.media_type]||0)+1);
-    for(const[t,count]of Object.entries(cn).sort((a,b)=>b[1]-a[1])){
-      const c=MC[t]||{i:'?',l:t,c:'#666'};
-      const pct=Math.round(count/R.length*100);
-      h+='<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">';
-      h+='<span style="width:28px;text-align:center">'+c.i+'</span>';
-      h+='<span style="width:70px;font-size:12px;font-weight:600">'+c.l+'</span>';
-      h+='<div style="flex:1;height:8px;background:var(--el);border-radius:4px;overflow:hidden"><div style="width:'+pct+'%;height:100%;background:'+c.c+';border-radius:4px"></div></div>';
-      h+='<span style="width:50px;text-align:right;font-size:12px;color:var(--td)">'+count+' ('+pct+'%)</span>';
-      h+='</div>';
-    }
-    h+='</div>';
-
-    pg.innerHTML=h;
-  }catch(e){console.error('Admin error:',e);pg.innerHTML='<div class="empty"><span class="empty-icon">\u26A0\uFE0F</span><h2>Error</h2><p>'+e.message+'</p></div>'}
-}
-
 // ═══════ PRIVACY POLICY ═══════
 function renderPrivacy(){
   let h='<h1 class="hero">\uD83D\uDD12 Privacy Policy</h1><p class="sub">Last updated: December 2026</p>';
@@ -2263,19 +1765,7 @@ function renderFeedback(){
   h+='<button class="fbtn" id="fb-btn" onclick="submitFeedback()">Submit Feedback</button>';
   h+='</div>';
 
-  // Show user's previous feedback
-  if(user){
-    h+='<div id="my-feedback"><p style="color:var(--td);font-size:13px">Loading your submissions...</p></div>';
-  }
-
-  // Admin: all feedback
-  if(isAdmin()){
-    h+='<div id="all-feedback" style="margin-top:24px"><p style="color:var(--td);font-size:13px">Loading all feedback...</p></div>';
-  }
-
   document.getElementById('p-feedback').innerHTML=h;
-  if(user)loadMyFeedback();
-  if(isAdmin())loadAllFeedback();
 }
 
 let fbType='bug';
@@ -2289,7 +1779,7 @@ async function submitFeedback(){
   const subject=document.getElementById('fb-subject').value.trim();
   const body=document.getElementById('fb-body').value.trim();
   const emailEl=document.getElementById('fb-email');
-  const email=emailEl?emailEl.value.trim():(user?user.email:'');
+  const email=emailEl?emailEl.value.trim():'';
   const err=document.getElementById('fb-err');
   err.classList.remove('show');
 
@@ -2315,200 +1805,6 @@ async function submitFeedback(){
     btn.disabled=false;btn.textContent='Submit Feedback';
     err.textContent='Error submitting feedback';err.classList.add('show');
   }
-}
-
-async function loadMyFeedback(){
-  const{data}=await sb.from('feedback').select('*').eq('user_id',user.id).order('created_at',{ascending:false}).limit(10);
-  const el=document.getElementById('my-feedback');
-  if(!el)return;
-  if(!data||!data.length){el.innerHTML='<p style="color:var(--td);font-size:13px">No previous submissions.</p>';return}
-  let h='<div class="st" style="margin-top:16px">My Submissions</div>';
-  data.forEach(f=>{
-    const typeIcon=f.feedback_type==='bug'?'\uD83D\uDC1B':f.feedback_type==='feature'?'\u2728':'\uD83D\uDCAC';
-    const statusColor=f.status==='open'?'var(--accent)':f.status==='in_progress'?'var(--sm)':f.status==='resolved'?'var(--sl)':'var(--td)';
-    h+='<div style="padding:12px;background:var(--card);border:1px solid var(--brd);border-radius:8px;margin-bottom:6px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><span style="font-size:13px;font-weight:600">'+typeIcon+' '+esc(f.subject)+'</span><span style="font-size:10px;padding:2px 8px;border-radius:4px;background:var(--el);color:'+statusColor+';font-weight:600;text-transform:uppercase">'+f.status+'</span></div><p style="font-size:12px;color:var(--ts);line-height:1.5">'+esc(f.body.slice(0,150))+(f.body.length>150?'...':'')+'</p><div style="font-size:10px;color:var(--td);margin-top:4px">'+timeAgo(f.created_at)+'</div>'+(f.admin_notes?'<div style="margin-top:6px;padding:8px;background:var(--el);border-radius:6px;font-size:12px;color:var(--ts)"><span style="font-size:10px;color:var(--accent);font-weight:600">Admin reply:</span> '+esc(f.admin_notes)+'</div>':'')+'</div>';
-  });
-  el.innerHTML=h;
-}
-
-async function loadAllFeedback(){
-  const{data}=await sb.from('feedback').select('*,profiles(username)').order('created_at',{ascending:false}).limit(50);
-  const el=document.getElementById('all-feedback');
-  if(!el)return;
-  if(!data||!data.length){el.innerHTML='<div class="st">\uD83D\uDCEC All Feedback</div><p style="color:var(--td);font-size:13px">No feedback yet.</p>';return}
-
-  const open=data.filter(f=>f.status==='open').length;
-  const inProg=data.filter(f=>f.status==='in_progress').length;
-
-  let h='<div class="st">\uD83D\uDCEC All Feedback ('+open+' open, '+inProg+' in progress)</div>';
-  data.forEach(f=>{
-    const typeIcon=f.feedback_type==='bug'?'\uD83D\uDC1B':f.feedback_type==='feature'?'\u2728':'\uD83D\uDCAC';
-    const statusColor=f.status==='open'?'var(--accent)':f.status==='in_progress'?'var(--sm)':f.status==='resolved'?'var(--sl)':'var(--td)';
-    const un=(f.profiles||{}).username||f.email||'Anonymous';
-    h+='<div style="padding:12px;background:var(--card);border:1px solid var(--brd);border-radius:8px;margin-bottom:6px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><span style="font-size:13px;font-weight:600">'+typeIcon+' '+esc(f.subject)+'</span><span style="font-size:10px;padding:2px 8px;border-radius:4px;background:var(--el);color:'+statusColor+';font-weight:600;text-transform:uppercase">'+f.status+'</span></div>';
-    h+='<div style="font-size:11px;color:var(--td);margin-bottom:4px">'+esc(un)+' \u00B7 '+timeAgo(f.created_at)+'</div>';
-    h+='<p style="font-size:12px;color:var(--ts);line-height:1.5;margin-bottom:8px">'+esc(f.body)+'</p>';
-    h+='<div style="display:flex;gap:6px;flex-wrap:wrap">';
-    ['open','in_progress','resolved','closed'].forEach(s=>{
-      const active=f.status===s;
-      h+='<button onclick="updateFeedbackStatus(\''+f.id+'\',\''+s+'\')" style="padding:3px 8px;font-size:10px;border-radius:4px;border:1px solid '+(active?'var(--accent)':'var(--brd)')+';background:'+(active?'var(--agl)':'var(--el)')+';color:'+(active?'var(--accent)':'var(--td)')+';cursor:pointer">'+s.replace('_',' ')+'</button>';
-    });
-    h+='<button onclick="promptAdminNote(\''+f.id+'\')" style="padding:3px 8px;font-size:10px;border-radius:4px;border:1px solid var(--brd);background:var(--el);color:var(--td);cursor:pointer">\uD83D\uDCDD Reply</button>';
-    h+='</div>';
-    if(f.admin_notes)h+='<div style="margin-top:6px;padding:8px;background:var(--el);border-radius:6px;font-size:12px;color:var(--ts)"><span style="font-size:10px;color:var(--accent);font-weight:600">Admin note:</span> '+esc(f.admin_notes)+'</div>';
-    h+='</div>';
-  });
-  el.innerHTML=h;
-}
-
-async function updateFeedbackStatus(fid,status){
-  await sb.from('feedback').update({status:status}).eq('id',fid);
-  toast('Status updated to '+status);
-  loadAllFeedback();
-}
-
-function promptAdminNote(fid){
-  const note=prompt('Admin reply/note:');
-  if(note===null)return;
-  sb.from('feedback').update({admin_notes:note}).eq('id',fid).then(()=>{
-    toast('Note saved');
-    loadAllFeedback();
-  });
-}
-
-// ═══════ NOTIFICATION PREFERENCES ═══════
-function renderNotifications(){
-  if(!user||!profile){document.getElementById('p-notifications').innerHTML='<div class="empty"><h2>Not logged in</h2><p><a onclick="showAuth(\'login\')" style="color:var(--accent);cursor:pointer">Log in</a> to manage notifications.</p></div>';return}
-
-  const anyDigest=userSubs.some(s=>s.email_digest);
-  let h='<h1 class="hero">\uD83D\uDD14 Notification Preferences</h1><p class="sub">Control how and when you receive updates</p>';
-
-  // Email digest master toggle
-  h+='<div style="padding:18px;background:var(--card);border:1px solid var(--brd);border-radius:12px;margin-bottom:12px"><div style="display:flex;align-items:center;justify-content:space-between"><div><div style="font-size:15px;font-weight:600">\uD83D\uDCE7 Daily Email Digest</div><div style="font-size:12px;color:var(--td);margin-top:4px">Receive a personalized email each morning with new releases matching your subscriptions</div></div><label style="position:relative;width:44px;height:24px;flex-shrink:0"><input type="checkbox" '+(anyDigest?'checked':'')+' onchange="toggleAllDigest(this.checked)" style="opacity:0;width:0;height:0"><span style="position:absolute;cursor:pointer;inset:0;background:'+(anyDigest?'var(--accent)':'var(--el)')+';border-radius:12px;transition:.3s"><span style="position:absolute;height:18px;width:18px;left:'+(anyDigest?'22px':'3px')+';bottom:3px;background:#fff;border-radius:50%;transition:.3s"></span></span></label></div></div>';
-
-  // Weekly recap toggle
-  h+='<div style="padding:18px;background:var(--card);border:1px solid var(--brd);border-radius:12px;margin-bottom:12px"><div style="display:flex;align-items:center;justify-content:space-between"><div><div style="font-size:15px;font-weight:600">\uD83D\uDD25 Weekly Recap (Fridays)</div><div style="font-size:12px;color:var(--td);margin-top:4px">Top 10 releases of the week delivered every Friday</div></div><label style="position:relative;width:44px;height:24px;flex-shrink:0"><input type="checkbox" '+(anyDigest?'checked':'')+' disabled style="opacity:0;width:0;height:0"><span style="position:absolute;cursor:pointer;inset:0;background:'+(anyDigest?'var(--accent)':'var(--el)')+';border-radius:12px;transition:.3s"><span style="position:absolute;height:18px;width:18px;left:'+(anyDigest?'22px':'3px')+';bottom:3px;background:#fff;border-radius:50%;transition:.3s"></span></span></label></div><div style="font-size:11px;color:var(--td);margin-top:6px">Follows your daily digest setting</div></div>';
-
-  // Browser notifications
-  const notifPerm=typeof Notification!=='undefined'?Notification.permission:'denied';
-  h+='<div style="padding:18px;background:var(--card);border:1px solid var(--brd);border-radius:12px;margin-bottom:12px"><div style="display:flex;align-items:center;justify-content:space-between"><div><div style="font-size:15px;font-weight:600">\uD83D\uDD14 Browser Notifications</div><div style="font-size:12px;color:var(--td);margin-top:4px">Get notified when watchlisted items are trending</div></div>'+(notifPerm==='granted'?'<span style="font-size:12px;color:var(--sl);font-weight:600">\u2705 Enabled</span>':notifPerm==='denied'?'<span style="font-size:12px;color:var(--sh)">Blocked in browser</span>':'<button onclick="Notification.requestPermission().then(p=>{renderNotifications()})" style="padding:6px 14px;background:var(--accent);color:#fff;border-radius:6px;font-size:12px;font-weight:600">Enable</button>')+'</div></div>';
-
-  // Watchlist alerts
-  h+='<div style="padding:18px;background:var(--card);border:1px solid var(--brd);border-radius:12px;margin-bottom:12px"><div style="display:flex;align-items:center;justify-content:space-between"><div><div style="font-size:15px;font-weight:600">\u2B50 Watchlist Alerts</div><div style="font-size:12px;color:var(--td);margin-top:4px">Include watchlisted titles in your daily email digest</div></div><span style="font-size:12px;color:var(--ts)">'+userWatchlist.length+' items</span></div></div>';
-
-  // Per-subscription toggles
-  h+='<div class="st" style="margin-top:24px">\uD83D\uDCE1 Per-Subscription Email Alerts</div>';
-  if(userSubs.length){
-    userSubs.forEach(s=>{
-      const mc=MC[s.subscription_value]||{};
-      h+='<div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:var(--card);border:1px solid var(--brd);border-radius:8px;margin-bottom:6px"><span style="font-size:13px">'+esc(s.subscription_value)+' <span style="color:var(--td);font-size:11px">('+s.subscription_type+')</span></span><label style="display:flex;align-items:center;gap:6px;cursor:pointer"><span style="font-size:11px;color:var(--td)">'+(s.email_digest?'On':'Off')+'</span><input type="checkbox" '+(s.email_digest?'checked':'')+' onchange="toggleDigest(\''+s.id+'\',this.checked)" style="accent-color:var(--accent)"></label></div>';
-    });
-  } else {
-    h+='<p style="color:var(--td);font-size:13px;padding:16px 0">No subscriptions yet. <a onclick="go(\'streams\')" style="color:var(--accent);cursor:pointer">Browse streams</a> to subscribe.</p>';
-  }
-
-  document.getElementById('p-notifications').innerHTML=h;
-}
-
-// ═══════ ANALYTICS DASHBOARD ═══════
-async function renderAnalytics(){
-  const pg=document.getElementById('p-analytics');
-  if(!user||!isAdmin()){pg.innerHTML='<div class="empty"><h2>\uD83D\uDD12 Admin Only</h2><p>Analytics is available to admins.</p></div>';return}
-  showSkeleton(pg,6);
-
-  try{
-    const[usersRes,commentsRes,ratingsRes,reviewsRes,watchlistRes]=await Promise.all([
-      sb.from('profiles').select('id,created_at'),
-      sb.from('comments').select('id',{count:'exact',head:true}),
-      sb.from('ratings').select('id',{count:'exact',head:true}),
-      sb.from('reviews').select('id',{count:'exact',head:true}),
-      sb.from('watchlist').select('id',{count:'exact',head:true}),
-    ]);
-
-    const users=usersRes.data||[];
-    const totalUsers=users.length;
-    const totalComments=commentsRes.count||0;
-    const totalRatings=ratingsRes.count||0;
-    const totalReviews=reviewsRes.count||0;
-    const totalWatchlist=watchlistRes.count||0;
-
-    // Users joined per day (last 30 days)
-    const now=new Date();
-    const joinsByDay={};
-    for(let i=0;i<30;i++){
-      const d=new Date(now);d.setDate(d.getDate()-i);
-      joinsByDay[d.toISOString().slice(0,10)]=0;
-    }
-    users.forEach(u=>{
-      const d=(u.created_at||'').slice(0,10);
-      if(d in joinsByDay)joinsByDay[d]++;
-    });
-
-    // Release stats from archive
-    const archiveDates=D.archive&&D.archive.dates||[];
-    const totalReleases=archiveDates.reduce((s,d)=>s+d.total,0);
-    const avgPerDay=archiveDates.length?Math.round(totalReleases/archiveDates.length):0;
-
-    // Media type breakdown today
-    const todayTypes={};
-    R.forEach(r=>{todayTypes[r.media_type]=(todayTypes[r.media_type]||0)+1});
-
-    let h='<h1 class="hero">\uD83D\uDCCA Analytics</h1><p class="sub">Site statistics and growth metrics</p>';
-
-    // Key metrics
-    h+='<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:20px 0">';
-    [{n:totalUsers,l:'Total Users',i:'\uD83D\uDC65',c:'var(--accent)'},
-     {n:totalComments,l:'Comments',i:'\uD83D\uDCAC',c:'#6366f1'},
-     {n:totalReviews,l:'Reviews',i:'\u2B50',c:'#f0c038'},
-     {n:totalRatings,l:'Ratings',i:'\u2605',c:'#14b8a6'},
-     {n:totalWatchlist,l:'Watchlisted',i:'\uD83D\uDCCB',c:'#ec4899'},
-     {n:R.length,l:'Releases Today',i:'\uD83C\uDFAC',c:'#0ea5e9'},
-     {n:archiveDates.length,l:'Days Tracked',i:'\uD83D\uDCC5',c:'#a855f7'},
-     {n:avgPerDay,l:'Avg/Day',i:'\uD83D\uDCCA',c:'#8b5cf6'},
-    ].forEach(s=>{
-      h+='<div style="padding:16px;background:var(--card);border:1px solid var(--brd);border-radius:10px;text-align:center"><div style="font-size:22px;margin-bottom:4px">'+s.i+'</div><div style="font-size:22px;font-weight:700;color:'+s.c+'">'+s.n+'</div><div style="font-size:11px;color:var(--td)">'+s.l+'</div></div>';
-    });
-    h+='</div>';
-
-    // User growth chart (simple bar chart)
-    h+='<div class="st">\uD83D\uDCC8 User Signups (Last 30 Days)</div>';
-    h+='<div style="padding:16px;background:var(--card);border:1px solid var(--brd);border-radius:12px;margin-bottom:20px">';
-    const days=Object.entries(joinsByDay).sort();
-    const maxJoins=Math.max(...days.map(d=>d[1]),1);
-    h+='<div style="display:flex;align-items:flex-end;gap:2px;height:100px">';
-    days.forEach(([d,count])=>{
-      const pct=Math.max((count/maxJoins)*100,2);
-      h+='<div title="'+d+': '+count+' users" style="flex:1;background:var(--accent);border-radius:2px 2px 0 0;height:'+pct+'%;min-height:2px;opacity:'+(count>0?1:0.2)+';cursor:help"></div>';
-    });
-    h+='</div>';
-    const firstDay=days[0]&&days[0][0]?days[0][0].slice(5):'';
-    const lastDay=days[days.length-1]&&days[days.length-1][0]?days[days.length-1][0].slice(5):'';
-    h+='<div style="display:flex;justify-content:space-between;margin-top:6px;font-size:10px;color:var(--td)"><span>'+firstDay+'</span><span>'+lastDay+'</span></div>';
-    h+='</div>';
-
-    // Today's media breakdown
-    h+='<div class="st">\uD83D\uDCCA Today\'s Media Breakdown</div>';
-    h+='<div style="padding:14px;background:var(--card);border:1px solid var(--brd);border-radius:10px;margin-bottom:20px">';
-    for(const[t,count]of Object.entries(todayTypes).sort((a,b)=>b[1]-a[1])){
-      const c=MC[t]||{i:'?',l:t,c:'#666'};
-      const pct=Math.round(count/R.length*100);
-      h+='<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><span style="width:28px;text-align:center">'+c.i+'</span><span style="width:80px;font-size:12px;font-weight:600">'+c.l+'</span><div style="flex:1;height:8px;background:var(--el);border-radius:4px;overflow:hidden"><div style="width:'+pct+'%;height:100%;background:'+c.c+';border-radius:4px"></div></div><span style="width:60px;text-align:right;font-size:12px;color:var(--td)">'+count+' ('+pct+'%)</span></div>';
-    }
-    h+='</div>';
-
-    // Trending performance
-    if(D.trending&&D.trending.length){
-      h+='<div class="st">\uD83D\uDD25 Trending Performance</div>';
-      h+='<div style="padding:14px;background:var(--card);border:1px solid var(--brd);border-radius:12px">';
-      D.trending.slice(0,10).forEach((t,i)=>{
-        const c=MC[t.media_type]||MC.movie;
-        h+='<div style="display:flex;align-items:center;gap:10px;padding:8px 0;'+(i<9?'border-bottom:1px solid var(--brd)':'')+'"><span style="font-size:13px;font-weight:700;color:var(--accent);width:24px">'+(i+1)+'</span><span style="flex:1;font-size:13px;font-weight:600">'+esc(t.title)+'</span><span style="font-size:11px;color:var(--td)">'+c.l+'</span><span style="font-size:11px;color:var(--accent)">'+(t.days_seen||1)+' days</span></div>';
-      });
-      h+='</div>';
-    }
-
-    pg.innerHTML=h;
-  }catch(e){console.error('Analytics error:',e);pg.innerHTML='<div class="empty"><h2>Error</h2><p>'+e.message+'</p></div>'}
 }
 
 // ═══════ ARCHIVE ═══════
@@ -2620,49 +1916,6 @@ h+='<p style="font-size:11px;color:var(--td);margin-top:8px;text-align:center"><
 document.getElementById('p-streams').innerHTML=h}
 
 // ═══════ ACCOUNT ═══════
-function openWatchlistItem(rk,title,mtype){
-  const parts=rk.split(':');
-  const dateStr=parts[0];
-  const tl=title.toLowerCase();
-  // Try the original date
-  if(D.historical&&D.historical[dateStr]){
-    const rel=D.historical[dateStr];
-    const idx=rel.findIndex(r=>(r.title||'').toLowerCase()===tl&&r.media_type===mtype);
-    if(idx>=0){vd=dateStr;R=rel;openD(idx);return}
-  }
-  // Search all dates
-  for(const d of dates){
-    if(D.historical&&D.historical[d]){
-      const rel=D.historical[d];
-      const idx=rel.findIndex(r=>(r.title||'').toLowerCase()===tl&&r.media_type===mtype);
-      if(idx>=0){vd=d;R=rel;openD(idx);return}
-    }
-  }
-  // Not in processed data — rebuild from watchlist stored data
-  const wlItem=userWatchlist.find(w=>w.release_key===rk);
-  const rd=(wlItem&&wlItem.release_data)||{};
-  const c=MC[mtype]||MC.movie;
-  cr={title:title,media_type:mtype,poster_url:(wlItem&&wlItem.poster_url)||'',synopsis:rd.synopsis||'',genres:rd.genres||[],metadata:rd.metadata||{},spoiler_counts:rd.spoiler_counts||{},comment_count:0};
-  rv=new Set();ccf='all';selSpoiler='none';
-  const sp=cr.spoiler_counts;
-  const wl=true;
-  const subbed=user&&isSubbed('media_type',mtype);
-
-  let h='<button class="dbk" onclick="go(\'account\')">\u2190 Back</button><div class="dh">'+poster(cr,150,210,48)+'<div style="flex:1"><span class="mb '+mtype+'">'+c.l+'</span><h1 class="dn">'+esc(title)+tvReleaseBadge(cr)+'</h1><div class="rm">'+meta(cr)+(cr.genres.length?'<span class="s">\u00B7</span>'+cr.genres.map(esc).join(', '):'')+'</div>'+(cr.synopsis?'<p class="dd">'+esc(cr.synopsis)+'</p>':'')+'<div class="da"><button class="p'+(subbed?' active':'')+'" onclick="toggleSub(\'media_type\',\''+mtype+'\')">\uD83D\uDCE1 '+(subbed?'Following '+c.l:'Follow '+c.l)+'</button><button class="o" onclick="shareRelease()">\uD83D\uDD17 Share</button><button class="o active" onclick="toggleWL()" id="wl-btn">\u2705 Watchlisted</button></div></div></div>';
-  h+='<div class="spb"><div class="sps sl"><em>'+(sp.light||0)+'</em><small>Light</small></div><div class="sps sm"><em>'+(sp.medium||0)+'</em><small>Medium</small></div><div class="sps sv"><em>'+(sp.heavy||0)+'</em><small>Heavy</small></div></div>';
-
-  // Streaming availability
-  const strm=(cr.metadata||{}).streaming;
-  if(strm&&Object.keys(strm).length){
-    h+='<div style="padding:14px;background:var(--card);border:1px solid var(--brd);border-radius:12px;margin-bottom:16px"><div style="font-size:13px;font-weight:600;margin-bottom:8px">\uD83D\uDCFA Where to Watch</div><div style="display:flex;gap:6px;flex-wrap:wrap">';
-    for(const[name,info]of Object.entries(strm)){const badge=info.type==='sub'?'var(--slb)':info.type==='rent'?'var(--smb)':'var(--el)';const lbl=info.type==='sub'?'Stream':info.type==='rent'?'Rent':info.type==='buy'?'Buy':'Watch';h+='<a '+(info.url?'href="'+esc(info.url)+'" target="_blank"':'')+'style="display:inline-flex;align-items:center;gap:4px;padding:5px 10px;background:'+badge+';border:1px solid var(--brd);border-radius:6px;font-size:11.5px;color:var(--text);text-decoration:none"><span style="font-size:10px;color:var(--td)">'+lbl+'</span> '+esc(name)+'</a>'}
-    h+='</div></div>'}
-
-  h+='<div class="st" id="cmt-count">Discussion</div>';
-  if(user){h+='<div class="cmp"><textarea id="cmt-body" placeholder="Share your thoughts..."></textarea><div class="cmpf"><div class="spp"><span>Spoiler level:</span><button class="slb" data-sl="none" style="border:1px solid var(--brd);color:var(--td);background:var(--el)" onclick="pickSp(this)">No Spoilers</button><button class="slb" data-sl="light" style="border:1px solid var(--slr);color:var(--sl)" onclick="pickSp(this)">\uD83D\uDFE2 Light</button><button class="slb" data-sl="medium" style="border:1px solid var(--smr);color:var(--sm)" onclick="pickSp(this)">\uD83D\uDFE1 Medium</button><button class="slb" data-sl="heavy" style="border:1px solid var(--shr);color:var(--sh)" onclick="pickSp(this)">\uD83D\uDD34 Heavy</button></div><button class="bps" id="post-btn" onclick="postComment()">Post</button></div></div>'}else{h+='<div class="login-prompt"><a onclick="showAuth(\'signup\')">Sign up</a> or <a onclick="showAuth(\'login\')">log in</a> to comment</div>'}
-  h+='<div class="cfs"><span>Show:</span><button class="cfb on" onclick="fCmt(\'all\',this)">All</button><button class="cfb" onclick="fCmt(\'none\',this)">No Spoilers</button><button class="cfb" onclick="fCmt(\'light\',this)">\uD83D\uDFE2 Light</button><button class="cfb" onclick="fCmt(\'medium\',this)">\uD83D\uDFE1 Medium</button><button class="cfb" onclick="fCmt(\'heavy\',this)">\uD83D\uDD34 Heavy</button></div><div id="cml"><p style="color:var(--td);font-size:13px">Loading...</p></div>';
-  document.getElementById('p-detail').innerHTML=h;go('detail');loadComments(rk);
-}
 function renderAccount(){
   // My digest when signed in (email link); otherwise the sign-up form plus a sign-in prompt.
   const card='padding:18px;background:var(--card);border:1px solid var(--brd);border-radius:12px;margin-bottom:20px;position:relative';
@@ -2686,26 +1939,6 @@ function renderAccount(){
   h+='<div style="margin-top:32px;padding:20px;background:var(--card);border:1px solid var(--brd);border-radius:12px;text-align:center"><div style="font-size:15px;font-weight:600;margin-bottom:6px">\u2615 Support Unreeled</div><p style="font-size:12px;color:var(--td);line-height:1.5;margin-bottom:14px">Unreeled is free and built with love. If you enjoy the site, consider buying us a coffee to help cover hosting and API costs.</p><a href="https://ko-fi.com/ikhono" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;padding:10px 24px;background:#ff5e5b;color:#fff;border-radius:8px;font-size:14px;font-weight:600;text-decoration:none;transition:all .15s">\u2615 Support on Ko-fi</a><p style="font-size:10px;color:var(--td);margin-top:14px;line-height:1.5">Some links on Unreeled are affiliate links. We may earn a small commission at no extra cost to you. This helps keep the site running.</p><div style="display:flex;gap:12px;justify-content:center;margin-top:12px"><a onclick="go(\'privacy\');renderPrivacy()" style="font-size:11px;color:var(--td);cursor:pointer;text-decoration:underline">Privacy Policy</a><a onclick="go(\'feedback\');renderFeedback()" style="font-size:11px;color:var(--td);cursor:pointer;text-decoration:underline">Feedback</a></div></div>';
   document.getElementById('p-account').innerHTML=h}
 
-function getAchievements(){
-  const cc=detailComments.filter(c=>user&&c.user_id===user.id).length;
-  const wlc=userWatchlist.length;
-  const sc=userSubs.length;
-  const wc=userWatched.length;
-  return[
-    {icon:'\uD83D\uDCAC',name:'First Words',desc:'Post your first comment',earned:cc>=1},
-    {icon:'\uD83D\uDDE3',name:'Chatterbox',desc:'Post 5 comments',earned:cc>=5},
-    {icon:'\uD83D\uDCE2',name:'Megaphone',desc:'Post 20 comments',earned:cc>=20},
-    {icon:'\u2B50',name:'Bookmarked',desc:'Add to your watchlist',earned:wlc>=1},
-    {icon:'\uD83D\uDCDA',name:'Collector',desc:'Watchlist 10 items',earned:wlc>=10},
-    {icon:'\uD83D\uDC41',name:'First Watch',desc:'Mark something as watched',earned:wc>=1},
-    {icon:'\uD83C\uDFAC',name:'Binge Watcher',desc:'Watch 10 releases',earned:wc>=10},
-    {icon:'\uD83C\uDFC6',name:'Cinephile',desc:'Watch 50 releases',earned:wc>=50},
-    {icon:'\uD83D\uDCE1',name:'Tuned In',desc:'Subscribe to a stream',earned:sc>=1},
-    {icon:'\uD83D\uDCE1',name:'Super Fan',desc:'Subscribe to 5 streams',earned:sc>=5},
-    {icon:'\uD83C\uDFAD',name:'Genre Explorer',desc:'Subscribe to 3 genres',earned:userSubs.filter(s=>s.subscription_type==='genre').length>=3},
-    {icon:'\uD83C\uDF1F',name:'Early Adopter',desc:'Join Unreeled',earned:true},
-  ];
-}
 
 function buildWeeklyRecap(){
   // Build recap from all available data
@@ -2910,272 +2143,6 @@ function pwaDismiss(){
   localStorage.setItem('unreeled-pwa-dismissed','1');
 }
 
-// ═══════ EMAIL DIGEST CONTROLS ═══════
-async function toggleDigest(subId,enabled){
-  await sb.from('subscriptions').update({email_digest:enabled}).eq('id',subId);
-  const s=userSubs.find(x=>x.id===subId);
-  if(s)s.email_digest=enabled;
-  toast(enabled?'\uD83D\uDCE7 Email alerts on':'\uD83D\uDCE7 Email alerts off');
-  renderAccount();
-}
-
-async function toggleAllDigest(enabled){
-  if(!userSubs.length)return;
-  const ids=userSubs.map(s=>s.id);
-  for(const id of ids){
-    await sb.from('subscriptions').update({email_digest:enabled}).eq('id',id);
-  }
-  userSubs.forEach(s=>s.email_digest=enabled);
-  toast(enabled?'\uD83D\uDCE7 Daily digest enabled for all':'\uD83D\uDCE7 Daily digest disabled');
-  renderAccount();
-}
-
-// ═══════ USERNAME EDIT ═══════
-function showUsernameEdit(){
-  document.getElementById('username-edit').style.display='block';
-  document.getElementById('new-username').focus();
-}
-
-async function saveUsername(){
-  const un=document.getElementById('new-username').value.trim();
-  const err=document.getElementById('un-err');
-  err.classList.remove('show');
-  if(!un||un.length<3){err.textContent='Username must be at least 3 characters';err.classList.add('show');return}
-  if(un.length>20){err.textContent='Username must be 20 characters or less';err.classList.add('show');return}
-  if(!/^[a-zA-Z0-9_]+$/.test(un)){err.textContent='Only letters, numbers, and underscores';err.classList.add('show');return}
-  const btn=document.getElementById('save-un-btn');
-  btn.disabled=true;btn.textContent='Saving...';
-  // Check if username is taken
-  const{data:existing}=await sb.from('profiles').select('id').eq('username',un).neq('id',user.id).limit(1);
-  if(existing&&existing.length){btn.disabled=false;btn.textContent='Save';err.textContent='Username already taken';err.classList.add('show');return}
-  const{error}=await sb.from('profiles').update({username:un}).eq('id',user.id);
-  btn.disabled=false;btn.textContent='Save';
-  if(error){err.textContent=error.message;err.classList.add('show');return}
-  profile.username=un;
-  document.getElementById('username-edit').style.display='none';
-  renderNav();renderAccount();
-  toast('Username updated to '+un+'!');
-}
-
-// Prompt Google users with auto-generated names to choose a username
-function checkUsernamePrompt(){
-  if(!user||!profile)return;
-  const un=profile.username||'';
-  // Detect auto-generated names: contain underscores with random chars, or match Google name patterns with spaces replaced
-  const isAutoGen=typeof un === 'string' && un.toLowerCase().startsWith('user_');
-  if(isAutoGen&&!sessionStorage.getItem('unreeled-un-prompted')){
-    sessionStorage.setItem('unreeled-un-prompted','1');
-    setTimeout(()=>{
-      const box=document.getElementById('auth-box');
-      box.innerHTML='<button class="close" onclick="closeModal()">\u2715</button><h2>Choose Your Username</h2><p class="ms">Pick a display name for your comments and reviews. This is what other users will see.</p><div class="ferr" id="aerr"></div><input class="finput" id="a-user" placeholder="Username (3-20 chars)" maxlength="20" value="'+esc(profile.username)+'"><button class="fbtn" id="a-btn" onclick="saveUsernameFromPrompt()">Save Username</button><p class="flink"><a onclick="closeModal()">Skip for now</a></p>';
-      document.getElementById('auth-modal').classList.add('show');
-    },1000);
-  }
-}
-
-async function saveUsernameFromPrompt(){
-  const un=document.getElementById('a-user').value.trim();
-  if(!un||un.length<3)return showErr('Username must be at least 3 characters');
-  if(!/^[a-zA-Z0-9_]+$/.test(un))return showErr('Only letters, numbers, and underscores');
-  document.getElementById('a-btn').disabled=true;
-  const{data:existing}=await sb.from('profiles').select('id').eq('username',un).neq('id',user.id).limit(1);
-  if(existing&&existing.length){document.getElementById('a-btn').disabled=false;return showErr('Username already taken')}
-  const{error}=await sb.from('profiles').update({username:un}).eq('id',user.id);
-  document.getElementById('a-btn').disabled=false;
-  if(error)return showErr(error.message);
-  profile.username=un;
-  closeModal();renderNav();
-  toast('Welcome, '+un+'!');
-}
-
-// ═══════ REVIEWS ═══════
-let detailReviews=[];
-
-async function loadReviews(rk){
-  const{data}=await sb.from('reviews').select('*,profiles(username,avatar_color)').eq('release_key',rk).order('created_at',{ascending:false});
-  detailReviews=data||[];
-  renderReviews();
-}
-
-function renderReviews(){
-  const el=document.getElementById('reviews-list');
-  if(!el)return;
-  const adm=isAdmin();
-  const visible=detailReviews.filter(r=>!r.hidden||adm);
-  if(!visible.length){el.innerHTML='<p style="color:var(--td);font-size:13px;text-align:center;padding:16px 0">No reviews yet. Be the first to review!</p>';return}
-  const nonHidden=detailReviews.filter(r=>!r.hidden);
-  const avg=nonHidden.length?nonHidden.reduce((s,r)=>s+r.rating,0)/nonHidden.length:0;
-  let h='<div style="display:flex;align-items:center;gap:12px;margin-bottom:14px"><div style="font-size:28px;font-weight:700;color:var(--accent)">'+avg.toFixed(1)+'</div><div><div style="font-size:14px;color:var(--ts)">'+'\u2605'.repeat(Math.round(avg))+'\u2606'.repeat(5-Math.round(avg))+'</div><div style="font-size:11px;color:var(--td)">'+nonHidden.length+' review'+(nonHidden.length!==1?'s':'')+'</div></div></div>';
-  visible.forEach(r=>{
-    const p=r.profiles||{};
-    const un=p.username||'anon';
-    const ac=p.avatar_color||'#ff6b35';
-    const init=un.slice(0,2).toUpperCase();
-    const mine=user&&r.user_id===user.id;
-    const isHidden=r.hidden;
-    h+='<div style="padding:14px;background:var(--card);border:1px solid '+(isHidden?'var(--sh)':'var(--brd)')+';border-radius:10px;margin-bottom:8px;'+(isHidden?'opacity:0.5':'')+'"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px"><div style="display:flex;align-items:center;gap:8px"><div class="av" style="background:'+ac+'">'+init+'</div><div><div style="font-size:12.5px;font-weight:600">'+esc(un)+(isHidden&&adm?'<span style="background:var(--shb);color:var(--sh);padding:1px 6px;border-radius:3px;font-size:9px;margin-left:6px">HIDDEN</span>':'')+'</div><div style="font-size:10.5px;color:var(--td)">'+timeAgo(r.created_at)+(r.report_count&&adm?' \u00B7 \uD83D\uDEA9 '+r.report_count+' reports':'')+'</div></div></div><div style="color:var(--accent);font-size:14px">'+'\u2605'.repeat(r.rating)+'<span style="color:var(--td)">\u2606'.repeat(5-r.rating)+'</span></div></div>';
-    if(isHidden&&!adm){
-      h+='<p style="font-size:13px;color:var(--td);font-style:italic">This review has been hidden by a moderator.</p>';
-    } else {
-      h+='<p style="font-size:13px;color:var(--ts);line-height:1.6">'+esc(r.body)+'</p>';
-    }
-    h+='<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">';
-    if(mine)h+='<button onclick="deleteReview(\''+r.id+'\')" style="font-size:11px;color:var(--td);padding:4px 8px;background:var(--el);border:1px solid var(--brd);border-radius:4px">Delete</button>';
-    if(!mine&&user&&!adm)h+='<button onclick="reportReview(\''+r.id+'\')" style="font-size:11px;color:var(--td);padding:4px 8px;background:var(--el);border:1px solid var(--brd);border-radius:4px">\uD83D\uDEA9 Report</button>';
-    if(adm){
-      if(!isHidden)h+='<button onclick="modHideReview(\''+r.id+'\')" style="font-size:11px;color:var(--sh);padding:4px 8px;background:var(--shb);border:1px solid var(--shr);border-radius:4px">Hide</button>';
-      else h+='<button onclick="modUnhideReview(\''+r.id+'\')" style="font-size:11px;color:var(--sl);padding:4px 8px;background:var(--slb);border:1px solid var(--slr);border-radius:4px">Unhide</button>';
-      if(r.report_count>0)h+='<button onclick="modDismissReviewReports(\''+r.id+'\')" style="font-size:11px;color:var(--td);padding:4px 8px;background:var(--el);border:1px solid var(--brd);border-radius:4px">Dismiss Reports</button>';
-      h+='<button onclick="modDeleteReview(\''+r.id+'\')" style="font-size:11px;color:var(--sh);padding:4px 8px;background:var(--el);border:1px solid var(--brd);border-radius:4px">\u2715 Delete</button>';
-    }
-    h+='</div></div>';
-  });
-  el.innerHTML=h;
-}
-
-async function postReview(){
-  if(!user)return showAuth('login');
-  if(!cr)return;
-  const rk=releaseKey(cr);
-  const body=document.getElementById('review-body').value.trim();
-  const rating=parseInt(document.getElementById('review-rating').value);
-  if(!body||body.length<10)return toast('Review must be at least 10 characters');
-  if(!rating||rating<1||rating>5)return toast('Select a rating');
-  if(detailReviews.some(r=>user&&r.user_id===user.id))return toast('You already reviewed this title');
-  const btn=document.getElementById('review-btn');
-  btn.disabled=true;btn.textContent='Posting...';
-  try{
-    const{data,error}=await sb.from('reviews').insert({user_id:user.id,release_key:rk,release_title:cr.title,media_type:cr.media_type,rating:rating,body:body}).select();
-    btn.disabled=false;btn.textContent='Post Review';
-    if(error){console.error('Review error:',error);toast('Error: '+error.message);return}
-    document.getElementById('review-body').value='';
-    document.getElementById('review-rating').value='5';
-    toast('\u2B50 Review posted!');
-    await loadReviews(rk);
-  }catch(e){
-    btn.disabled=false;btn.textContent='Post Review';
-    console.error('Review exception:',e);toast('Error posting review');
-  }
-}
-
-async function deleteReview(rid){
-  await sb.from('reviews').delete().eq('id',rid);
-  toast('Review deleted');
-  await loadReviews(releaseKey(cr));
-}
-
-async function reportReview(rid){
-  const r=detailReviews.find(x=>x.id===rid);
-  if(!r)return;
-  await sb.from('reviews').update({report_count:(r.report_count||0)+1}).eq('id',rid);
-  toast('\uD83D\uDEA9 Review reported');
-  await loadReviews(releaseKey(cr));
-}
-
-async function modHideReview(rid){
-  await sb.from('reviews').update({hidden:true}).eq('id',rid);
-  toast('Review hidden');
-  await loadReviews(releaseKey(cr));
-}
-
-async function modUnhideReview(rid){
-  await sb.from('reviews').update({hidden:false}).eq('id',rid);
-  toast('Review unhidden');
-  await loadReviews(releaseKey(cr));
-}
-
-async function modDismissReviewReports(rid){
-  await sb.from('reviews').update({report_count:0}).eq('id',rid);
-  toast('Reports dismissed');
-  await loadReviews(releaseKey(cr));
-}
-
-async function modDeleteReview(rid){
-  if(!confirm('Permanently delete this review?'))return;
-  await sb.from('reviews').delete().eq('id',rid);
-  toast('Review deleted by admin');
-  await loadReviews(releaseKey(cr));
-}
-
-// ═══════ WATCHED TRACKING ═══════
-let userWatched=[];
-
-async function loadWatched(){
-  if(!user)return;
-  const{data}=await sb.from('watched').select('*').eq('user_id',user.id).order('watched_at',{ascending:false});
-  userWatched=data||[];
-}
-
-function isWatched(rk){return userWatched.some(w=>w.release_key===rk)}
-
-async function toggleWatched(rk,title,mtype){
-  if(!user)return showAuth('login');
-  if(isWatched(rk)){
-    await sb.from('watched').delete().eq('user_id',user.id).eq('release_key',rk);
-    userWatched=userWatched.filter(w=>w.release_key!==rk);
-    toast('Unmarked as watched');
-  } else {
-    const{data}=await sb.from('watched').insert({user_id:user.id,release_key:rk,release_title:title,media_type:mtype}).select().single();
-    if(data)userWatched.push(data);
-    toast('\u2705 Marked as watched!');
-  }
-  // Re-render detail if open
-  if(curPage==='detail'&&cr){const ri=R.indexOf(cr);if(ri>=0)openD(ri)}
-  renderAccount();
-}
-
-// ═══════ PERSONALIZED RECOMMENDATIONS ═══════
-function getDismissedRecs(){try{return JSON.parse(localStorage.getItem('unreeled-dismissed-recs')||'[]')}catch(e){return[]}}
-function dismissRec(title){
-  const d=getDismissedRecs();
-  d.push(title.toLowerCase());
-  localStorage.setItem('unreeled-dismissed-recs',JSON.stringify(d.slice(-100)));
-  renderFeed();
-  toast('Won\'t show "'+title+'" again');
-}
-function clearDismissedRecs(){localStorage.removeItem('unreeled-dismissed-recs');renderFeed();toast('Recommendations reset')}
-
-function getRecommendations(max){
-  if(!user||(!userWatchlist.length&&!userWatched.length))return[];
-  const dismissed=getDismissedRecs();
-  // Collect genres and types from watchlist + watched
-  const genreScore={};
-  const typeScore={};
-  const seen=new Set();
-
-  [...userWatchlist,...userWatched].forEach(w=>{
-    seen.add((w.release_title||'').toLowerCase());
-    // Find in current releases for genre info
-    const match=R.find(r=>r.title&&r.title.toLowerCase()===(w.release_title||'').toLowerCase());
-    if(match){
-      (match.genres||[]).forEach(g=>{genreScore[g]=(genreScore[g]||0)+2});
-      typeScore[match.media_type]=(typeScore[match.media_type]||0)+1;
-    }
-    typeScore[w.media_type]=(typeScore[w.media_type]||0)+1;
-  });
-
-  // Also use subscriptions
-  userSubs.filter(s=>s.subscription_type==='genre').forEach(s=>{
-    genreScore[s.subscription_value]=(genreScore[s.subscription_value]||0)+3;
-  });
-
-  // Score all releases
-  const scored=[];
-  R.forEach((r,idx)=>{
-    const tl=(r.title||'').toLowerCase();
-    if(seen.has(tl))return;
-    if(dismissed.includes(tl))return;
-    let score=0;
-    (r.genres||[]).forEach(g=>{score+=(genreScore[g]||0)});
-    score+=(typeScore[r.media_type]||0)*0.5;
-    score+=((r.metadata||{}).popularity||0)*0.001;
-    if(score>0)scored.push({r,idx,score});
-  });
-
-  scored.sort((a,b)=>b.score-a.score);
-  return scored.slice(0,max);
-}
-
 // ═══════ ONBOARDING ═══════
 let onboardStep=0;
 let onboardingTimer=null;
@@ -3197,7 +2164,7 @@ function showOnboarding(){
 function shouldOfferOnboarding(){
   const authModal=document.getElementById('auth-modal');
   const authOpen=authModal&&authModal.classList.contains('show');
-  return !authOpen&&!localStorage.getItem('unreeled-onboarded')&&!(user&&profile&&profile.onboarding_complete);
+  return !authOpen&&!localStorage.getItem('unreeled-onboarded');
 }
 
 function scheduleOnboarding(delay){
@@ -3205,11 +2172,6 @@ function scheduleOnboarding(delay){
   onboardingTimer=setTimeout(()=>{onboardingTimer=null;showOnboarding()},delay||1500);
 }
 
-function offerOnboarding(){
-  if(!shouldOfferOnboarding())return false;
-  showOnboarding();
-  return true;
-}
 
 function renderOnboardStep(){
   const s=onboardSteps[onboardStep];
@@ -3223,83 +2185,12 @@ function renderOnboardStep(){
   el.style.display='flex';
 }
 
-async function finishOnboarding(){
+function finishOnboarding(){
   if(onboardingTimer){clearTimeout(onboardingTimer);onboardingTimer=null}
   document.getElementById('onboard-overlay').style.display='none';
   localStorage.setItem('unreeled-onboarded','1');
-  if(user){
-    await sb.from('profiles').update({onboarding_complete:true}).eq('id',user.id);
-  }
 }
 
-// ═══════ SOCIAL: FOLLOW/UNFOLLOW ═══════
-let userFollowing=[];
-
-async function loadFollowing(){
-  if(!user)return;
-  const{data}=await sb.from('follows').select('following_id').eq('follower_id',user.id);
-  userFollowing=(data||[]).map(f=>f.following_id);
-}
-
-function isFollowing(userId){return userFollowing.includes(userId)}
-
-async function toggleFollow(userId,username){
-  if(!user)return showAuth('login');
-  if(isFollowing(userId)){
-    await sb.from('follows').delete().eq('follower_id',user.id).eq('following_id',userId);
-    userFollowing=userFollowing.filter(id=>id!==userId);
-    toast('Unfollowed '+username);
-  } else {
-    await sb.from('follows').insert({follower_id:user.id,following_id:userId});
-    userFollowing.push(userId);
-    toast('Following '+username);
-  }
-}
-
-// ═══════ WATCHLIST QUICK SUMMARY ═══════
-// ═══════ TRENDING NOTIFICATIONS ═══════
-function checkTrendingWatchlist(){
-  if(!user||!userWatchlist.length)return;
-  const TR=D.trending||[];
-  if(!TR.length)return;
-  const notified=JSON.parse(localStorage.getItem('unreeled-trend-notified')||'[]');
-  const newTrending=[];
-
-  userWatchlist.forEach(w=>{
-    const title=(w.release_title||'').toLowerCase();
-    TR.forEach(t=>{
-      const tTitle=(t.title||'').toLowerCase();
-      if(title===tTitle&&!notified.includes(tTitle)){
-        newTrending.push(t.title);
-        notified.push(tTitle);
-      }
-    });
-  });
-
-  if(newTrending.length){
-    localStorage.setItem('unreeled-trend-notified',JSON.stringify(notified.slice(-50)));
-    // Show toast for each
-    if(newTrending.length===1){
-      toast('\uD83D\uDD25 "'+newTrending[0]+'" from your watchlist is trending!');
-    } else {
-      toast('\uD83D\uDD25 '+newTrending.length+' watchlist items are trending!');
-    }
-    // Browser notification if permitted
-    if('Notification' in window&&Notification.permission==='granted'){
-      new Notification('Unreeled - Trending Alert',{body:newTrending.join(', ')+' from your watchlist '+(newTrending.length===1?'is':'are')+' trending!',icon:'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="%23ff6b35"/><text x="8" y="24" font-size="22" font-weight="bold" fill="white">U</text></svg>'});
-    }
-  }
-}
-
-// ═══════ NOTIFICATIONS ═══════
-async function requestNotifications(){
-  if(!('Notification' in window)){toast('Notifications not supported');return}
-  const perm=await Notification.requestPermission();
-  if(perm==='granted'){toast('Notifications enabled!');return true}
-  toast('Notifications blocked');return false;
-}
-
-document.addEventListener('click',e=>{const um=document.getElementById('umenu');if(um.classList.contains('show')&&!e.target.closest('.user-pill')&&!e.target.closest('.umenu'))um.classList.remove('show')});
 </script>
 <!-- PWA Install Banner -->
 <div class="pwa-banner" id="pwa-banner">
