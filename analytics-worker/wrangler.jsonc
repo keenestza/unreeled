@@ -10,6 +10,9 @@
     }
   },
   // Private admin site (Cloudflare Access app on this hostname; ACCESS_AUD = that app's AUD tag).
+  // Keep the workers.dev address on: the site, emails and GitHub Actions all call it.
+  "workers_dev": true,
+  "preview_urls": false,
   "routes": [{ "pattern": "unreeled-admin.neopopshop.com", "custom_domain": true }],
   "vars": {
     "ADMIN_HOST": "unreeled-admin.neopopshop.com",
