@@ -431,7 +431,6 @@ h1.hero{font-family:'Fraunces',serif;font-size:32px;font-weight:700;letter-spaci
 <div id="p-account" class="page"></div>
 <div id="p-feedback" class="page"></div>
 <div id="p-privacy" class="page"></div>
-<div id="p-rules" class="page"></div>
 <!-- MOBILE BOTTOM NAV -->
 <nav class="bnav" id="bnav">
   <button class="on" data-p="feed" onclick="go('feed')"><span class="bi">&#127916;</span>Releases</button>
@@ -565,10 +564,10 @@ function go(p,push){
   pg.classList.add('on');
   // Show skeleton while async pages load
   document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
-  const activeTab=document.querySelector('.tab[data-p="'+(p==='detail'||p==='account'||p==='feedback'||p==='privacy'||p==='rules'?'feed':p)+'"]');
+  const activeTab=document.querySelector('.tab[data-p="'+(p==='detail'||p==='account'||p==='feedback'||p==='privacy'?'feed':p)+'"]');
   if(activeTab)activeTab.classList.add('on');
   document.querySelectorAll('.bnav button').forEach(b=>b.classList.remove('on'));
-  const bp=p==='detail'||p==='feedback'||p==='privacy'||p==='rules'?'feed':p;
+  const bp=p==='detail'||p==='feedback'||p==='privacy'?'feed':p;
   const activeBottomNav=document.querySelector('.bnav button[data-p="'+bp+'"]');
   if(activeBottomNav)activeBottomNav.classList.add('on');
   if(push!==false&&p!==curPage){
@@ -1121,7 +1120,7 @@ function renderFeed(){
     h+='<span style="font-size:11px;color:var(--td)">✅ Free forever</span>';
     h+='<span style="font-size:11px;color:var(--td)">📧 Daily email alerts</span>';
     h+='<span style="font-size:11px;color:var(--td)">🚫 No account needed</span>';
-    h+='</div><div style="display:flex;gap:12px;justify-content:center;margin-top:14px"><a onclick="go(\'privacy\');renderPrivacy()" style="font-size:11px;color:var(--td);cursor:pointer;text-decoration:underline">Privacy Policy</a><a onclick="go(\'rules\');renderRules()" style="font-size:11px;color:var(--td);cursor:pointer;text-decoration:underline">Community Rules</a>';
+    h+='</div><div style="display:flex;gap:12px;justify-content:center;margin-top:14px"><a onclick="go(\'privacy\');renderPrivacy()" style="font-size:11px;color:var(--td);cursor:pointer;text-decoration:underline">Privacy Policy</a>';
     h+='</div></div>';
   } else if(isL&&!searchQ) {
     h+='<div class="today-compact"><div><strong>Today: '+R.length+'+ releases</strong><div><span>'+dayN(vd)+' across '+Object.keys(cn).length+' media types</span></div></div><div style="display:flex;gap:6px"><button onclick="expandWelcomeHero()" style="padding:6px 10px;border-radius:7px;color:var(--ts);font-size:11px">About</button><button onclick="const f=document.querySelector(\'.fbar\');if(f)f.scrollIntoView({behavior:\'smooth\'})" style="padding:6px 11px;border-radius:7px;background:var(--el);border:1px solid var(--brd);color:var(--ts);font-size:11px;white-space:nowrap">Browse</button></div></div>';
@@ -1705,49 +1704,6 @@ function renderPrivacy(){
 
   h+='</div>';
   document.getElementById('p-privacy').innerHTML=h;
-}
-
-// ═══════ COMMUNITY RULES ═══════
-function renderRules(){
-  let h='<h1 class="hero">\uD83D\uDCDC Community Rules</h1><p class="sub">Guidelines for comments, reviews, and participation</p>';
-  h+='<div style="padding:20px;background:var(--card);border:1px solid var(--brd);border-radius:12px;line-height:1.8;font-size:13.5px;color:var(--ts)">';
-
-  h+='<div style="padding:14px;background:var(--agl);border:1px solid var(--accent);border-radius:8px;margin-bottom:20px"><p style="font-size:14px;font-weight:600;color:var(--accent);margin-bottom:4px">\u26A0\uFE0F Important</p><p style="font-size:13px;color:var(--text)">All comments and reviews must be directly related to the film, TV show, game, book, music, or other media being discussed. Violations will result in content removal and may lead to account suspension or permanent ban.</p></div>';
-
-  h+='<h3 style="font-family:\'Fraunces\',serif;font-size:17px;color:var(--text);margin:0 0 8px">\u2705 Do</h3>';
-  h+='<p style="margin-bottom:8px;padding-left:16px">\u2022 Share genuine opinions, reviews, and discussions about the release</p>';
-  h+='<p style="margin-bottom:8px;padding-left:16px">\u2022 Use the spoiler tag system — mark your spoiler level honestly</p>';
-  h+='<p style="margin-bottom:8px;padding-left:16px">\u2022 Be respectful and constructive, even when disagreeing</p>';
-  h+='<p style="margin-bottom:8px;padding-left:16px">\u2022 Report content that violates these rules using the \uD83D\uDEA9 Report button</p>';
-  h+='<p style="margin-bottom:20px;padding-left:16px">\u2022 Keep discussions on-topic and relevant to the media</p>';
-
-  h+='<h3 style="font-family:\'Fraunces\',serif;font-size:17px;color:var(--text);margin:0 0 8px">\u274C Absolutely Not Allowed</h3>';
-  h+='<p style="margin-bottom:8px;padding-left:16px">\u2022 <strong>Spam</strong> — promotional content, links to unrelated sites, repetitive posting</p>';
-  h+='<p style="margin-bottom:8px;padding-left:16px">\u2022 <strong>Racism, hate speech & discrimination</strong> — any content targeting race, ethnicity, religion, gender, sexual orientation, disability, or nationality</p>';
-  h+='<p style="margin-bottom:8px;padding-left:16px">\u2022 <strong>Political commentary</strong> — keep political opinions out of media discussions</p>';
-  h+='<p style="margin-bottom:8px;padding-left:16px">\u2022 <strong>Personal attacks & harassment</strong> — targeting other users with insults, threats, or bullying</p>';
-  h+='<p style="margin-bottom:8px;padding-left:16px">\u2022 <strong>NSFW / explicit content</strong> — graphic sexual or violent descriptions beyond what the media itself contains</p>';
-  h+='<p style="margin-bottom:8px;padding-left:16px">\u2022 <strong>Doxxing</strong> — sharing personal information about other users</p>';
-  h+='<p style="margin-bottom:8px;padding-left:16px">\u2022 <strong>Impersonation</strong> — pretending to be someone else</p>';
-  h+='<p style="margin-bottom:20px;padding-left:16px">\u2022 <strong>Off-topic content</strong> — comments or reviews unrelated to the release being discussed</p>';
-
-  h+='<h3 style="font-family:\'Fraunces\',serif;font-size:17px;color:var(--text);margin:0 0 8px">\uD83D\uDEA8 Enforcement</h3>';
-  h+='<p style="margin-bottom:8px;padding-left:16px">\u2022 <strong>First offence</strong> — content removed, warning issued</p>';
-  h+='<p style="margin-bottom:8px;padding-left:16px">\u2022 <strong>Second offence</strong> — content removed, temporary account suspension</p>';
-  h+='<p style="margin-bottom:20px;padding-left:16px">\u2022 <strong>Severe or repeated offences</strong> — permanent account ban</p>';
-  h+='<p style="margin-bottom:16px">Moderators have final discretion on all content decisions. If you believe a moderation action was made in error, use the <a onclick="go(\'feedback\');renderFeedback()" style="color:var(--accent);cursor:pointer">Feedback form</a> to appeal.</p>';
-
-  h+='<h3 style="font-family:\'Fraunces\',serif;font-size:17px;color:var(--text);margin:0 0 8px">\uD83C\uDFAC Spoiler Policy</h3>';
-  h+='<p style="margin-bottom:8px;padding-left:16px">\u2022 <strong>No Spoilers</strong> — general impressions, no plot details</p>';
-  h+='<p style="margin-bottom:8px;padding-left:16px">\u2022 <strong>\uD83D\uDFE2 Light</strong> — minor plot points, setting descriptions, character introductions</p>';
-  h+='<p style="margin-bottom:8px;padding-left:16px">\u2022 <strong>\uD83D\uDFE1 Medium</strong> — significant plot developments, twists, character arcs</p>';
-  h+='<p style="margin-bottom:16px;padding-left:16px">\u2022 <strong>\uD83D\uDD34 Heavy</strong> — major plot twists, endings, deaths, key revelations</p>';
-  h+='<p style="margin-bottom:16px">Intentionally mislabelling spoiler levels to bypass the filter is a violation of these rules.</p>';
-
-  h+='<p style="font-size:12px;color:var(--td);margin-top:8px">These rules may be updated at any time. Last updated: March 2026.</p>';
-
-  h+='</div>';
-  document.getElementById('p-rules').innerHTML=h;
 }
 
 // ═══════ FEEDBACK ═══════

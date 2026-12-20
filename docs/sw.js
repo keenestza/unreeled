@@ -1,4 +1,4 @@
-const CACHE_NAME = 'unreeled-v21';
+const CACHE_NAME = 'unreeled-v22';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
