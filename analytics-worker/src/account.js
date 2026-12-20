@@ -31,6 +31,13 @@ async function sha256(text) {
   return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
+// Honeypot: a hidden "website" field. Browser autofill can put the person's own email or
+// name in it, so only a link counts as a bot (what simple spam bots put there).
+export function looksLikeBot(value) {
+  const v = typeof value === "string" ? value.trim() : "";
+  return v !== "" && !v.includes("@") && /https?:\/\/|www\.|\.(com|net|org|ru|xyz|info|top)\b/i.test(v);
+}
+
 function cleanEmail(value) {
   const email = String(value ?? "").trim().toLowerCase();
   if (email.length < 6 || email.length > 254) return null;
@@ -97,7 +104,7 @@ async function me(env, email) {
 export async function handleLoginRequest(request, env, ctx, cors, dispatch) {
   const { body, error } = await readBody(request, cors);
   if (error) return error;
-  if (body?.website) return json({ ok: true }, 200, cors); // honeypot
+  if (looksLikeBot(body?.website)) return json({ ok: true }, 200, cors); // honeypot
   const email = cleanEmail(body?.email);
   if (!email) return json({ ok: false, error: "Please enter a valid email address." }, 400, cors);
 

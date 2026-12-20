@@ -1,5 +1,5 @@
 import { handleAdmin as handleAdminSite } from "./admin.js";
-import { cleanupAccounts, handleLoginQueue, handleLoginRequest, handleMe, handleSession } from "./account.js";
+import { cleanupAccounts, handleLoginQueue, looksLikeBot, handleLoginRequest, handleMe, handleSession } from "./account.js";
 
 const ALLOWED_EVENTS = new Set([
   "digest_signup_submitted",
@@ -170,7 +170,7 @@ async function handleSubscribe(request, env, ctx, origin) {
   }
 
   // Honeypot field: people never see it, simple bots fill it in. Pretend it worked.
-  if (body?.website) return json({ ok: true }, 200, cors);
+  if (looksLikeBot(body?.website)) return json({ ok: true }, 200, cors);
 
   const email = cleanEmail(body?.email);
   if (!email) return json({ ok: false, error: "Please enter a valid email address." }, 400, cors);
@@ -350,7 +350,7 @@ async function handleFeedback(request, env, origin) {
   } catch {
     return json({ ok: false, error: "Invalid request" }, 400, cors);
   }
-  if (body?.website) return json({ ok: true }, 200, cors); // honeypot
+  if (looksLikeBot(body?.website)) return json({ ok: true }, 200, cors); // honeypot
 
   const type = ["bug", "feature", "general"].includes(body?.feedback_type) ? body.feedback_type : "general";
   const subject = cleanString(body?.subject, 200).trim();
