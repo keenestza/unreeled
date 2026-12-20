@@ -582,6 +582,8 @@ window.addEventListener('popstate',e=>{
   const nextPage=st.page||'feed';
   go(nextPage,false);
   if(nextPage==='upcoming')renderUpcoming();
+  if(nextPage==='privacy')renderPrivacy();
+  if(nextPage==='feedback')renderFeedback();
 });
 
 function renderNav(){
@@ -2059,9 +2061,12 @@ document.addEventListener('DOMContentLoaded',async()=>{
     openBySlug(qSlug,qDate);
   }else if(qDate&&qDate!==vd){
     loadDate(qDate);
-  }else if(qTab&&document.getElementById('p-'+qTab)){
+  }else if(qTab&&qTab!=='detail'&&document.getElementById('p-'+qTab)){
     go(qTab,false);
     if(qTab==='upcoming')renderUpcoming();
+    // Pages that are otherwise only filled in when their link is clicked
+    if(qTab==='privacy')renderPrivacy();
+    if(qTab==='feedback')renderFeedback();
   }
   deferNonCritical(()=>{renderTrending();renderGenres();renderArchive();renderCalendar();renderStreams();renderAccount()});
   // Let first-time visitors browse uninterrupted; offer guidance on a return visit.
