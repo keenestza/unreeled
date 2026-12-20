@@ -1,4 +1,5 @@
 import { handleAdmin as handleAdminSite } from "./admin.js";
+import { cleanupAccounts, handleLoginQueue, handleLoginRequest, handleMe, handleSession } from "./account.js";
 
 const ALLOWED_EVENTS = new Set([
   "digest_signup_submitted",
@@ -292,7 +293,7 @@ async function handleUnsubscribe(request, url, env) {
     "Unsubscribe",
     `<h1>Unsubscribe from Unreeled?</h1><p>Stop the daily digest and Friday recap to <b>${escapeHtml(maskEmail(row.email))}</b>.</p>
 <form method="POST" action="/digest/unsubscribe?t=${encodeURIComponent(t)}"><button class="btn" type="submit">Unsubscribe</button></form>
-<p class="muted" style="margin-top:16px">Want different categories instead? Sign up again on the <a href="${SITE_URL}/?tab=streams" style="color:#ff6b35">Streams page</a> with your new picks.</p>`
+<p class="muted" style="margin-top:16px">Want different categories instead? <a href="${SITE_URL}/?manage=${encodeURIComponent(t)}" style="color:#ff6b35">Change your picks</a>.</p>`
   );
 }
 
@@ -423,6 +424,10 @@ export default {
     if (path === "/digest/subscribers" || path === "/digest/pending-confirmations" || path === "/digest/confirmations-sent") {
       return handleAdmin(request, url, env);
     }
+    if (path === "/digest/pending-logins" || path === "/digest/logins-sent") {
+      if (!(await bearerOk(request, env))) return json({ ok: false, error: "Unauthorized" }, 401);
+      return handleLoginQueue(request, env, path);
+    }
 
     // Everything else is called from the website itself.
     const origin = request.headers.get("Origin") || "";
@@ -434,11 +439,19 @@ export default {
     if (request.method === "POST" && path === "/event") return handleEvent(request, env, origin);
     if (request.method === "POST" && path === "/digest/subscribe") return handleSubscribe(request, env, ctx, origin);
     if (request.method === "POST" && path === "/feedback") return handleFeedback(request, env, origin);
+    if (request.method === "POST" && path === "/digest/login") {
+      return handleLoginRequest(request, env, ctx, corsHeaders(origin), dispatchConfirmations);
+    }
+    if (request.method === "POST" && path === "/digest/session") return handleSession(request, env, corsHeaders(origin));
+    if (request.method === "POST" && (path === "/digest/me" || path.startsWith("/digest/me/") || path === "/digest/logout")) {
+      return handleMe(request, env, corsHeaders(origin), path);
+    }
 
     return new Response("Not found", { status: 404, headers: corsHeaders(origin) });
   },
 
   async scheduled(controller, env, ctx) {
+    ctx.waitUntil(cleanupAccounts(env).catch((e) => console.error(JSON.stringify({ event: "account_cleanup", ok: false, error: String(e) }))));
     if (!env.GITHUB_PAT) {
       console.error(JSON.stringify({ event: "daily_ingest_dispatch", ok: false, error: "GITHUB_PAT secret not set" }));
       return;

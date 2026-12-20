@@ -82,7 +82,7 @@ input{font-family:inherit}
 .tab.on{color:var(--text);background:var(--el)}
 .nav-r{display:flex;align-items:center;gap:8px}
 .btn-a{padding:6px 15px;background:var(--accent);border-radius:6px;color:#fff;font-size:12.5px;font-weight:600;transition:all .15s}
-.btn-g{padding:5px 12px;border:1px solid var(--brd);border-radius:6px;color:var(--ts);font-size:12.5px;font-weight:600;text-decoration:none;white-space:nowrap}.btn-g:hover{color:var(--text);border-color:var(--accent)}
+.btn-g{padding:5px 12px;border:1px solid var(--brd);border-radius:6px;color:var(--ts);font-size:12.5px;font-weight:600;text-decoration:none;white-space:nowrap;background:none;cursor:pointer;font-family:inherit}.btn-g:hover{color:var(--text);border-color:var(--accent)}
 @media(max-width:600px){.btn-g{padding:5px 8px}.adm-l{display:none}}
 .btn-a:hover{filter:brightness(1.1)}
 .user-pill{display:flex;align-items:center;gap:6px;padding:4px 12px 4px 4px;background:var(--el);border:1px solid var(--brd);border-radius:100px;font-size:12px;color:var(--ts);cursor:pointer;transition:all .15s}
@@ -633,8 +633,9 @@ function renderNav(){
   // Admin link: only on a browser that opened ?admin=1 once (the admin page links back that way).
 // The admin site itself is locked by Cloudflare Access, so the link alone grants nothing.
 try{const q=new URLSearchParams(location.search).get('admin');if(q==='1')localStorage.setItem('unreeled-admin','1');if(q==='0')localStorage.removeItem('unreeled-admin')}catch(e){}
-let adm='';try{if(localStorage.getItem('unreeled-admin')==='1')adm='<a class="btn-g" href="https://unreeled-admin.neopopshop.com/" target="_blank" rel="noopener" title="Admin: analytics, subscribers, feedback">\uD83D\uDD12<span class="adm-l"> Admin</span></a>'}catch(e){}
-el.innerHTML=adm+'<button class="btn-a" onclick="showDigest(\'nav\')">\uD83D\uDCE7 Daily digest</button>';
+let adm='';try{if((acct&&acct.is_admin)||localStorage.getItem('unreeled-admin')==='1')adm='<a class="btn-g" href="https://unreeled-admin.neopopshop.com/" target="_blank" rel="noopener" title="Admin: analytics, subscribers, feedback">\uD83D\uDD12<span class="adm-l"> Admin</span></a>'}catch(e){}
+if(acct)el.innerHTML=adm+'<button class="btn-g" onclick="go(\'account\');renderAccount()" title="Signed in as '+escAttr(acct.email)+': My digest">\uD83D\uDC64<span class="adm-l"> '+esc(maskMail(acct.email))+'</span></button>';
+else el.innerHTML=adm+'<button class="btn-g" onclick="showSignin()">Sign in</button><button class="btn-a" onclick="showDigest(\'nav\')">\uD83D\uDCE7<span class="adm-l"> Daily digest</span></button>';
   document.getElementById('umenu').classList.remove('show');
 }
 
@@ -675,11 +676,22 @@ function digestFormHtml(ctx){
   }else{
     h+='<p style="font-size:11.5px;color:var(--td);margin:-4px 0 12px">Want specific genres too? '+(ctx==='streams'?'Pick them below.':'<a onclick="closeModal();go(\'streams\')" style="color:var(--accent);cursor:pointer">Pick genres on the Streams page</a>.')+'</p>';
   }
+  if(acct){
+    h+='<div class="ferr" id="dg-err-'+ctx+'"></div>';
+    if(acct.status==='active'){
+      const none=!digestPicks.media_types.length&&!digestPicks.genres.length;
+      h+='<p style="font-size:12px;color:'+(none?'var(--sm)':'var(--sl)')+';margin:0">'+(none?'\u26A0 No picks yet, so no digest emails will be sent.':'\u2713 Your digest goes to '+esc(acct.email)+'. Changes save automatically.')+'</p>';
+    }else{
+      h+='<button class="fbtn" onclick="startDigest(\''+ctx+'\')">Start my daily digest</button>';
+      h+='<p style="font-size:10.5px;color:var(--td);margin-top:8px">'+(acct.status==='unsubscribed'?'You unsubscribed earlier. ':'')+'Emails go to '+esc(acct.email)+', no confirmation needed.</p>';
+    }
+    return h+'</div>';
+  }
   h+='<input class="finput dg-email" id="dg-email-'+ctx+'" type="email" placeholder="Your email address" autocomplete="email" value="'+escAttr(email)+'" oninput="digestEmailDraft=this.value" onkeydown="if(event.key===\'Enter\')submitDigest(\''+ctx+'\')">';
   h+='<input type="text" id="dg-hp-'+ctx+'" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">';
   h+='<div class="ferr" id="dg-err-'+ctx+'"></div><div class="fok" id="dg-ok-'+ctx+'"></div>';
   h+='<button class="fbtn" id="dg-btn-'+ctx+'" onclick="submitDigest(\''+ctx+'\')">Email me the daily digest</button>';
-  h+='<p style="font-size:10.5px;color:var(--td);margin-top:8px;line-height:1.5">We\'ll send a confirmation link first. One email a day plus a Friday recap, unsubscribe link in every email. Already subscribed? Send the form again to change your picks. <a onclick="closeModal();go(\'privacy\');renderPrivacy()" style="color:var(--accent);cursor:pointer">Privacy</a></p>';
+  h+='<p style="font-size:10.5px;color:var(--td);margin-top:8px;line-height:1.5">We\'ll send a confirmation link first. One email a day plus a Friday recap, unsubscribe link in every email. Already subscribed? <a onclick="closeModal();showSignin()" style="color:var(--accent);cursor:pointer">Sign in</a> to change your picks. <a onclick="closeModal();go(\'privacy\');renderPrivacy()" style="color:var(--accent);cursor:pointer">Privacy</a></p>';
   h+='</div>';
   return h;
 }
@@ -730,6 +742,89 @@ async function submitDigest(ctx){
   }finally{
     btn.disabled=false;btn.textContent='Email me the daily digest';
   }
+}
+
+// ═══════ EMAIL SIGN-IN (no passwords) ═══════
+// "Sign in" emails a one-time link (?signin=...). Digest emails carry ?manage=... links.
+// Either one is swapped here for a 90-day session kept in this browser. Signed in, the
+// picks come from the server and every change saves straight away (no confirmation email).
+const SESSION_KEY='unreeled-session';
+function loadAcct(){try{const a=JSON.parse(localStorage.getItem(SESSION_KEY)||'null');if(a&&a.session&&a.email)return a}catch(e){}return null}
+let acct=loadAcct();
+function saveAcct(){try{if(acct)localStorage.setItem(SESSION_KEY,JSON.stringify(acct));else localStorage.removeItem(SESSION_KEY)}catch(e){}}
+function maskMail(e){const p=String(e||'').split('@');if(!p[1])return e||'';return(p[0].length<=2?p[0][0]+'*':p[0].slice(0,2)+'***')+'@'+p[1]}
+async function acctPost(path,body){
+  const r=await fetch(WORKER_URL+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body||{})});
+  const d=await r.json().catch(()=>({}));
+  if(r.status===401&&d.error==='signed_out'){acct=null;saveAcct();renderNav();refreshDigestViews();throw new Error('You were signed out. Please sign in again.')}
+  if(!r.ok||!d.ok)throw new Error(d.error||'Something went wrong. Please try again.');
+  return d;
+}
+function applyMe(d,keepPicks){
+  acct={session:d.session||(acct&&acct.session),email:d.email,is_admin:!!d.is_admin,status:d.status};saveAcct();
+  if(!keepPicks&&d.picks){digestPicks={media_types:d.picks.media_types||[],genres:d.picks.genres||[]};saveDigestPicks()}
+  try{localStorage.setItem(DIGEST_EMAIL_KEY,d.email)}catch(e){}
+}
+async function initAccount(){
+  const q=new URLSearchParams(location.search);const signin=q.get('signin'),manage=q.get('manage');
+  if(signin||manage){
+    q.delete('signin');q.delete('manage');
+    history.replaceState(history.state,'',location.pathname+(q.toString()?'?'+q.toString():''));
+    try{const d=await acctPost('/digest/session',signin?{signin:signin}:{manage:manage});applyMe(d);renderNav();go('account');renderAccount();toast('\u2713 Signed in as '+d.email)}
+    catch(e){toast(e.message);showSignin()}
+    return;
+  }
+  if(!acct)return;
+  try{applyMe(await acctPost('/digest/me',{session:acct.session}))}catch(e){}
+  renderNav();refreshDigestViews();
+}
+function showSignin(){
+  const box=document.getElementById('auth-box');
+  const email=digestStoredEmail();
+  box.innerHTML='<button class="close" onclick="closeModal()">\u2715</button><h2>\uD83D\uDC64 Sign in</h2><p class="ms">We\'ll email you a sign-in link. No password needed. Signed in, you can see and change your digest picks, or unsubscribe.</p>'
+    +'<input class="finput" id="si-email" type="email" placeholder="Your email address" autocomplete="email" value="'+escAttr(email)+'" onkeydown="if(event.key===\'Enter\')requestSignin()">'
+    +'<input type="text" id="si-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">'
+    +'<div class="ferr" id="si-err"></div><div class="fok" id="si-ok"></div><button class="fbtn" id="si-btn" onclick="requestSignin()">Email me a sign-in link</button>'
+    +'<p style="font-size:10.5px;color:var(--td);margin-top:8px;line-height:1.5">The link works once, for 30 minutes, and keeps this browser signed in for 90 days. New here? <a onclick="showDigest(\'signin_modal\')" style="color:var(--accent);cursor:pointer">Get the daily digest</a>.</p>';
+  document.getElementById('auth-modal').classList.add('show');
+  setTimeout(()=>{const i=document.getElementById('si-email');if(i)i.focus()},50);
+}
+async function requestSignin(){
+  const el=document.getElementById('si-email'),err=document.getElementById('si-err'),ok=document.getElementById('si-ok'),btn=document.getElementById('si-btn');
+  err.classList.remove('show');ok.classList.remove('show');
+  const email=el.value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){err.textContent='Please enter a valid email address.';err.classList.add('show');return}
+  btn.disabled=true;btn.textContent='Sending...';
+  try{
+    await acctPost('/digest/login',{email:email,website:document.getElementById('si-hp').value});
+    try{localStorage.setItem(DIGEST_EMAIL_KEY,email)}catch(e){}
+    ok.textContent='\u2709\uFE0F Check your inbox for the sign-in link (it can take a minute or two, and may land in spam).';ok.classList.add('show');
+  }catch(e){err.textContent=(e&&e.message&&e.message!=='Failed to fetch')?e.message:'Couldn\'t reach Unreeled. Please try again in a moment.';err.classList.add('show')}
+  finally{btn.disabled=false;btn.textContent='Email me a sign-in link'}
+}
+let pickSaveTimer=null;
+function queuePickSave(){
+  if(!acct||acct.status!=='active')return;
+  clearTimeout(pickSaveTimer);
+  pickSaveTimer=setTimeout(async()=>{
+    try{applyMe(await acctPost('/digest/me/picks',{session:acct.session,media_types:digestPicks.media_types,genres:digestPicks.genres}),true)}
+    catch(e){toast('Not saved: '+e.message)}
+  },600);
+}
+async function startDigest(ctx){
+  const err=document.getElementById('dg-err-'+ctx);if(err)err.classList.remove('show');
+  if(!digestPicks.media_types.length&&!digestPicks.genres.length){if(err){err.textContent='Pick at least one category or genre first.';err.classList.add('show')}return}
+  try{applyMe(await acctPost('/digest/me/picks',{session:acct.session,activate:true,media_types:digestPicks.media_types,genres:digestPicks.genres}));trackEvent('digest_signup_submitted',{source:'signed_in_'+ctx,value:digestPicks.media_types.length+digestPicks.genres.length});refreshDigestViews();toast('\u2713 Your daily digest is on')}
+  catch(e){if(err){err.textContent=e.message;err.classList.add('show')}}
+}
+async function unsubscribeMe(){
+  if(!acct||!confirm('Stop the Unreeled daily digest to '+acct.email+'?'))return;
+  try{applyMe(await acctPost('/digest/me/unsubscribe',{session:acct.session}),true);refreshDigestViews();toast('Unsubscribed. No more digest emails.')}catch(e){toast(e.message)}
+}
+async function signOut(){
+  const s=acct&&acct.session;acct=null;saveAcct();
+  if(s)acctPost('/digest/logout',{session:s}).catch(()=>{});
+  renderNav();refreshDigestViews();toast('Signed out');
 }
 
 function isSubbed(type,value){return userSubs.some(s=>s.subscription_type===type&&s.subscription_value===value)}
@@ -1643,8 +1738,8 @@ function toggleSub(type,value){
   const i=list.indexOf(value);
   const label=type==='genre'?value:((MC[value]||{}).l||value);
   if(i>=0){list.splice(i,1);toast(label+' removed from your digest picks')}
-  else{list.push(value);toast(digestStoredEmail()?label+' added. Send the digest form again to update your emails.':label+' added to your digest picks')}
-  saveDigestPicks();
+  else{list.push(value);toast(acct&&acct.status==='active'?label+' added to your digest':(acct?label+' added to your picks':label+' added to your digest picks'))}
+  saveDigestPicks();queuePickSave();
   refreshDigestViews();renderGenres();
   // Refresh detail page buttons if open
   if(curPage==='detail'&&cr){const ri=R.indexOf(cr);if(ri>=0)openD(ri)}
@@ -2569,10 +2664,21 @@ function openWatchlistItem(rk,title,mtype){
   document.getElementById('p-detail').innerHTML=h;go('detail');loadComments(rk);
 }
 function renderAccount(){
-  // Accounts are gone; old ?tab=account links (e.g. from past digest emails) land here.
-  let h='<h1 class="hero">\uD83D\uDCE7 Daily Digest</h1><p class="sub">Unreeled no longer has accounts. The daily email digest needs only your email address.</p>';
-  h+='<div style="padding:18px;background:var(--card);border:1px solid var(--brd);border-radius:12px;margin-bottom:20px;position:relative">'+digestFormHtml('account')+'</div>';
-  h+='<p style="font-size:12px;color:var(--td);line-height:1.6;margin-bottom:20px">To stop the digest, use the Unsubscribe link at the bottom of any digest email. Want genres as well? <a onclick="go(\'streams\')" style="color:var(--accent);cursor:pointer">Pick them on the Streams page</a>.</p>';
+  // My digest when signed in (email link); otherwise the sign-up form plus a sign-in prompt.
+  const card='padding:18px;background:var(--card);border:1px solid var(--brd);border-radius:12px;margin-bottom:20px;position:relative';
+  let h;
+  if(acct){
+    const st={active:['\u2713 Subscribed','var(--sl)'],pending:['Waiting to confirm','var(--sm)'],unsubscribed:['Unsubscribed','var(--td)'],none:['Not subscribed','var(--td)']}[acct.status]||['','var(--td)'];
+    h='<h1 class="hero">\uD83D\uDC64 My Digest</h1><p class="sub">Signed in as <b>'+esc(acct.email)+'</b> \u00B7 <span style="color:'+st[1]+';font-weight:600">'+st[0]+'</span></p>';
+    h+='<div style="'+card+'">'+digestFormHtml('account')+'</div>';
+    h+='<p style="font-size:12px;color:var(--td);line-height:1.6;margin-bottom:12px">Want genres as well? <a onclick="go(\'streams\')" style="color:var(--accent);cursor:pointer">Add them on the Streams page</a>; they save to your digest too.</p>';
+    h+='<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px">'+(acct.status==='active'?'<button class="btn-g" onclick="unsubscribeMe()">Unsubscribe</button>':'')+'<button class="btn-g" onclick="signOut()">Sign out</button>'+(acct.is_admin?'<a class="btn-g" href="https://unreeled-admin.neopopshop.com/" target="_blank" rel="noopener">\uD83D\uDD12 Admin</a>':'')+'</div>';
+  }else{
+    h='<h1 class="hero">\uD83D\uDCE7 Daily Digest</h1><p class="sub">The day\'s new releases in the categories you pick, by email. Only your email address is needed.</p>';
+    h+='<div style="'+card+';display:flex;align-items:center;gap:12px;flex-wrap:wrap"><div style="flex:1;min-width:200px"><div style="font-size:14px;font-weight:600">Already subscribed?</div><div style="font-size:12px;color:var(--td)">Sign in with a link by email to see and change your picks.</div></div><button class="btn-a" onclick="showSignin()">Sign in</button></div>';
+    h+='<div style="'+card+'">'+digestFormHtml('account')+'</div>';
+    h+='<p style="font-size:12px;color:var(--td);line-height:1.6;margin-bottom:20px">To stop the digest, sign in or use the Unsubscribe link at the bottom of any digest email. Want genres as well? <a onclick="go(\'streams\')" style="color:var(--accent);cursor:pointer">Pick them on the Streams page</a>.</p>';
+  }
   // Weekly Recap
   h+='<div class="st" style="margin-top:24px">\uD83D\uDCCA This Week\'s Recap</div>';
   h+=buildWeeklyRecap();
@@ -2754,6 +2860,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
   }
   // Public content must render even when the optional auth service is unavailable.
   renderNav();renderFeed();
+  initAccount();
   // Deep-link handling (?slug=..., ?date=..., ?tab=...)
   const params=new URLSearchParams(window.location.search);
   const qDate=params.get('date');

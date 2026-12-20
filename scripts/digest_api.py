@@ -43,6 +43,15 @@ def confirm_url(token):
     return f"{DIGEST_API_URL}/digest/confirm?t={quote(token)}"
 
 
+def manage_url(token):
+    """Signs the reader in on the site and opens My digest (their own subscriber token)."""
+    return f"{SITE_URL}/?manage={quote(token)}"
+
+
+def signin_url(token):
+    return f"{SITE_URL}/?signin={quote(token)}"
+
+
 def api(method, path, json_body=None):
     """Call the Worker; retry brief network or 5xx failures, then raise."""
     headers = {"Authorization": f"Bearer {DIGEST_TOKEN}", "Content-Type": "application/json"}

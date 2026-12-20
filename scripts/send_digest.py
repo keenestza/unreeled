@@ -20,6 +20,7 @@ from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from digest_api import (  # noqa: E402
+    manage_url,
     DIGEST_TOKEN, RESEND_API_KEY, SITE_URL, api, mask_email, send_email, unsubscribe_url,
 )
 
@@ -74,8 +75,8 @@ def unreeled_header_html(heading, subtitle):
 def footer_html(intro, unsub_token):
     return (
         '<div style="border-top:1px solid #1e1f28;padding:20px 0;text-align:center"><p style="color:#8888a0;font-size:11px;margin:0">'
-        f'{intro}<br><a href="{SITE_URL}/?tab=streams" style="color:#ff6b35;text-decoration:none">Change your picks</a> '
-        'by signing up again on the Streams page.<br><br>'
+        f'{intro}<br><a href="{manage_url(unsub_token)}" style="color:#ff6b35;text-decoration:none">Manage my picks</a>'
+        ' (signs you in on unreeled.co.za)<br><br>'
         f'<a href="{unsubscribe_url(unsub_token)}" style="color:#8888a0;text-decoration:underline">Unsubscribe</a>'
         '</p></div>'
     )
