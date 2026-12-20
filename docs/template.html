@@ -730,7 +730,7 @@ async function submitDigest(ctx){
   if(!digestPicks.media_types.length&&!digestPicks.genres.length){err.textContent='Pick at least one category or genre first.';err.classList.add('show');return}
   btn.disabled=true;btn.textContent='Sending...';
   try{
-    const resp=await fetch(WORKER_URL+'/digest/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email,media_types:digestPicks.media_types,genres:digestPicks.genres,website:hpEl?hpEl.value:''})});
+    const resp=await fetch(WORKER_URL+'/digest/subscribe',{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({email:email,media_types:digestPicks.media_types,genres:digestPicks.genres,website:hpEl?hpEl.value:''})});
     const data=await resp.json().catch(()=>({}));
     if(!resp.ok||!data.ok)throw new Error(data.error||'Something went wrong. Please try again.');
     try{localStorage.setItem(DIGEST_EMAIL_KEY,email)}catch(e){}
@@ -754,7 +754,7 @@ let acct=loadAcct();
 function saveAcct(){try{if(acct)localStorage.setItem(SESSION_KEY,JSON.stringify(acct));else localStorage.removeItem(SESSION_KEY)}catch(e){}}
 function maskMail(e){const p=String(e||'').split('@');if(!p[1])return e||'';return(p[0].length<=2?p[0][0]+'*':p[0].slice(0,2)+'***')+'@'+p[1]}
 async function acctPost(path,body){
-  const r=await fetch(WORKER_URL+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body||{})});
+  const r=await fetch(WORKER_URL+path,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(body||{})});
   const d=await r.json().catch(()=>({}));
   if(r.status===401&&d.error==='signed_out'){acct=null;saveAcct();renderNav();refreshDigestViews();throw new Error('You were signed out. Please sign in again.')}
   if(!r.ok||!d.ok)throw new Error(d.error||'Something went wrong. Please try again.');
@@ -2303,7 +2303,7 @@ async function submitFeedback(){
     const hp=document.getElementById('fb-hp');
     const row={feedback_type:fbType,subject:subject,body:body,website:hp?hp.value:''};
     if(email)row.email=email;
-    const resp=await fetch(WORKER_URL+'/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(row)});
+    const resp=await fetch(WORKER_URL+'/feedback',{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(row)});
     const data=await resp.json().catch(()=>({}));
     btn.disabled=false;btn.textContent='Submit Feedback';
     if(!resp.ok||!data.ok){err.textContent=data.error||'Error submitting feedback';err.classList.add('show');return}
