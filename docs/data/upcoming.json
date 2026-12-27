@@ -1,74 +1,9 @@
 {
-  "generated_at": "2026-12-26T11:55:25.920015+00:00",
-  "start_date": "2026-12-27",
-  "end_date": "2027-01-09",
-  "total_releases": 98,
+  "generated_at": "2026-12-27T11:53:27.616512+00:00",
+  "start_date": "2026-12-28",
+  "end_date": "2027-01-10",
+  "total_releases": 97,
   "releases": [
-    {
-      "source": "tmdb_upcoming",
-      "media_type": "tv",
-      "title": "Spirit Circle",
-      "release_date": "2026-12-27",
-      "synopsis": "Confronted with a grave sin committed by his own soul... Fuuta Okeya is a middle school student who can see spirits. His life is turned upside down when he meets Kouko Ishigami, a mysterious transfer student. Kouko reveals that the two share a fateful connection stretching back to their previous lives. Why is Kouko after his life? And why must he fight her? Determined to uncover the truth, Fuuta embarks on an extraordinary journey through his past lives, traveling across time and space—from the ",
-      "genres": [
-        "Animation",
-        "Drama",
-        "Comedy",
-        "Sci-Fi & Fantasy"
-      ],
-      "metadata": {
-        "original_language": "ja",
-        "popularity": 3.9728,
-        "vote_average": 0.0,
-        "tv_release_kind": "series_premiere",
-        "upcoming": true
-      },
-      "poster_url": "https://image.tmdb.org/t/p/w500/4xzrAtYo1RJtQFum3j8fnbfeHtX.jpg",
-      "external_ids": {
-        "tmdb_id": 341099
-      }
-    },
-    {
-      "source": "tmdb_upcoming",
-      "media_type": "movie",
-      "title": "Kamen Rider Shinobi: Final NinPOW!!!",
-      "release_date": "2026-12-27",
-      "synopsis": "Seven years after his debut, Kamen Rider Shinobi returns with his final episode!",
-      "genres": [
-        "Action",
-        "Adventure"
-      ],
-      "metadata": {
-        "original_language": "ja",
-        "popularity": 3.8622,
-        "vote_average": 0.0,
-        "upcoming": true
-      },
-      "poster_url": "https://image.tmdb.org/t/p/w500/smD8dZlwxrfjp1kcbNOspU6qUC7.jpg",
-      "external_ids": {
-        "tmdb_id": 1805281
-      }
-    },
-    {
-      "source": "tmdb_upcoming",
-      "media_type": "movie",
-      "title": "The Audition",
-      "release_date": "2026-12-27",
-      "synopsis": "A struggling actor, Nikhil Dagga , 31 stands at the brink of surrender. Broke and beaten down, he retreats to a claustrophobic Mumbai apartment where intrusive neighbors and mounting debts test his resolve. When his final chance at redemption collapses, one desperate, late-night performance becomes an unexpected act of rebellion.",
-      "genres": [
-        "Drama"
-      ],
-      "metadata": {
-        "original_language": "hi",
-        "popularity": 2.4688,
-        "vote_average": 0.0,
-        "upcoming": true
-      },
-      "poster_url": "https://image.tmdb.org/t/p/w500/2gfU7rNQopquBFyuAU4Cdt0gbuj.jpg",
-      "external_ids": {
-        "tmdb_id": 1604487
-      }
-    },
     {
       "source": "tmdb_upcoming",
       "media_type": "tv",
@@ -81,7 +16,7 @@
       ],
       "metadata": {
         "original_language": "zh",
-        "popularity": 4.8659,
+        "popularity": 5.3986,
         "vote_average": 0.0,
         "tv_release_kind": "series_premiere",
         "upcoming": true
@@ -103,7 +38,7 @@
       ],
       "metadata": {
         "original_language": "hu",
-        "popularity": 3.8751,
+        "popularity": 3.982,
         "vote_average": 0.0,
         "tv_release_kind": "series_premiere",
         "upcoming": true
@@ -124,33 +59,13 @@
       ],
       "metadata": {
         "original_language": "ko",
-        "popularity": 3.1853,
+        "popularity": 3.2197,
         "vote_average": 0.0,
         "upcoming": true
       },
       "poster_url": "https://image.tmdb.org/t/p/w500/gEMCs6RPDJFSAFkc9JXxhaL0AGV.jpg",
       "external_ids": {
         "tmdb_id": 1820088
-      }
-    },
-    {
-      "source": "tmdb_upcoming",
-      "media_type": "movie",
-      "title": "VM-krönika 2026",
-      "release_date": "2026-12-29",
-      "synopsis": "2026 brought another World Cup on the other side of the Atlantic, with Swedish hopes of repeating the feat from the magical \"bronze summer\" of 1994. Relive the story of an island nation that won everyone over, Lionel Messi’s quest for yet another World Cup title, and the Norwegian team that went further than they ever had before in a tournament. Emil Eiman Roslund and Alexander Ahlkvist take us back to the biggest moments from this summer’s World Cup in the USA, Canada, and Mexico.",
-      "genres": [
-        "Documentary"
-      ],
-      "metadata": {
-        "original_language": "sv",
-        "popularity": 1.3294,
-        "vote_average": 0.0,
-        "upcoming": true
-      },
-      "poster_url": "https://image.tmdb.org/t/p/w500/iV2sTNcGJOb5mLlZ42KJfVCx8B5.jpg",
-      "external_ids": {
-        "tmdb_id": 1705787
       }
     },
     {
@@ -165,7 +80,7 @@
       ],
       "metadata": {
         "original_language": "ko",
-        "popularity": 3.0996,
+        "popularity": 3.2632,
         "vote_average": 0.0,
         "upcoming": true
       },
@@ -186,7 +101,7 @@
       ],
       "metadata": {
         "original_language": "en",
-        "popularity": 2.9794,
+        "popularity": 3.0208,
         "vote_average": 0.0,
         "upcoming": true
       },
@@ -207,13 +122,33 @@
       ],
       "metadata": {
         "original_language": "ko",
-        "popularity": 1.844,
+        "popularity": 2.0078,
         "vote_average": 0.0,
         "upcoming": true
       },
       "poster_url": "https://image.tmdb.org/t/p/w500/nF0W4DlRDSsKKWgKKXcS9mui4vL.jpg",
       "external_ids": {
         "tmdb_id": 1691865
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "movie",
+      "title": "Sisters",
+      "release_date": "2026-12-30",
+      "synopsis": "This film depicts the story of two Latter-day Saint sister missionaries serving in the Oregon Portland Mission, learning about life and how to help other people, mainly following the story of a Sister Roker.",
+      "genres": [
+        "Drama"
+      ],
+      "metadata": {
+        "original_language": "en",
+        "popularity": 1.6415,
+        "vote_average": 0.0,
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/jKgvSin3HWX0Y33k02SmYOYmHgi.jpg",
+      "external_ids": {
+        "tmdb_id": 1802863
       }
     },
     {
@@ -228,8 +163,8 @@
       ],
       "metadata": {
         "original_language": "en",
-        "popularity": 17.8697,
-        "vote_average": 4.0,
+        "popularity": 17.8158,
+        "vote_average": 4.875,
         "upcoming": true,
         "streaming": {
           "Disney Plus": {
@@ -262,34 +197,13 @@
       ],
       "metadata": {
         "original_language": "th",
-        "popularity": 4.8639,
+        "popularity": 6.3107,
         "vote_average": 0.0,
         "upcoming": true
       },
       "poster_url": "https://image.tmdb.org/t/p/w500/sOOxDsgDG8quEHXXf7iyFiA66YJ.jpg",
       "external_ids": {
         "tmdb_id": 1419019
-      }
-    },
-    {
-      "source": "tmdb_upcoming",
-      "media_type": "movie",
-      "title": "Pendulum",
-      "release_date": "2026-12-31",
-      "synopsis": "As Abigail falls under the spell of a new-age retreat leader, Patrick's paranoia and fear intensifies. Is he losing his wife to a cult, or losing his mind? He must determine what's real before it’s too late.",
-      "genres": [
-        "Horror",
-        "Mystery"
-      ],
-      "metadata": {
-        "original_language": "en",
-        "popularity": 4.5272,
-        "vote_average": 0.0,
-        "upcoming": true
-      },
-      "poster_url": "https://image.tmdb.org/t/p/w500/zspiaAnb9UPvmo3q1tPbqNSR0NI.jpg",
-      "external_ids": {
-        "tmdb_id": 1380163
       }
     },
     {
@@ -304,7 +218,7 @@
       ],
       "metadata": {
         "original_language": "en",
-        "popularity": 4.474,
+        "popularity": 4.5299,
         "vote_average": 0.0,
         "tv_release_kind": "series_premiere",
         "upcoming": true
@@ -312,6 +226,27 @@
       "poster_url": "https://image.tmdb.org/t/p/w500/hufdi1NnrWe64GZTx9CdKNuTjax.jpg",
       "external_ids": {
         "tmdb_id": 339650
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "movie",
+      "title": "Pendulum",
+      "release_date": "2026-12-31",
+      "synopsis": "As Abigail falls under the spell of a new-age retreat leader, Patrick's paranoia and fear intensifies. Is he losing his wife to a cult, or losing his mind? He must determine what's real before it’s too late.",
+      "genres": [
+        "Horror",
+        "Mystery"
+      ],
+      "metadata": {
+        "original_language": "en",
+        "popularity": 4.2226,
+        "vote_average": 0.0,
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/zspiaAnb9UPvmo3q1tPbqNSR0NI.jpg",
+      "external_ids": {
+        "tmdb_id": 1380163
       }
     },
     {
@@ -325,56 +260,13 @@
       ],
       "metadata": {
         "original_language": "de",
-        "popularity": 2.6984,
+        "popularity": 2.9942,
         "vote_average": 0.0,
         "upcoming": true
       },
       "poster_url": "https://image.tmdb.org/t/p/w500/as4CTLY1faXS1fbqHaQidzY6Jrc.jpg",
       "external_ids": {
         "tmdb_id": 1399459
-      }
-    },
-    {
-      "source": "tmdb_upcoming",
-      "media_type": "tv",
-      "title": "Monarch of the Glen",
-      "release_date": "2026-12-31",
-      "synopsis": "When high-flying London lawyer Isla Campbell finds herself back at her family's crumbling Highland estate for her estranged father's funeral, she expects to be gone in days. Instead, she discovers she has inherited a million-pound debt, a bank closing in, and a brother who refuses to let go of their ancestral home.",
-      "genres": [
-        "Drama"
-      ],
-      "metadata": {
-        "original_language": "en",
-        "popularity": 2.6491,
-        "vote_average": 0.0,
-        "tv_release_kind": "series_premiere",
-        "upcoming": true
-      },
-      "poster_url": "",
-      "external_ids": {
-        "tmdb_id": 304929
-      }
-    },
-    {
-      "source": "tmdb_upcoming",
-      "media_type": "movie",
-      "title": "Mysaa",
-      "release_date": "2026-12-31",
-      "synopsis": "A fearless young police officer faces institutional corruption and political unrest in her pursuit of a serial killer with links to her own tragic past.",
-      "genres": [
-        "Action",
-        "Drama",
-        "Thriller"
-      ],
-      "metadata": {
-        "original_language": "te",
-        "popularity": 2.1281,
-        "vote_average": 0.0,
-        "upcoming": true
-      },
-      "poster_url": "https://image.tmdb.org/t/p/w500/rJa7VbffwJcGatv7bFISTlma5FQ.jpg",
-      "external_ids": {
-        "tmdb_id": 1504630
       }
     },
     {
@@ -386,13 +278,33 @@
       "genres": [],
       "metadata": {
         "original_language": "pt",
-        "popularity": 2.0396,
+        "popularity": 1.8973,
         "vote_average": 0.0,
         "upcoming": true
       },
       "poster_url": "https://image.tmdb.org/t/p/w500/cjHQIU1UiM6O1bs8ALjOdjDvZwO.jpg",
       "external_ids": {
         "tmdb_id": 1591027
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "movie",
+      "title": "3xHelô",
+      "release_date": "2026-12-31",
+      "synopsis": "A girl just broke up with her boyfriend and needs to talk.",
+      "genres": [
+        "Drama"
+      ],
+      "metadata": {
+        "original_language": "pt",
+        "popularity": 1.8484,
+        "vote_average": 0.0,
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/uD8ScsbQgz6EsXU2GyvdyTbQEMe.jpg",
+      "external_ids": {
+        "tmdb_id": 1443069
       }
     },
     {
@@ -407,7 +319,7 @@
       ],
       "metadata": {
         "original_language": "zh",
-        "popularity": 2.0136,
+        "popularity": 1.7697,
         "vote_average": 0.0,
         "upcoming": true
       },
@@ -428,13 +340,34 @@
       ],
       "metadata": {
         "original_language": "zh",
-        "popularity": 1.8607,
+        "popularity": 1.7113,
         "vote_average": 0.0,
         "upcoming": true
       },
       "poster_url": "https://image.tmdb.org/t/p/w500/eTs3yPgNuD5wkjVuQhO4G1KngLM.jpg",
       "external_ids": {
         "tmdb_id": 1866931
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "movie",
+      "title": "Beneran Horor",
+      "release_date": "2026-12-31",
+      "synopsis": "Joe, a film director, is shooting a horror movie on a remote island with his crew. A critical error, however, leads them to the wrong location—a mysterious territory inhabited by creatures that should never be disturbed. When Joe finds himself in need of extras, the crew encounters these \"inhabitants,\" mistakenly believing they were summoned by Opie. Unsuspecting, the crew treats the creatures just like ordinary extras—until the situation takes a turn that is both tense and absurd.",
+      "genres": [
+        "Comedy",
+        "Horror"
+      ],
+      "metadata": {
+        "original_language": "id",
+        "popularity": 1.709,
+        "vote_average": 0.0,
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/pmwg8DtQyTph5491CaGjuS90ovl.jpg",
+      "external_ids": {
+        "tmdb_id": 1605869
       }
     },
     {
@@ -448,7 +381,7 @@
       ],
       "metadata": {
         "original_language": "en",
-        "popularity": 1.7952,
+        "popularity": 1.5862,
         "vote_average": 0.0,
         "upcoming": true
       },
@@ -460,22 +393,44 @@
     {
       "source": "tmdb_upcoming",
       "media_type": "movie",
-      "title": "活久久",
+      "title": "骗我一辈子",
       "release_date": "2026-12-31",
       "synopsis": "",
       "genres": [
-        "Drama",
-        "Romance"
+        "Comedy",
+        "Family"
       ],
       "metadata": {
         "original_language": "zh",
-        "popularity": 1.5181,
+        "popularity": 1.3271,
         "vote_average": 0.0,
         "upcoming": true
       },
-      "poster_url": "https://image.tmdb.org/t/p/w500/3apeYCnkOcYabQZlygwPzP2MO26.jpg",
+      "poster_url": "https://image.tmdb.org/t/p/w500/tl8YoyKezc90MwpZN982iAZShUa.jpg",
       "external_ids": {
-        "tmdb_id": 1710414
+        "tmdb_id": 1858780
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "tv",
+      "title": "The Twin",
+      "release_date": "2027-01-01",
+      "synopsis": "After a tragic accident, a desperate man turns to his estranged twin brother and sister-in-law for help, only to set off a devastating chain of events.",
+      "genres": [
+        "Crime",
+        "Drama"
+      ],
+      "metadata": {
+        "original_language": "en",
+        "popularity": 5.6838,
+        "vote_average": 0.0,
+        "tv_release_kind": "series_premiere",
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/3CLcxocShDRiUk2X2HXzjLd7XYF.jpg",
+      "external_ids": {
+        "tmdb_id": 249037
       }
     },
     {
@@ -491,34 +446,13 @@
       ],
       "metadata": {
         "original_language": "de",
-        "popularity": 5.2555,
+        "popularity": 4.6656,
         "vote_average": 0.0,
         "upcoming": true
       },
       "poster_url": "https://image.tmdb.org/t/p/w500/ysqRP2qoTQ7LPnvXicdNqK9zP56.jpg",
       "external_ids": {
         "tmdb_id": 1619903
-      }
-    },
-    {
-      "source": "tmdb_upcoming",
-      "media_type": "tv",
-      "title": "The Twin",
-      "release_date": "2027-01-01",
-      "synopsis": "After a tragic accident, a desperate man turns to his estranged twin brother and sister-in-law for help, only to set off a devastating chain of events.",
-      "genres": [
-        "Crime"
-      ],
-      "metadata": {
-        "original_language": "en",
-        "popularity": 5.2463,
-        "vote_average": 0.0,
-        "tv_release_kind": "series_premiere",
-        "upcoming": true
-      },
-      "poster_url": "https://image.tmdb.org/t/p/w500/3CLcxocShDRiUk2X2HXzjLd7XYF.jpg",
-      "external_ids": {
-        "tmdb_id": 249037
       }
     },
     {
@@ -532,7 +466,7 @@
       ],
       "metadata": {
         "original_language": "zh",
-        "popularity": 4.6839,
+        "popularity": 4.5578,
         "vote_average": 0.0,
         "tv_release_kind": "series_premiere",
         "upcoming": true
@@ -553,7 +487,7 @@
       ],
       "metadata": {
         "original_language": "tr",
-        "popularity": 4.252,
+        "popularity": 4.4183,
         "vote_average": 0.0,
         "tv_release_kind": "series_premiere",
         "upcoming": true
@@ -576,13 +510,35 @@
       ],
       "metadata": {
         "original_language": "ta",
-        "popularity": 3.5589,
+        "popularity": 3.4412,
         "vote_average": 0.0,
         "upcoming": true
       },
       "poster_url": "https://image.tmdb.org/t/p/w500/lUJARoXhW8kL5elZC11bLJP4OI2.jpg",
       "external_ids": {
         "tmdb_id": 1544033
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "movie",
+      "title": "Mysaa",
+      "release_date": "2027-01-01",
+      "synopsis": "A fearless young police officer faces institutional corruption and political unrest in her pursuit of a serial killer with links to her own tragic past.",
+      "genres": [
+        "Action",
+        "Drama",
+        "Thriller"
+      ],
+      "metadata": {
+        "original_language": "te",
+        "popularity": 2.7257,
+        "vote_average": 0.0,
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/rJa7VbffwJcGatv7bFISTlma5FQ.jpg",
+      "external_ids": {
+        "tmdb_id": 1504630
       }
     },
     {
@@ -599,7 +555,7 @@
       ],
       "metadata": {
         "original_language": "en",
-        "popularity": 2.9691,
+        "popularity": 2.6591,
         "vote_average": 0.0,
         "upcoming": true
       },
@@ -621,35 +577,13 @@
       ],
       "metadata": {
         "original_language": "uk",
-        "popularity": 2.7238,
+        "popularity": 2.5381,
         "vote_average": 0.0,
         "upcoming": true
       },
       "poster_url": "https://image.tmdb.org/t/p/w500/biYlrMyE7AzzTW8Q5fjhiyfZ7sy.jpg",
       "external_ids": {
         "tmdb_id": 1663823
-      }
-    },
-    {
-      "source": "tmdb_upcoming",
-      "media_type": "movie",
-      "title": "The Wizard of the Emerald City, Part II",
-      "release_date": "2027-01-01",
-      "synopsis": "The heroes journey to the Purple Country and confront the witch Bastinda.",
-      "genres": [
-        "Fantasy",
-        "Family",
-        "Adventure"
-      ],
-      "metadata": {
-        "original_language": "ru",
-        "popularity": 2.547,
-        "vote_average": 0.0,
-        "upcoming": true
-      },
-      "poster_url": "https://image.tmdb.org/t/p/w500/ilCFiXsB8H9OZIrd7sTg1jQgDVY.jpg",
-      "external_ids": {
-        "tmdb_id": 1273690
       }
     },
     {
@@ -664,7 +598,7 @@
       ],
       "metadata": {
         "original_language": "ru",
-        "popularity": 2.1244,
+        "popularity": 2.1015,
         "vote_average": 0.0,
         "upcoming": true
       },
@@ -676,44 +610,22 @@
     {
       "source": "tmdb_upcoming",
       "media_type": "movie",
-      "title": "The Old Genie",
+      "title": "Marriage Story",
       "release_date": "2027-01-01",
-      "synopsis": "Moscow schoolboy Volodya accidentally fishes out of the Moscow River a mysterious lamp, from which the genie Khottabych appears. He promises to fulfill any of his wishes, but each of them turns into unexpected consequences. Magic multiplies, rather than solves Volodya's problems. Nevertheless, the schoolboy is imbued with the genie's problems and, as a result, finds himself in the past, where Khottabych's daughter marries an unloved man. Trying to destroy this marriage and free Khottabych, Volod",
+      "synopsis": "The film delves into the depths of friendship, love, relationships, and the journey of marriage.",
       "genres": [
-        "Adventure",
-        "Fantasy"
+        "Drama",
+        "Comedy"
       ],
       "metadata": {
-        "original_language": "ru",
-        "popularity": 2.1066,
+        "original_language": "ta",
+        "popularity": 2.0735,
         "vote_average": 0.0,
         "upcoming": true
       },
-      "poster_url": "https://image.tmdb.org/t/p/w500/9xi92hUmfHGjSSaVdtjtF4i2RvW.jpg",
+      "poster_url": "https://image.tmdb.org/t/p/w500/mm9oKhCR58y3NiKYach1lP1o5MI.jpg",
       "external_ids": {
-        "tmdb_id": 1511386
-      }
-    },
-    {
-      "source": "tmdb_upcoming",
-      "media_type": "movie",
-      "title": "The Planets: Death of a Suburban Family",
-      "release_date": "2027-01-01",
-      "synopsis": "A young girl tells the story of her neighbors, a family with a father who believed the planets were disappearing. His fear grew worse, their house got stranger, and in the end, they all died.",
-      "genres": [
-        "Horror",
-        "Comedy",
-        "Drama"
-      ],
-      "metadata": {
-        "original_language": "en",
-        "popularity": 1.9709,
-        "vote_average": 0.0,
-        "upcoming": true
-      },
-      "poster_url": "https://image.tmdb.org/t/p/w500/cNSKxM9kzYuHkx8UDTtagpupsqZ.jpg",
-      "external_ids": {
-        "tmdb_id": 1678548
+        "tmdb_id": 1692461
       }
     },
     {
@@ -729,7 +641,7 @@
       ],
       "metadata": {
         "original_language": "ta",
-        "popularity": 1.9708,
+        "popularity": 2.0474,
         "vote_average": 0.0,
         "upcoming": true
       },
@@ -750,7 +662,7 @@
       ],
       "metadata": {
         "original_language": "ta",
-        "popularity": 1.9297,
+        "popularity": 2.0378,
         "vote_average": 0.0,
         "upcoming": true
       },
@@ -770,7 +682,7 @@
       ],
       "metadata": {
         "original_language": "en",
-        "popularity": 1.9287,
+        "popularity": 2.0378,
         "vote_average": 0.0,
         "upcoming": true
       },
@@ -782,22 +694,23 @@
     {
       "source": "tmdb_upcoming",
       "media_type": "movie",
-      "title": "VISA - Vintara Saradaga",
+      "title": "The Wizard of the Emerald City, Part II",
       "release_date": "2027-01-01",
-      "synopsis": "",
+      "synopsis": "The heroes journey to the Purple Country and confront the witch Bastinda.",
       "genres": [
-        "Romance",
-        "Drama"
+        "Fantasy",
+        "Family",
+        "Adventure"
       ],
       "metadata": {
-        "original_language": "te",
-        "popularity": 1.5617,
+        "original_language": "ru",
+        "popularity": 1.9443,
         "vote_average": 0.0,
         "upcoming": true
       },
-      "poster_url": "https://image.tmdb.org/t/p/w500/xFtZJlvvdYn4sU7YyoxQNpLdpua.jpg",
+      "poster_url": "https://image.tmdb.org/t/p/w500/ilCFiXsB8H9OZIrd7sTg1jQgDVY.jpg",
       "external_ids": {
-        "tmdb_id": 1403738
+        "tmdb_id": 1273690
       }
     },
     {
@@ -812,7 +725,7 @@
       ],
       "metadata": {
         "original_language": "tr",
-        "popularity": 1.5334,
+        "popularity": 1.9084,
         "vote_average": 0.0,
         "upcoming": true
       },
@@ -824,66 +737,103 @@
     {
       "source": "tmdb_upcoming",
       "media_type": "movie",
-      "title": "INFORMED ENGAGED",
+      "title": "The Planets: Death of a Suburban Family",
       "release_date": "2027-01-01",
-      "synopsis": "Something closes in.",
+      "synopsis": "A young girl tells the story of her neighbors, a family with a father who believed the planets were disappearing. His fear grew worse, their house got stranger, and in the end, they all died.",
       "genres": [
         "Horror",
-        "Science Fiction"
+        "Comedy",
+        "Drama"
       ],
       "metadata": {
         "original_language": "en",
-        "popularity": 1.4785,
+        "popularity": 1.7883,
         "vote_average": 0.0,
         "upcoming": true
       },
-      "poster_url": "https://image.tmdb.org/t/p/w500/zgMOh5EmLgTRnWR4EQdUb5LiNHh.jpg",
+      "poster_url": "https://image.tmdb.org/t/p/w500/cNSKxM9kzYuHkx8UDTtagpupsqZ.jpg",
       "external_ids": {
-        "tmdb_id": 1571460
+        "tmdb_id": 1678548
       }
     },
     {
       "source": "tmdb_upcoming",
       "media_type": "movie",
-      "title": "Vedaat Marathe Veer Daudale Saat",
+      "title": "The Old Genie",
       "release_date": "2027-01-01",
-      "synopsis": "It shows the inspirational story of the extraordinary bravery of seven Maratha warriors of Maratha Empire to achieve dream of Swaraj in 1674.",
+      "synopsis": "Moscow schoolboy Volodya accidentally fishes out of the Moscow River a mysterious lamp, from which the genie Khottabych appears. He promises to fulfill any of his wishes, but each of them turns into unexpected consequences. Magic multiplies, rather than solves Volodya's problems. Nevertheless, the schoolboy is imbued with the genie's problems and, as a result, finds himself in the past, where Khottabych's daughter marries an unloved man. Trying to destroy this marriage and free Khottabych, Volod",
       "genres": [
-        "Drama",
-        "Action",
-        "History",
-        "War"
-      ],
-      "metadata": {
-        "original_language": "mr",
-        "popularity": 1.3377,
-        "vote_average": 0.0,
-        "upcoming": true
-      },
-      "poster_url": "https://image.tmdb.org/t/p/w500/4yBdRdcY07MTyb78OCCqszRbN2z.jpg",
-      "external_ids": {
-        "tmdb_id": 1079927
-      }
-    },
-    {
-      "source": "tmdb_upcoming",
-      "media_type": "movie",
-      "title": "The Dream of a Ridiculous Man",
-      "release_date": "2027-01-01",
-      "synopsis": "A man recalls a single night in his youth when he was on the brink of suicide, and the dream that changed him.",
-      "genres": [
-        "Drama",
+        "Adventure",
         "Fantasy"
       ],
       "metadata": {
-        "original_language": "en",
-        "popularity": 1.1419,
+        "original_language": "ru",
+        "popularity": 1.7319,
         "vote_average": 0.0,
         "upcoming": true
       },
-      "poster_url": "https://image.tmdb.org/t/p/w500/15UU8ZlbQq43CBG9baQpFSW8wC1.jpg",
+      "poster_url": "https://image.tmdb.org/t/p/w500/9xi92hUmfHGjSSaVdtjtF4i2RvW.jpg",
       "external_ids": {
-        "tmdb_id": 1615971
+        "tmdb_id": 1511386
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "movie",
+      "title": "VISA - Vintara Saradaga",
+      "release_date": "2027-01-01",
+      "synopsis": "",
+      "genres": [
+        "Romance",
+        "Drama"
+      ],
+      "metadata": {
+        "original_language": "te",
+        "popularity": 1.6172,
+        "vote_average": 0.0,
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/xFtZJlvvdYn4sU7YyoxQNpLdpua.jpg",
+      "external_ids": {
+        "tmdb_id": 1403738
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "movie",
+      "title": "'The Wokinator'",
+      "release_date": "2027-01-01",
+      "synopsis": "Working title. Sci-Fi action film by Kirsten Paltzat.",
+      "genres": [],
+      "metadata": {
+        "original_language": "en",
+        "popularity": 1.2859,
+        "vote_average": 0.0,
+        "upcoming": true
+      },
+      "poster_url": "",
+      "external_ids": {
+        "tmdb_id": 1557738
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "movie",
+      "title": "Unarmed Forces",
+      "release_date": "2027-01-01",
+      "synopsis": "In the midst of Sweden’s largest military build-up since the Cold War, an unexpected force joins the ranks: musicians and magicians. During an intensive week of training, they are thrown into the world of the Swedish military, where discipline and teamwork are everything. A film about the role of culture as a nation prepares for war, and what it is we are really defending.",
+      "genres": [
+        "Documentary"
+      ],
+      "metadata": {
+        "original_language": "sv",
+        "popularity": 1.2669,
+        "vote_average": 0.0,
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/qfQ5rVK5a3Uw46RBy4IcQwz34qO.jpg",
+      "external_ids": {
+        "tmdb_id": 1858037
       }
     },
     {
@@ -899,7 +849,7 @@
       ],
       "metadata": {
         "original_language": "en",
-        "popularity": 4.0193,
+        "popularity": 3.6987,
         "vote_average": 0.0,
         "tv_release_kind": "series_premiere",
         "upcoming": true
@@ -920,7 +870,7 @@
       ],
       "metadata": {
         "original_language": "en",
-        "popularity": 1.9367,
+        "popularity": 1.9008,
         "vote_average": 0.0,
         "upcoming": true
       },
@@ -942,36 +892,14 @@
       ],
       "metadata": {
         "original_language": "ja",
-        "popularity": 3.3942,
+        "popularity": 3.8193,
         "vote_average": 0.0,
         "tv_release_kind": "series_premiere",
         "upcoming": true
       },
-      "poster_url": "https://image.tmdb.org/t/p/w500/q8BqS13o5Pl28k7gcrJyY4gzxTz.jpg",
+      "poster_url": "https://image.tmdb.org/t/p/w500/6fviWAGKj6rRtmoF94P5nSO4egv.jpg",
       "external_ids": {
         "tmdb_id": 284563
-      }
-    },
-    {
-      "source": "tmdb_upcoming",
-      "media_type": "tv",
-      "title": "Rob and Rylan's Greek Odyssey",
-      "release_date": "2027-01-03",
-      "synopsis": "Ancient Greece gave the west democracy, philosophy and theatre. And wine in a bottomless cup. But can ancient Greek ideas help solve today’s problems? Rob and Rylan find out.",
-      "genres": [
-        "Documentary",
-        "Talk"
-      ],
-      "metadata": {
-        "original_language": "en",
-        "popularity": 2.9414,
-        "vote_average": 0.0,
-        "tv_release_kind": "series_premiere",
-        "upcoming": true
-      },
-      "poster_url": "",
-      "external_ids": {
-        "tmdb_id": 345376
       }
     },
     {
@@ -986,7 +914,7 @@
       ],
       "metadata": {
         "original_language": "de",
-        "popularity": 1.9009,
+        "popularity": 1.7485,
         "vote_average": 0.0,
         "upcoming": true
       },
@@ -1006,7 +934,7 @@
       ],
       "metadata": {
         "original_language": "ko",
-        "popularity": 7.8879,
+        "popularity": 8.697,
         "vote_average": 0.0,
         "tv_release_kind": "series_premiere",
         "upcoming": true
@@ -1030,7 +958,7 @@
       ],
       "metadata": {
         "original_language": "ja",
-        "popularity": 4.4723,
+        "popularity": 5.2148,
         "vote_average": 0.0,
         "tv_release_kind": "series_premiere",
         "upcoming": true
@@ -1054,7 +982,7 @@
       ],
       "metadata": {
         "original_language": "ko",
-        "popularity": 3.8928,
+        "popularity": 5.1796,
         "vote_average": 0.0,
         "tv_release_kind": "series_premiere",
         "upcoming": true
@@ -1076,7 +1004,7 @@
       ],
       "metadata": {
         "original_language": "en",
-        "popularity": 2.5979,
+        "popularity": 2.7379,
         "vote_average": 0.0,
         "upcoming": true
       },
@@ -1096,7 +1024,7 @@
       ],
       "metadata": {
         "original_language": "cn",
-        "popularity": 4.2617,
+        "popularity": 4.9448,
         "vote_average": 0.0,
         "tv_release_kind": "series_premiere",
         "upcoming": true
@@ -1104,6 +1032,27 @@
       "poster_url": "",
       "external_ids": {
         "tmdb_id": 321826
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "tv",
+      "title": "Committed",
+      "release_date": "2027-01-05",
+      "synopsis": "Peter, a recently divorced accountant, falls head over heels for Northern Irish woman Julie after a whirlwind weekend in Toronto. He crosses the Atlantic to declare his love, only to find himself in an old-fashion and eccentric village in rural Northern Ireland.",
+      "genres": [
+        "Comedy"
+      ],
+      "metadata": {
+        "original_language": "en",
+        "popularity": 4.6329,
+        "vote_average": 0.0,
+        "tv_release_kind": "series_premiere",
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/i1nOfsXItjKt8e6rSlsVcM0E09R.jpg",
+      "external_ids": {
+        "tmdb_id": 327294
       }
     },
     {
@@ -1118,7 +1067,7 @@
       ],
       "metadata": {
         "original_language": "ja",
-        "popularity": 3.9054,
+        "popularity": 4.198,
         "vote_average": 0.0,
         "tv_release_kind": "series_premiere",
         "upcoming": true
@@ -1126,27 +1075,6 @@
       "poster_url": "https://image.tmdb.org/t/p/w500/rcC59iEZABE9MT6m5b93vdvU7Ix.jpg",
       "external_ids": {
         "tmdb_id": 324599
-      }
-    },
-    {
-      "source": "tmdb_upcoming",
-      "media_type": "tv",
-      "title": "Committed",
-      "release_date": "2027-01-05",
-      "synopsis": "Peter, a recently divorced accountant, falls head over heels for Northern Irish woman Julie after a whirlwind weekend in Toronto. He crosses the Atlantic to declare his love, only to find himself in an old-fashion and eccentric village in rural Northern Ireland.",
-      "genres": [
-        "Comedy"
-      ],
-      "metadata": {
-        "original_language": "en",
-        "popularity": 3.6038,
-        "vote_average": 0.0,
-        "tv_release_kind": "series_premiere",
-        "upcoming": true
-      },
-      "poster_url": "https://image.tmdb.org/t/p/w500/i1nOfsXItjKt8e6rSlsVcM0E09R.jpg",
-      "external_ids": {
-        "tmdb_id": 327294
       }
     },
     {
@@ -1162,33 +1090,13 @@
       ],
       "metadata": {
         "original_language": "en",
-        "popularity": 2.2017,
+        "popularity": 2.399,
         "vote_average": 0.0,
         "upcoming": true
       },
       "poster_url": "https://image.tmdb.org/t/p/w500/4KSfgVJCH7fFLqgYot8j8ghxCQ2.jpg",
       "external_ids": {
         "tmdb_id": 1857573
-      }
-    },
-    {
-      "source": "tmdb_upcoming",
-      "media_type": "movie",
-      "title": "National Theatre at Home: Electra/Persona (Version 1)",
-      "release_date": "2027-01-05",
-      "synopsis": "Electra: A daughter consumed by grief and rage, clinging to the idea of justice as her world comes apart. Persona: During a performance of Electra, an actress suddenly falls silent. What follows is a rupture: two women drawn into an intense, unsettling encounter where speech breaks down and the boundaries between self and role give way.",
-      "genres": [
-        "Drama"
-      ],
-      "metadata": {
-        "original_language": "en",
-        "popularity": 1.9228,
-        "vote_average": 0.0,
-        "upcoming": true
-      },
-      "poster_url": "https://image.tmdb.org/t/p/w500/w7L0Wfc5hptGmarPKwZdGbQmHJh.jpg",
-      "external_ids": {
-        "tmdb_id": 1691999
       }
     },
     {
@@ -1204,7 +1112,7 @@
       ],
       "metadata": {
         "original_language": "ko",
-        "popularity": 12.176,
+        "popularity": 10.7896,
         "vote_average": 0.0,
         "tv_release_kind": "series_premiere",
         "upcoming": true
@@ -1226,7 +1134,7 @@
       ],
       "metadata": {
         "original_language": "en",
-        "popularity": 9.1134,
+        "popularity": 9.3218,
         "vote_average": 0.0,
         "tv_release_kind": "series_premiere",
         "upcoming": true
@@ -1247,62 +1155,10 @@
       ],
       "metadata": {
         "original_language": "en",
-        "popularity": 7.8247,
+        "popularity": 8.2965,
         "vote_average": 0.0,
         "tv_release_kind": "series_premiere",
-        "upcoming": true,
-        "streaming": {
-          "Amazon Prime Video": {
-            "type": "sub",
-            "url": "https://www.themoviedb.org/tv/248172-baywatch/watch?locale=US",
-            "logo": "https://image.tmdb.org/t/p/w92/gMZdpavHmxFNnLpMHwVxfqeux2g.png"
-          },
-          "Peacock Premium": {
-            "type": "sub",
-            "url": "https://www.themoviedb.org/tv/248172-baywatch/watch?locale=US",
-            "logo": "https://image.tmdb.org/t/p/w92/a1UIdq5BrkcAxnxcUhFsNbXnxeu.png"
-          },
-          "Amazon Prime Video with Ads": {
-            "type": "sub",
-            "url": "https://www.themoviedb.org/tv/248172-baywatch/watch?locale=US",
-            "logo": "https://image.tmdb.org/t/p/w92/tpwTT1FpWqLLhxUfAuDavIXDDfI.png"
-          },
-          "Peacock Premium Plus": {
-            "type": "sub",
-            "url": "https://www.themoviedb.org/tv/248172-baywatch/watch?locale=US",
-            "logo": "https://image.tmdb.org/t/p/w92/yrEwyMzEKdqAoGhaWUARtIxByol.png"
-          },
-          "FOX One Amazon Channel": {
-            "type": "sub",
-            "url": "https://www.themoviedb.org/tv/248172-baywatch/watch?locale=US",
-            "logo": "https://image.tmdb.org/t/p/w92/b3KR9gzy7QkvLNyNzUROavLpsrq.png"
-          },
-          "The CW": {
-            "type": "free",
-            "url": "https://www.themoviedb.org/tv/248172-baywatch/watch?locale=US",
-            "logo": "https://image.tmdb.org/t/p/w92/6fcYLKQIjGnrswtH7WxjjoSiyy3.png"
-          },
-          "The Roku Channel": {
-            "type": "free",
-            "url": "https://www.themoviedb.org/tv/248172-baywatch/watch?locale=US",
-            "logo": "https://image.tmdb.org/t/p/w92/b7uhrYJtAe7b1ieJGg705vTbwrX.png"
-          },
-          "Sling TV": {
-            "type": "free",
-            "url": "https://www.themoviedb.org/tv/248172-baywatch/watch?locale=US",
-            "logo": "https://image.tmdb.org/t/p/w92/7thVkhxm23OSYzxtStZINh32wab.png"
-          },
-          "Plex": {
-            "type": "free",
-            "url": "https://www.themoviedb.org/tv/248172-baywatch/watch?locale=US",
-            "logo": "https://image.tmdb.org/t/p/w92/blAEhvx3XX8sV0fFVFk88FFjubs.png"
-          },
-          "Tubi TV": {
-            "type": "free",
-            "url": "https://www.themoviedb.org/tv/248172-baywatch/watch?locale=US",
-            "logo": "https://image.tmdb.org/t/p/w92/9dEuvA8wg5TSeFBZlPxSVxFdimJ.png"
-          }
-        }
+        "upcoming": true
       },
       "poster_url": "https://image.tmdb.org/t/p/w500/hUI8AmPxJL7k4f2reMBfENWMyS7.jpg",
       "external_ids": {
@@ -1320,7 +1176,7 @@
       ],
       "metadata": {
         "original_language": "no",
-        "popularity": 5.8478,
+        "popularity": 5.6796,
         "vote_average": 0.0,
         "tv_release_kind": "series_premiere",
         "upcoming": true
@@ -1342,7 +1198,7 @@
       ],
       "metadata": {
         "original_language": "hi",
-        "popularity": 5.1393,
+        "popularity": 5.5951,
         "vote_average": 0.0,
         "tv_release_kind": "series_premiere",
         "upcoming": true
@@ -1365,7 +1221,7 @@
       ],
       "metadata": {
         "original_language": "ja",
-        "popularity": 4.3591,
+        "popularity": 4.99,
         "vote_average": 0.0,
         "tv_release_kind": "series_premiere",
         "upcoming": true
@@ -1373,28 +1229,6 @@
       "poster_url": "https://image.tmdb.org/t/p/w500/myuqLCOQVk5GGmfRud1VTPdwcvn.jpg",
       "external_ids": {
         "tmdb_id": 298754
-      }
-    },
-    {
-      "source": "tmdb_upcoming",
-      "media_type": "tv",
-      "title": "The Rookie North",
-      "release_date": "2027-01-06",
-      "synopsis": "After a violent home invasion ignites a dormant purpose, Alex Holland battles a lifetime of failed commitments by joining the Pierce County Police Department as a rookie. Policing from the urban coast to the rural forest where backup isn't just five minutes away, Alex must prove to his skeptical training officer, his fellow rookies and himself that he's finally found something worthy of the fight.",
-      "genres": [
-        "Crime",
-        "Drama"
-      ],
-      "metadata": {
-        "original_language": "en",
-        "popularity": 4.199,
-        "vote_average": 0.0,
-        "tv_release_kind": "series_premiere",
-        "upcoming": true
-      },
-      "poster_url": "https://image.tmdb.org/t/p/w500/sV0mXOnlFTAxUZqwyztAA4BR7ed.jpg",
-      "external_ids": {
-        "tmdb_id": 322079
       }
     },
     {
@@ -1408,7 +1242,7 @@
       ],
       "metadata": {
         "original_language": "ja",
-        "popularity": 3.9852,
+        "popularity": 4.5398,
         "vote_average": 0.0,
         "tv_release_kind": "series_premiere",
         "upcoming": true
@@ -1431,7 +1265,7 @@
       ],
       "metadata": {
         "original_language": "ja",
-        "popularity": 3.7218,
+        "popularity": 4.0835,
         "vote_average": 0.0,
         "tv_release_kind": "series_premiere",
         "upcoming": true
@@ -1439,6 +1273,50 @@
       "poster_url": "https://image.tmdb.org/t/p/w500/gCVGvgih6DijcPwnViVPhoBi9xV.jpg",
       "external_ids": {
         "tmdb_id": 298802
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "tv",
+      "title": "Tainted",
+      "release_date": "2027-01-06",
+      "synopsis": "A gruesome murder during a cold winter in eastern France forces Detective Malin Fors to confront both a ruthless killer and her own repressed past.",
+      "genres": [
+        "Crime",
+        "Mystery"
+      ],
+      "metadata": {
+        "original_language": "fr",
+        "popularity": 4.0567,
+        "vote_average": 0.0,
+        "tv_release_kind": "series_premiere",
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/f1RfLNmf4SGVlwwKckIqK5eMDan.jpg",
+      "external_ids": {
+        "tmdb_id": 299258
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "tv",
+      "title": "The Rookie North",
+      "release_date": "2027-01-06",
+      "synopsis": "After a violent home invasion ignites a dormant purpose, Alex Holland battles a lifetime of failed commitments by joining the Pierce County Police Department as a rookie. Policing from the urban coast to the rural forest where backup isn't just five minutes away, Alex must prove to his skeptical training officer, his fellow rookies and himself that he's finally found something worthy of the fight.",
+      "genres": [
+        "Crime",
+        "Drama"
+      ],
+      "metadata": {
+        "original_language": "en",
+        "popularity": 3.8844,
+        "vote_average": 0.0,
+        "tv_release_kind": "series_premiere",
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/sV0mXOnlFTAxUZqwyztAA4BR7ed.jpg",
+      "external_ids": {
+        "tmdb_id": 322079
       }
     },
     {
@@ -1453,7 +1331,7 @@
       ],
       "metadata": {
         "original_language": "en",
-        "popularity": 3.7047,
+        "popularity": 3.3283,
         "vote_average": 0.0,
         "upcoming": true
       },
@@ -1473,7 +1351,7 @@
       ],
       "metadata": {
         "original_language": "fr",
-        "popularity": 3.0042,
+        "popularity": 3.0171,
         "vote_average": 0.0,
         "tv_release_kind": "series_premiere",
         "upcoming": true
@@ -1496,7 +1374,7 @@
       ],
       "metadata": {
         "original_language": "ja",
-        "popularity": 2.1745,
+        "popularity": 2.2237,
         "vote_average": 0.0,
         "upcoming": true
       },
@@ -1517,13 +1395,34 @@
       ],
       "metadata": {
         "original_language": "fr",
-        "popularity": 1.8383,
+        "popularity": 1.6663,
         "vote_average": 0.0,
         "upcoming": true
       },
       "poster_url": "https://image.tmdb.org/t/p/w500/mKGleSRpjnFhnzU2vSvZwxJEuPc.jpg",
       "external_ids": {
         "tmdb_id": 1429574
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "tv",
+      "title": "Poser",
+      "release_date": "2027-01-07",
+      "synopsis": "Ex-best friends reunite during their senior year of high school. But their unresolved past sparks a psychological game of betrayal and heartbreak.",
+      "genres": [
+        "Drama"
+      ],
+      "metadata": {
+        "original_language": "en",
+        "popularity": 7.2218,
+        "vote_average": 0.0,
+        "tv_release_kind": "series_premiere",
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/dVOuIujcy4jQwlpKjWKniempVzy.jpg",
+      "external_ids": {
+        "tmdb_id": 310295
       }
     },
     {
@@ -1539,35 +1438,14 @@
       ],
       "metadata": {
         "original_language": "ja",
-        "popularity": 7.3405,
+        "popularity": 6.8316,
         "vote_average": 0.0,
         "tv_release_kind": "series_premiere",
         "upcoming": true
       },
-      "poster_url": "https://image.tmdb.org/t/p/w500/ihAYPRXRfIrK9x5McdssJM4NhFh.jpg",
+      "poster_url": "https://image.tmdb.org/t/p/w500/jUBZ1q8ozhqc9YMP88nlvHLRMvh.jpg",
       "external_ids": {
         "tmdb_id": 306120
-      }
-    },
-    {
-      "source": "tmdb_upcoming",
-      "media_type": "tv",
-      "title": "Poser",
-      "release_date": "2027-01-07",
-      "synopsis": "Ex-best friends reunite during their senior year of high school. But their unresolved past sparks a psychological game of betrayal and heartbreak.",
-      "genres": [
-        "Drama"
-      ],
-      "metadata": {
-        "original_language": "en",
-        "popularity": 6.4362,
-        "vote_average": 0.0,
-        "tv_release_kind": "series_premiere",
-        "upcoming": true
-      },
-      "poster_url": "https://image.tmdb.org/t/p/w500/dVOuIujcy4jQwlpKjWKniempVzy.jpg",
-      "external_ids": {
-        "tmdb_id": 310295
       }
     },
     {
@@ -1583,7 +1461,7 @@
       ],
       "metadata": {
         "original_language": "ja",
-        "popularity": 5.1685,
+        "popularity": 4.793,
         "vote_average": 0.0,
         "tv_release_kind": "series_premiere",
         "upcoming": true
@@ -1605,7 +1483,7 @@
       ],
       "metadata": {
         "original_language": "ja",
-        "popularity": 4.8274,
+        "popularity": 4.6814,
         "vote_average": 0.0,
         "tv_release_kind": "series_premiere",
         "upcoming": true
@@ -1627,7 +1505,7 @@
       ],
       "metadata": {
         "original_language": "ja",
-        "popularity": 4.1862,
+        "popularity": 4.2485,
         "vote_average": 0.0,
         "tv_release_kind": "series_premiere",
         "upcoming": true
@@ -1649,7 +1527,7 @@
       ],
       "metadata": {
         "original_language": "ja",
-        "popularity": 3.7709,
+        "popularity": 3.7452,
         "vote_average": 0.0,
         "tv_release_kind": "series_premiere",
         "upcoming": true
@@ -1672,7 +1550,7 @@
       ],
       "metadata": {
         "original_language": "uk",
-        "popularity": 3.1338,
+        "popularity": 3.5379,
         "vote_average": 0.0,
         "upcoming": true
       },
@@ -1692,34 +1570,13 @@
       ],
       "metadata": {
         "original_language": "en",
-        "popularity": 2.2958,
+        "popularity": 2.3773,
         "vote_average": 0.0,
         "upcoming": true
       },
       "poster_url": "https://image.tmdb.org/t/p/w500/qdkwDGKYZOAkss8TT0hbjEXX8nS.jpg",
       "external_ids": {
         "tmdb_id": 1288248
-      }
-    },
-    {
-      "source": "tmdb_upcoming",
-      "media_type": "movie",
-      "title": "Hvad stiller vi op med far?",
-      "release_date": "2027-01-07",
-      "synopsis": "Who in a group of siblings takes responsibility when an aging father can no longer manage to live by himself? Three sisters rejoin at their father's house. Forced to face each other, they are soon called back in their old sibling roles.",
-      "genres": [
-        "Drama",
-        "Comedy"
-      ],
-      "metadata": {
-        "original_language": "da",
-        "popularity": 1.6518,
-        "vote_average": 0.0,
-        "upcoming": true
-      },
-      "poster_url": "https://image.tmdb.org/t/p/w500/mIALeEZB7hKJ3rKXx82SC4l0FwP.jpg",
-      "external_ids": {
-        "tmdb_id": 1762653
       }
     },
     {
@@ -1737,7 +1594,7 @@
       ],
       "metadata": {
         "original_language": "en",
-        "popularity": 1.58,
+        "popularity": 2.1232,
         "vote_average": 0.0,
         "upcoming": true
       },
@@ -1749,22 +1606,42 @@
     {
       "source": "tmdb_upcoming",
       "media_type": "movie",
-      "title": "Gak Masuk Akal",
+      "title": "Of Love and Demons",
       "release_date": "2027-01-07",
-      "synopsis": "Three young men are trying to find work. However, because it’s so hard to make a living, they’ve taken an unusual path by opening a shamanic practice. Amid these mind-boggling economic conditions, there are still things that make life even more… absurd.",
+      "synopsis": "Alex grows up in a conservative village in the 1990s. Under pressure from this authoritarian father and in search of a sense of belonging, he falls in love with Sibel, a Turkish classmate. Through her, a new world opens up to him, but so do new conflicts: Sibel is already being courted by Iskender.",
       "genres": [
-        "Comedy",
-        "Horror"
+        "Drama"
       ],
       "metadata": {
-        "original_language": "id",
-        "popularity": 1.4666,
+        "original_language": "de",
+        "popularity": 1.3884,
         "vote_average": 0.0,
         "upcoming": true
       },
-      "poster_url": "https://image.tmdb.org/t/p/w500/8a3h3VCcI3mVaiedtWAwlwn8R68.jpg",
+      "poster_url": "https://image.tmdb.org/t/p/w500/iADma6NgMybe1gT1DjTOLaWypGw.jpg",
       "external_ids": {
-        "tmdb_id": 1770196
+        "tmdb_id": 1797424
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "movie",
+      "title": "Hvad stiller vi op med far?",
+      "release_date": "2027-01-07",
+      "synopsis": "Who in a group of siblings takes responsibility when an aging father can no longer manage to live by himself? Three sisters rejoin at their father's house. Forced to face each other, they are soon called back in their old sibling roles.",
+      "genres": [
+        "Drama",
+        "Comedy"
+      ],
+      "metadata": {
+        "original_language": "da",
+        "popularity": 1.2923,
+        "vote_average": 0.0,
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/mIALeEZB7hKJ3rKXx82SC4l0FwP.jpg",
+      "external_ids": {
+        "tmdb_id": 1762653
       }
     },
     {
@@ -1780,7 +1657,7 @@
       ],
       "metadata": {
         "original_language": "hi",
-        "popularity": 11.0963,
+        "popularity": 9.4249,
         "vote_average": 0.0,
         "upcoming": true
       },
@@ -1802,7 +1679,7 @@
       ],
       "metadata": {
         "original_language": "ja",
-        "popularity": 6.4692,
+        "popularity": 7.5425,
         "vote_average": 0.0,
         "tv_release_kind": "series_premiere",
         "upcoming": true
@@ -1810,6 +1687,26 @@
       "poster_url": "https://image.tmdb.org/t/p/w500/3wcHEX7ETAzp19h6m70eKUxRU6F.jpg",
       "external_ids": {
         "tmdb_id": 284751
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "movie",
+      "title": "Billy Knight",
+      "release_date": "2027-01-08",
+      "synopsis": "After losing his father, Alex discovers a box of unfinished scripts and a handkerchief with the name “Billy Knight” embroidered on it. Consumed with the desire to discover his identity, Alex embarks on a Hollywood adventure to track down this mysterious and reclusive Billy Knight.",
+      "genres": [
+        "Drama"
+      ],
+      "metadata": {
+        "original_language": "en",
+        "popularity": 3.1019,
+        "vote_average": 0.0,
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/5EeJHzHLFbj7YwWpF48IrwLyzFK.jpg",
+      "external_ids": {
+        "tmdb_id": 1029639
       }
     },
     {
@@ -1823,13 +1720,35 @@
       ],
       "metadata": {
         "original_language": "en",
-        "popularity": 3.9986,
+        "popularity": 3.0443,
         "vote_average": 0.0,
         "upcoming": true
       },
       "poster_url": "https://image.tmdb.org/t/p/w500/a2plpf491COUX1j3vei3wkgZmlo.jpg",
       "external_ids": {
         "tmdb_id": 1091227
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "tv",
+      "title": "Spam Likely",
+      "release_date": "2027-01-08",
+      "synopsis": "There's nothing scarier than a call from an unknown number... unless it's from us.",
+      "genres": [
+        "Comedy",
+        "Reality"
+      ],
+      "metadata": {
+        "original_language": "en",
+        "popularity": 2.9271,
+        "vote_average": 0.0,
+        "tv_release_kind": "series_premiere",
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/idcrBIYecjB9PwwUVPFmUq4Ok8N.jpg",
+      "external_ids": {
+        "tmdb_id": 345278
       }
     },
     {
@@ -1845,7 +1764,7 @@
       ],
       "metadata": {
         "original_language": "ja",
-        "popularity": 3.5083,
+        "popularity": 2.8635,
         "vote_average": 0.0,
         "tv_release_kind": "series_premiere",
         "upcoming": true
@@ -1853,26 +1772,6 @@
       "poster_url": "https://image.tmdb.org/t/p/w500/9Rt4RdY7dIr5i7MFlHRomJNRwoH.jpg",
       "external_ids": {
         "tmdb_id": 310112
-      }
-    },
-    {
-      "source": "tmdb_upcoming",
-      "media_type": "movie",
-      "title": "Billy Knight",
-      "release_date": "2027-01-08",
-      "synopsis": "After losing his father, Alex discovers a box of unfinished scripts and a handkerchief with the name “Billy Knight” embroidered on it. Consumed with the desire to discover his identity, Alex embarks on a Hollywood adventure to track down this mysterious and reclusive Billy Knight.",
-      "genres": [
-        "Drama"
-      ],
-      "metadata": {
-        "original_language": "en",
-        "popularity": 3.2659,
-        "vote_average": 0.0,
-        "upcoming": true
-      },
-      "poster_url": "https://image.tmdb.org/t/p/w500/5EeJHzHLFbj7YwWpF48IrwLyzFK.jpg",
-      "external_ids": {
-        "tmdb_id": 1029639
       }
     },
     {
@@ -1888,7 +1787,7 @@
       ],
       "metadata": {
         "original_language": "ja",
-        "popularity": 3.0828,
+        "popularity": 2.8626,
         "vote_average": 0.0,
         "upcoming": true
       },
@@ -1899,24 +1798,24 @@
     },
     {
       "source": "tmdb_upcoming",
-      "media_type": "tv",
-      "title": "Spam Likely",
+      "media_type": "movie",
+      "title": "Light Pillar",
       "release_date": "2027-01-08",
-      "synopsis": "There's nothing scarier than a call from an unknown number... unless it's from us.",
+      "synopsis": "In the not-too-distant future, janitor Zha (Da Peng) tends the grounds of a bankrupt film studio, accompanied only by a cat who used to act in the studio’s movies. Unable to pay Zha’s salary, the studio’s owner offers him a virtual reality headset as partial compensation. Zha is soon drawn into a fantasy world, where he embarks on a romantic journey with a beautiful female player who promises him a ticket to the moon if he can get her the money for it. Set against the backdrop of a fading film i",
       "genres": [
-        "Comedy",
-        "Reality"
+        "Animation",
+        "Drama",
+        "Romance"
       ],
       "metadata": {
-        "original_language": "en",
-        "popularity": 3.0663,
+        "original_language": "zh",
+        "popularity": 2.5578,
         "vote_average": 0.0,
-        "tv_release_kind": "series_premiere",
         "upcoming": true
       },
-      "poster_url": "https://image.tmdb.org/t/p/w500/idcrBIYecjB9PwwUVPFmUq4Ok8N.jpg",
+      "poster_url": "https://image.tmdb.org/t/p/w500/7G9LpBvpUQXz0IlAodOLMb7zawq.jpg",
       "external_ids": {
-        "tmdb_id": 345278
+        "tmdb_id": 1601885
       }
     },
     {
@@ -1931,7 +1830,7 @@
       ],
       "metadata": {
         "original_language": "te",
-        "popularity": 2.6889,
+        "popularity": 2.5536,
         "vote_average": 0.0,
         "upcoming": true
       },
@@ -1951,55 +1850,13 @@
       ],
       "metadata": {
         "original_language": "te",
-        "popularity": 2.2499,
+        "popularity": 2.2389,
         "vote_average": 0.0,
         "upcoming": true
       },
       "poster_url": "",
       "external_ids": {
         "tmdb_id": 1783023
-      }
-    },
-    {
-      "source": "tmdb_upcoming",
-      "media_type": "movie",
-      "title": "Light Pillar",
-      "release_date": "2027-01-08",
-      "synopsis": "In the not-too-distant future, janitor Zha (Da Peng) tends the grounds of a bankrupt film studio, accompanied only by a cat who used to act in the studio’s movies. Unable to pay Zha’s salary, the studio’s owner offers him a virtual reality headset as partial compensation. Zha is soon drawn into a fantasy world, where he embarks on a romantic journey with a beautiful female player who promises him a ticket to the moon if he can get her the money for it. Set against the backdrop of a fading film i",
-      "genres": [
-        "Animation",
-        "Drama",
-        "Romance"
-      ],
-      "metadata": {
-        "original_language": "zh",
-        "popularity": 2.2289,
-        "vote_average": 0.0,
-        "upcoming": true
-      },
-      "poster_url": "https://image.tmdb.org/t/p/w500/7G9LpBvpUQXz0IlAodOLMb7zawq.jpg",
-      "external_ids": {
-        "tmdb_id": 1601885
-      }
-    },
-    {
-      "source": "tmdb_upcoming",
-      "media_type": "movie",
-      "title": "Mei Mei",
-      "release_date": "2027-01-08",
-      "synopsis": "What words carry, what they miss, and what they connect. Yunmei has left her hometown of Taiwan to pursue a career as an actress in Japan. She’s been cast in the lead role of a film but struggles with her Japanese lines. Around the same time, her older sister, Huiling, who works for a major corporation in Taiwan, is transferred to Japan, and Yunmei helps her find a place to live. However, the two often clash. Real-life sisters and actors vividly portray these distant siblings, gently capturing t",
-      "genres": [
-        "Drama"
-      ],
-      "metadata": {
-        "original_language": "ja",
-        "popularity": 2.1773,
-        "vote_average": 0.0,
-        "upcoming": true
-      },
-      "poster_url": "https://image.tmdb.org/t/p/w500/yzIEeq7xsbPUCdxQIKcZiVvVBxO.jpg",
-      "external_ids": {
-        "tmdb_id": 1520395
       }
     },
     {
@@ -2014,7 +1871,7 @@
       ],
       "metadata": {
         "original_language": "en",
-        "popularity": 1.7686,
+        "popularity": 2.122,
         "vote_average": 0.0,
         "upcoming": true
       },
@@ -2035,7 +1892,7 @@
       ],
       "metadata": {
         "original_language": "ja",
-        "popularity": 1.7586,
+        "popularity": 1.9494,
         "vote_average": 0.0,
         "upcoming": true
       },
@@ -2047,21 +1904,43 @@
     {
       "source": "tmdb_upcoming",
       "media_type": "movie",
-      "title": "Saagaavaram",
+      "title": "Mei Mei",
       "release_date": "2027-01-08",
-      "synopsis": "A man who believes money is the only thing that matters, ignores people, family and nature.  A miraculous event in his life opens his eyes to the greatness and power of love.  Not just him... but it changes the world around him.  “Love is the Greatest Wealth in Life.”",
+      "synopsis": "What words carry, what they miss, and what they connect. Yunmei has left her hometown of Taiwan to pursue a career as an actress in Japan. She’s been cast in the lead role of a film but struggles with her Japanese lines. Around the same time, her older sister, Huiling, who works for a major corporation in Taiwan, is transferred to Japan, and Yunmei helps her find a place to live. However, the two often clash. Real-life sisters and actors vividly portray these distant siblings, gently capturing t",
       "genres": [
         "Drama"
       ],
       "metadata": {
-        "original_language": "ta",
-        "popularity": 1.4619,
+        "original_language": "ja",
+        "popularity": 1.643,
         "vote_average": 0.0,
         "upcoming": true
       },
-      "poster_url": "https://image.tmdb.org/t/p/w500/vmkxAsqUofM1ZRWQpPtvMrKGhT4.jpg",
+      "poster_url": "https://image.tmdb.org/t/p/w500/yzIEeq7xsbPUCdxQIKcZiVvVBxO.jpg",
       "external_ids": {
-        "tmdb_id": 1874510
+        "tmdb_id": 1520395
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "movie",
+      "title": "Ugly Cry",
+      "release_date": "2027-01-08",
+      "synopsis": "When Delaney's boyfriend leaves town to shoot a splashy zombie movie, she becomes obsessed with a character she’s auditioning for after she learns the producers think she has an \"ugly cry.\" But when she tries to make her cry prettier, her performance suffers. Can she contort herself, and her face, to have the perfect cry? Her attempts to change herself cause Young Delaney to haunt her, catapulting present day Delaney deeper down the rabbit hole. She isolates herself and grows increasingly delusi",
+      "genres": [
+        "Horror",
+        "Comedy",
+        "Thriller"
+      ],
+      "metadata": {
+        "original_language": "en",
+        "popularity": 1.4799,
+        "vote_average": 0.0,
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/byW94YVuob0xT96XIXRT1zfddZZ.jpg",
+      "external_ids": {
+        "tmdb_id": 1500774
       }
     },
     {
@@ -2077,7 +1956,7 @@
       ],
       "metadata": {
         "original_language": "ja",
-        "popularity": 5.6688,
+        "popularity": 7.2178,
         "vote_average": 0.0,
         "tv_release_kind": "series_premiere",
         "upcoming": true
@@ -2100,7 +1979,7 @@
       ],
       "metadata": {
         "original_language": "ja",
-        "popularity": 5.6499,
+        "popularity": 6.4526,
         "vote_average": 0.0,
         "tv_release_kind": "series_premiere",
         "upcoming": true
@@ -2123,7 +2002,7 @@
       ],
       "metadata": {
         "original_language": "ja",
-        "popularity": 4.6285,
+        "popularity": 4.5631,
         "vote_average": 0.0,
         "tv_release_kind": "series_premiere",
         "upcoming": true
@@ -2145,7 +2024,7 @@
       ],
       "metadata": {
         "original_language": "en",
-        "popularity": 2.1271,
+        "popularity": 2.7006,
         "vote_average": 0.0,
         "upcoming": true
       },
@@ -2156,22 +2035,67 @@
     },
     {
       "source": "tmdb_upcoming",
+      "media_type": "tv",
+      "title": "Inherit the Winds",
+      "release_date": "2027-01-10",
+      "synopsis": "The story takes place in the Bakumatsu era in Kyoto. A solider who has lost his memories is aided by the famous Shinsengumi member Sōji Okita. Sōji Okita names this man \"Junsuke Tachikawa.\" Junsuke's life begins anew amidst the Mibu soldiers.",
+      "genres": [
+        "Animation",
+        "Action & Adventure",
+        "War & Politics"
+      ],
+      "metadata": {
+        "original_language": "ja",
+        "popularity": 6.0611,
+        "vote_average": 0.0,
+        "tv_release_kind": "series_premiere",
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/xXnRYHSf84PMqi2KYR9m5zJT9MI.jpg",
+      "external_ids": {
+        "tmdb_id": 300700
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
+      "media_type": "tv",
+      "title": "A pen, Handcuffs, and a Common-Law Marriage",
+      "release_date": "2027-01-10",
+      "synopsis": "",
+      "genres": [
+        "Animation",
+        "Drama"
+      ],
+      "metadata": {
+        "original_language": "ja",
+        "popularity": 3.6905,
+        "vote_average": 0.0,
+        "tv_release_kind": "series_premiere",
+        "upcoming": true
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/yqHpRCO21fHKKkMWs69GXoE6t0W.jpg",
+      "external_ids": {
+        "tmdb_id": 342820
+      }
+    },
+    {
+      "source": "tmdb_upcoming",
       "media_type": "movie",
-      "title": "Khashaba",
-      "release_date": "2027-01-09",
-      "synopsis": "Biopic on freestyle wrestler Khashaba Dadasaheb Jadhav who won a bronze medal at the 1952 Summer Olympics in Helsinki, making him the first athlete from independent India to win an individual medal at the games.",
+      "title": "Heartbreak for Beginners",
+      "release_date": "2027-01-10",
+      "synopsis": "In his final year at an all-boys school, 17-year-old Tom is determined to win the heart of star athlete Z.  Armed with charm and reckless hope, he dives headfirst into a whirlwind of crushes, awkward missteps and gut-punching heartbreaks. But as the year unravels, Tom begins to realise that growing up isn't just about falling in love; it’s about learning when to let go, even when your heart’s not ready.",
       "genres": [
         "Drama"
       ],
       "metadata": {
-        "original_language": "mr",
-        "popularity": 1.448,
+        "original_language": "nl",
+        "popularity": 1.8321,
         "vote_average": 0.0,
         "upcoming": true
       },
-      "poster_url": "https://image.tmdb.org/t/p/w500/sel9NZp5YBjgzHvNRbYQHHY3xRv.jpg",
+      "poster_url": "",
       "external_ids": {
-        "tmdb_id": 1216701
+        "tmdb_id": 1659259
       }
     }
   ]
